@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" id="metaThemeColor" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kiểm Lương">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAA/1BMVEVlo6GjzckriIEriIIqhX46xZcniohLyqAPdm4QbWbO2uBnZ2egrsAqhX0ikHZ///8Afz8gf3ghvooAVapVqlUPdm74+vwqhX4AAAAQuYGVo7gtiYIGfHaNnbMA/wAAbGMqhX2SwL2EuLXFztkEtXoOdm7a4+kPh3OuuckQp3wA//8Ql3fE29w8fn0th3gAVVUukIhVqqoOdWwOd25LlZFu1LK61tbm7PAOdm6m5dDQ8eYPdm4AqlUqhX4riIErhHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABexBUiAAAAQHRSTlP//5xiYf8b/04M/wL/zAsCBPb/AwP+//4A///+B/8B/73/////vP////8B//8FEAP/AzDM/////5H//2oDjs8wmlFJ0AAACKRJREFUeNrt3et2ojoUAOCoHVvb6VzOOdyaqB2LWrEWL4za2rHv/1YnXFQQQhIgJLOWe62Z+TPSr7ubDQkpAeZfGOCCVgyNFrPZAgmMD3x816kO7c5QXTlEs4VTAfpj4f89a7eu/vxpPgqL5uNVq/XZDuHl0I7/+W/tZtOAcD6HQsM/vrFvXvlwyo8WUMh3rSY+Hj5cLRF8qWYLuxeoGBqTX1t7WBf4BMfuz1w2EY1L+bWJv3FDQuAv67NnnGjnP3nkKN8+G/Gg70yztZdI9mMOWx1zwY6embMmlEsOimT/ma0GmeX8uZdODmukZTqICb0wW1AJc1DZs4zCTqGdO7OpCDlg71/9Mywf7SzMP3PDUFsNUnlWy+yrUxUCzvuGauYw1ygHraI5yDVyiOiZeQUNBWP+mLykx9GO+QmVRBvzq4Q6hnbQbK+mGffrz3hZg/hF5XFuKBpw344NIEHMfAUNZWP+J3YbAk7F0d4rjPYL5HsKvVCy28XU96eqPqAdpw2hobT66lgggDvRVY2+udGPx1SDQ4t+ZTqM/5+0SsLgZp9SDQ7XwtaciaxBMPhVPgbAG/OycardZKZn9/QjYLLX2OgVxRr4R+RsIHcxNFOPhgZs6FXG2tMgZ6+eJdCPkG72RnrFAbjU8P5brDwcc0b9SWGzXn1wqqPROQgT3WaojpEAtO7x1DUenM+OaIZ7f6g1RJj1Ed9VEaEjGlFLWkxx8BYINF5NJ0LjKwvthyQq0bypbgd3TT76Ox6xULvdRheVao6qhuEIBkRTSjQ0EGXWBxz1EXVqwDSehdpAGHrNk+nwpilCz2WVtK6/FEPj21Jqpn+pgb5/dZwQjcz7vwUd9jzA1qZVQcO/EW1c0Bf0BX1BX9AX9AVdHn37VCBupaI3X7uF4lkm+rn7UCi6LxLRDwUjI9X1ob8WRTckom+LlUf3YSOze7wUyvXz6NKnL+jLwDbh+Nkxewf0cJz/STXQ0NA0FEP7z/VUR/vmM3QuWwE0DB+6nqNz1PLRkTmNJrNlo+Hx2XYGmqSWjD6ZM9EEtlQ0jC8hyEZnsiWiYXLVAwmtpR+0S0OnVmoQ0enFGJLQEKYWl+Sgz9lS0BlkCjrJloDOJFPR8dquHU1cdURFn9JdeuTyfD7Meln7MQqeM0O2JDOjI3bpMWL36+lh5wB4GNXXgj+G52lG4gTKI7OigyopPxrvBpNLo4GHqf1+7Oj949dgWo3GivaPWXreo/uibxqelvCmc0NfP8eB1vqDsjNMa/CzX8FyvjJozrm8hy7QYuTxdDoJYjqdjutDc82a3j55MfBkYiVjwgMvh+ZZPOOdxFZm2JOxYujBoTKmtkUORnZNaHAgW5RgYteCHsE+G5mRXQd6FJXGxGKLqQLoUXT+WcxBS7Z49EhjL41jjOWiI/PE4oupVHR4DvKa89Wi0aCgOVctGP2rsDlPLRY9KnAOMpyNYtGQs9edhRT0ICiOwmZrIgG90YoXdG5Zi0QHnWNqlYlx9ehN4zknBlq54iAXSBn06CF3dAW00okmpFrgwLZAom22VJdB54+8vQKJ/sdmSrW4TAezFzZXnn/r1zZLqkXVdFjRXNcV+ws+5m+b4QojrHsA3h4dmHX9zbapvVpYn/b6fKehbb2HH3w7Ox0nNaJ5q8N+P3zy/aywx7Wh15zVYb+dPvtbFjq4V2JH27G1WA2b1j9EoQFXSeNmd4w325KF9nhK2r4+ffDdojc9UWiD43IYNTuSOV3UotAc13Dbin3ui21JQ7+Qm4d9dvU4Nmg/rm1LHnpNbB729dnVI6fZka6JotCkTPv1m6hbulk6OuwTMXVus1MDfSAeeXHzrW1JRmfW9IkYqWnNrl70KKvlpUohbtb/sZnHiXX26fiFL1S/5zdoMejNKDs22VfERGbx3T6tQQtBN0jjrYen7HuPhLrRoDY7AfceTzkDW5g9fxAva518NyrwLo86gTBhVL/ZfBN6otDE6aUM9bvNOckkqDy6DUi6oU6pyQ2aNIcg6ER8DocuNov6i807Bymq5ekN8iAxqaaYKfMeq0qnEDY5cwg2a7OjzTC5VU+qeznj8dP9KNU8zZ8W21WLDu6ZxpRpjgZ1hjJj1nR4fFUGMrdUNN+bVGDefI19/c6S58xJ09UR7Zo3VDTfy4EGeanGbe762qLPBGdNT29jmV7Sl7TwvWiH8nDrfITL/Mxld0T3TEQ19xsVprr4489l8Pa58OVRiNrzNFjggW2ZR0U5T+QOb7zaVp3qRonH+eQHcqsfzvE1XQxnIo4R/+PPcbXm6DwM0SxFzV0gRpkn+oRVCDfhCxXDl/yh3pCO7vO9fG5dYu3EOO9x/gH9g6k+NL5F9uFChCJq0hqVrflv7HWKbPXhJ5vnxZWgoJq4rmYZvW4zetsmS/+IFpZ7YMAYQCtUIcRVNSuEzCR6qTFGnz007rWEuasJd+ZH8rW3DLenJWJStteFiXbO3tXLkeoiMS1bGkG/+zh/lbPYVBOXe7OmGSe6k3qVs4kcoalmYFPWxp4SHXs9+Qd9/CKSTfvFgOHh7cLJF8G7DPd6ZdnTbPeEum5aW8b2SImhBZ+LB/fZr1/YbL98sYslOrG5gfgCOcnHUz/wv2wf2CZ2v0hsI8F8Xaw7VsjtkdA9t7dSEr1MbjOS3GUEIbRS0uzm7eeCTAXVy1OHzt7uR0H1MrW1UmpjJeXUaXPGFlZYrVAPWaVqI3vfLfyN7VQxbztn5yBxh7MevjaqUSK77D3wsjfAQ2ZHgRIZLrPSTN5qEH9/y6Hkar4xCWbypo74/99IZK92HRMh7u0z/Y/IYq92LjHNlI1K/a2Mltv6T8ntMrjlLLolrIuz/bHc1Zjv1fYGUcj0zXdRsB9uZ7nbDodicz4cbnfLoIo/3PLbHLuHE8L91hG4OfMhSy5dxLihtBs7rKhtmXEw7ijNtXW30xMWDo/jskl6XfE/MeKwfqKzm1YAAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f766e'/%3E%3Crect x='14' y='11' width='32' height='42' rx='5' fill='%23f8fafc'/%3E%3Ccircle cx='44' cy='44' r='13' fill='%2310b981' stroke='%230f766e' stroke-width='3'/%3E%3Cpolyline points='38,44 42,48 50,39' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Kiểm Toán Bảng Lương XINRONGHUI v3 — NGUYỄN VĂN DUY NHẤT</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #e6f5f3;
+    --blue: #1a73e8;
+    --blue-light: #e8f0fe;
+    --green: #168a3d;
+    --green-light: #e6f4ea;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --purple: #7c3aed;
+    --purple-light: #f3e8ff;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --header-h: 58px;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45;
+    overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: calc(var(--header-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 16px 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center; gap: 10px; z-index: 120;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .app-logo {
+    height: 34px; padding: 0 12px; border-radius: 9px;
+    background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px;
+    cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+  }
+  .desktop-tabs { display: flex; align-items: center; gap: 4px; }
+  .dtab-btn {
+    border: none; background: transparent; padding: 7px 11px; border-radius: 8px;
+    color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s;
+  }
+  .dtab-btn:hover { background: var(--bg); color: var(--text); }
+  .dtab-btn.active { background: var(--primary-light); color: var(--primary); }
+  .dtab-badge {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 10px;
+    background: var(--bg); color: var(--muted); font-weight: 800;
+  }
+  .dtab-badge.alert { background: var(--red-light); color: var(--red); }
+
+  .topbar-center {
+    text-align: center; display: flex; flex-direction: column; align-items: center; min-width: 0; overflow: hidden;
+  }
+  .topbar-sub { display: none; font-size: 12px; font-weight: 800; color: var(--primary); }
+  .topbar-owner { font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
+  .topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); display: inline-flex; align-items: center;
+    justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .icon-btn:hover { background: var(--bg); }
+
+  /* Main */
+  .main {
+    margin-top: calc(var(--header-h) + env(safe-area-inset-top));
+    padding: 16px 16px 52px; max-width: 1320px; margin-left: auto; margin-right: auto;
+  }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.14s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 0.13s; text-decoration: none;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.26); }
+  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #0f766e, #0d9488); }
+  .btn-blue { background: linear-gradient(135deg, #1a73e8, #0284c7); color: #fff; border: none; }
+  .btn-green { background: linear-gradient(135deg, #168a3d, #0f9d58); color: #fff; border: none; }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
+  .btn-purple { background: var(--purple); color: #fff; border: none; }
+  .btn-danger-outline { background: transparent; color: var(--red); border-color: rgba(220, 38, 38, 0.4); }
+  .btn-danger-outline:hover { background: var(--red-light); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
+
+  .input, select.input, textarea.input {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 13.5px; background: var(--card); color: var(--text); outline: none; font-family: inherit;
+  }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 2.5px rgba(15, 118, 110, 0.15); }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+    border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-amber { background: var(--amber-light); color: #b45309; }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-gray { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+  /* Upload Hero Grid */
+  .upload-grid {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-bottom: 14px;
+  }
+  .hero-upload {
+    background: linear-gradient(135deg, #0f4c46 0%, #0f766e 55%, #0d9488 100%);
+    color: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 10px 26px rgba(15, 118, 110, 0.22);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .hero-upload h1 { font-size: 19px; font-weight: 800; margin-bottom: 3px; }
+  .hero-upload p { font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
+  .dropzone-main {
+    border: 2px dashed rgba(255,255,255,0.55); border-radius: 13px; padding: 20px 16px;
+    background: rgba(255,255,255,0.12); text-align: center; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .dropzone-main:hover, .dropzone-main.dragover {
+    background: rgba(255,255,255,0.22); border-color: #fff; transform: translateY(-1px);
+  }
+  .dropzone-main .dz-title { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+  .dropzone-main .dz-sub { font-size: 12px; color: rgba(255,255,255,0.88); }
+  .file-loaded-bar {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,0.22); font-size: 12.5px;
+  }
+  .file-loaded-bar.show { display: flex; }
+
+  /* Quick Params Panel */
+  .params-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .params-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pfield label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .pfield .input { padding: 6px 8px; font-size: 13px; font-weight: 700; }
+  .master-mini-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 14px; border-left: 4px solid var(--primary); box-shadow: var(--shadow); min-width: 0;
+  }
+  .kpi-card.red { border-left-color: var(--red); }
+  .kpi-card.amber { border-left-color: var(--amber); }
+  .kpi-card.green { border-left-color: var(--green); }
+  .kpi-card.blue { border-left-color: var(--blue); }
+  .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 20px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Headcount Movement & MoM Comparison Card */
+  .hc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 11px; }
+  .hc-box {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--bg);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .hc-box.is-new { border-top: 3px solid var(--green); }
+  .hc-box.is-miss { border-top: 3px solid var(--red); }
+  .hc-box.is-resign { border-top: 3px solid var(--amber); }
+  .hc-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .hc-box-head b { font-size: 13px; }
+  .hc-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; border-radius: 9px; background: var(--card); border: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .hc-row-info { min-width: 0; flex: 1; }
+  .hc-row-info b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hc-row-info span { font-size: 11px; color: var(--muted); }
+  .hc-row-acts { display: flex; gap: 4px; flex-shrink: 0; }
+
+  .mom-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px;
+    padding: 11px; border-radius: 11px; background: var(--primary-light);
+    border: 1px solid rgba(15, 118, 110, 0.25); margin-bottom: 12px;
+  }
+  .mom-item span { display: block; font-size: 11px; font-weight: 700; color: var(--primary-dark); }
+  .mom-item b { display: block; font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mom-item small { font-size: 11px; color: var(--muted); }
+
+  /* Issue Action Cards */
+  .issue-section-title {
+    font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.3px; margin: 12px 0 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .issue-list { display: flex; flex-direction: column; gap: 9px; }
+  .issue-card {
+    border: 1px solid var(--border); border-left: 4px solid var(--red);
+    border-radius: 11px; padding: 11px 13px; background: var(--card);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .issue-card.sev-high { border-left-color: var(--red); background: linear-gradient(90deg, rgba(220,38,38,0.04) 0%, var(--card) 30%); }
+  .issue-card.sev-med { border-left-color: var(--amber); background: linear-gradient(90deg, rgba(217,119,6,0.05) 0%, var(--card) 30%); }
+  .issue-card.sev-info { border-left-color: var(--blue); background: linear-gradient(90deg, rgba(26,115,232,0.04) 0%, var(--card) 30%); }
+  .ic-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ic-title { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ic-diff { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ic-diff.pos { color: var(--green); }
+  .ic-diff.neg { color: var(--red); }
+  .ic-detail { font-size: 12.5px; color: var(--text); line-height: 1.45; }
+  .ic-fix {
+    font-size: 12px; color: var(--primary-dark); background: var(--primary-light);
+    padding: 6px 9px; border-radius: 8px; font-weight: 600;
+  }
+
+  /* Filter Pills & Tables */
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .pills-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .pills-scroll::-webkit-scrollbar { display: none; }
+  .fpill {
+    flex-shrink: 0; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .fpill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .fpill.active.red { background: var(--red); border-color: var(--red); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--bg); font-weight: 800; color: var(--muted); font-size: 11.5px; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+  tr:hover td { background: rgba(15, 118, 110, 0.04); }
+  tr.row-err td { background: rgba(220, 38, 38, 0.06); }
+  tr.row-warn td { background: rgba(217, 119, 6, 0.07); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .val-pos { color: var(--green); font-weight: 800; }
+  .val-neg { color: var(--red); font-weight: 800; }
+  .val-zero { color: var(--muted); }
+
+  /* Modal & Forms */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.54); backdrop-filter: blur(2px);
+    z-index: 500; display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border-radius: 16px; width: 100%; max-width: 780px;
+    max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+  }
+  .modal.modal-md { max-width: 600px; }
+  .modal-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .modal-header h3 { font-size: 15.5px; font-weight: 800; }
+  .modal-body { padding: 14px 16px; overflow-y: auto; }
+  .modal-footer { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fgroup { display: flex; flex-direction: column; gap: 4px; }
+  .fgroup.full { grid-column: 1 / -1; }
+  .fgroup label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+  .emp-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .em-box { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .em-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .em-box b { display: block; font-size: 13px; margin-top: 2px; }
+
+  .dropzone-light {
+    border: 2px dashed #94a3b8; border-radius: 12px; padding: 20px 16px; text-align: center;
+    background: var(--bg); cursor: pointer; transition: all 0.15s;
+  }
+  .dropzone-light:hover, .dropzone-light.dragover { border-color: var(--primary); background: var(--primary-light); }
+  .radio-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px; }
+  .radio-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+  .radio-row input { accent-color: var(--primary); width: 15px; height: 15px; }
+
+  /* Toast & Mobile Bottom Nav */
+  .toast-wrap { position: fixed; bottom: 20px; right: 18px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    background: #1e293b; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px;
+    font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.28); animation: fadeIn 0.16s ease;
+  }
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--red); }
+
+  .bottom-nav {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border); padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  }
+  .bnav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 4px; border: none; background: transparent;
+    color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; border-radius: 10px;
+  }
+  .bnav-pill { width: 48px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .bnav-item.active { color: var(--primary); }
+  .bnav-item.active .bnav-pill { background: var(--primary-light); }
+
+  /* Dark Mode */
+  body.dark-mode {
+    --bg: #070b12; --card: #111827; --border: #1f2937; --text: #f1f5f9; --muted: #94a3b8;
+    --primary: #14b8a6; --primary-dark: #5eead4; --primary-light: rgba(20, 184, 166, 0.15);
+    --green: #10b981; --green-light: rgba(16, 185, 129, 0.16);
+    --red: #f87171; --red-light: rgba(248, 113, 113, 0.15);
+    --amber: #fbbf24; --amber-light: rgba(251, 191, 36, 0.15);
+    --blue: #38bdf8; --blue-light: rgba(56, 189, 248, 0.15);
+    --purple: #a78bfa; --purple-light: rgba(167, 139, 250, 0.16);
+  }
+  body.dark-mode .topbar { background: rgba(9, 13, 22, 0.92); }
+  body.dark-mode .bottom-nav { background: rgba(11, 16, 28, 0.96); }
+  body.dark-mode .input, body.dark-mode select.input, body.dark-mode textarea.input { background: #0d1422; border-color: #293548; color: #f1f5f9; }
+  body.dark-mode th { background: #162032; color: #cbd5e1; }
+  body.dark-mode .btn { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+  body.dark-mode .btn-primary { background: linear-gradient(135deg, #0f766e, #14b8a6); border: none; color: #fff; }
+  body.dark-mode .btn-green { background: linear-gradient(135deg, #059669, #10b981); border: none; color: #fff; }
+  body.dark-mode .btn-blue { background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff; }
+  body.dark-mode .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); border: none; color: #fff; }
+  body.dark-mode .ic-fix { background: rgba(20, 184, 166, 0.16); color: #5eead4; }
+  body.dark-mode .tag-amber { color: #fcd34d; }
+
+  @media (max-width: 960px) {
+    .upload-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desktop-tabs, .topbar-export-btn { display: none !important; }
+    .topbar { grid-template-columns: 44px minmax(0, 1fr) 44px; padding: env(safe-area-inset-top) 10px 0; }
+    .topbar-left { display: none; }
+    .topbar-center { grid-column: 2; }
+    .topbar-sub { display: block; }
+    .topbar-owner { font-size: 12px; }
+    .topbar-right { grid-column: 3; }
+    .bottom-nav { display: grid; }
+    .main { padding: 12px 10px calc(78px + env(safe-area-inset-bottom)); }
+    .toast-wrap { left: 12px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Cloud Sync Button & Status */
+  .topbar-cloud-btn {
+    position: relative; height: 34px; padding: 0 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; flex-shrink: 0; transition: all 0.14s ease;
+  }
+  .topbar-cloud-btn:hover { background: var(--bg); }
+  .topbar-cloud-btn .cloud-ico { display: none; flex-shrink: 0; }
+  .topbar-cloud-btn .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+  .topbar-cloud-btn.is-synced { background: var(--green-light); border-color: rgba(16, 185, 129, 0.45); color: var(--green); }
+  .topbar-cloud-btn.is-synced .cloud-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+  .topbar-cloud-btn.is-pending { background: var(--amber-light); border-color: #f59e0b; color: #b45309; }
+  .topbar-cloud-btn.is-pending .cloud-dot { background: #f59e0b; }
+  .topbar-cloud-btn.is-syncing { background: var(--blue-light); border-color: #60a5fa; color: var(--blue); }
+  .topbar-cloud-btn.is-syncing .cloud-dot { background: #3b82f6; }
+  .topbar-cloud-btn.is-error { background: var(--red-light); border-color: rgba(220, 38, 38, 0.45); color: var(--red); }
+  .topbar-cloud-btn.is-error .cloud-dot { background: var(--red); }
+
+  .pw-wrap { position: relative; display: flex; align-items: center; }
+  .pw-wrap .input { padding-right: 40px; }
+  .pw-eye {
+    position: absolute; right: 6px; width: 30px; height: 30px; border-radius: 7px;
+    border: none; background: transparent; color: var(--muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cloud-err-box {
+    display: none; margin-top: 10px; padding: 9px 11px; border-radius: 9px;
+    background: var(--red-light); border: 1px solid rgba(220, 38, 38, 0.35);
+    color: var(--red); font-size: 12.5px; font-weight: 600; line-height: 1.45;
+  }
+  .cloud-err-box.show { display: block; }
+  .cloud-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin-bottom: 11px; }
+  .cloud-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .cloud-stat-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .cloud-stat-box b { display: block; font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; word-break: break-word; }
+
+  @media (max-width: 960px) {
+    .topbar { grid-template-columns: 44px minmax(0, 1fr) 44px !important; }
+    .topbar-cloud-btn {
+      position: absolute !important; left: 10px; top: calc(env(safe-area-inset-top) + 12px);
+      width: 34px !important; height: 34px !important; padding: 0 !important;
+      justify-content: center; border-radius: 9px; z-index: 2;
+    }
+    .topbar-cloud-btn .cloud-ico { display: block; }
+    .topbar-cloud-btn #topbarCloudLabel { display: none !important; }
+    .topbar-cloud-btn .cloud-dot { position: absolute; top: 4px; right: 4px; width: 7.5px; height: 7.5px; border: 1.5px solid var(--card); box-shadow: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="app-logo" onclick="switchView('audit')">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Kiểm Lương XRH v3</span>
+    </div>
+    <nav class="desktop-tabs">
+      <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm toán lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn" data-view="summary" onclick="switchView('summary')">Bảng Tổng &amp; CKTT <span id="tabSysCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn" data-view="master" onclick="switchView('master')">Hồ sơ NV &amp; Lịch sử <span id="tabMasterCnt" class="dtab-badge">0</span></button>
+    </nav>
+  </div>
+  <div class="topbar-center" onclick="switchView('audit')">
+    <div class="topbar-sub">Kiểm Toán Bảng Lương v3</div>
+    <div class="topbar-owner">NGUYỄN VĂN DUY NHẤT</div>
+  </div>
+  <div class="topbar-right">
+    <button id="topbarCloudBtn" class="topbar-cloud-btn" onclick="openCloudModal()" title="Đồng bộ Online (Supabase) — DATA_NV & Lịch sử kỳ lương">
+      <svg class="cloud-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      <span class="cloud-dot"></span>
+      <span id="topbarCloudLabel">Cloud</span>
+    </button>
+    <button id="btnTopExport" class="btn btn-green btn-sm topbar-export-btn" style="display:none;" onclick="exportAuditExcel()">Xuất Báo Cáo Excel</button>
+    <button class="icon-btn" onclick="toggleDarkMode()" title="Chế độ Sáng / Tối AMOLED">
+      <svg id="icoSun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg id="icoMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <!-- ===============================================================
+       VIEW 1: KIỂM TOÁN BẢNG LƯƠNG
+       =============================================================== -->
+  <section id="view-audit" class="view active">
+    <div class="upload-grid">
+      <div class="hero-upload">
+        <div>
+          <h1>Kiểm toán nhanh file lương Kế toán (v3)</h1>
+          <p>Thả file <b>SALARY XIN RONG HUI YYYYMM.xlsx</b> kế toán gửi — tự động tính lại theo công thức của bạn, bắt sai lệch từng ô, đối soát <b>nhân sự Tăng / Giảm</b> và so sánh biến động với tháng trước (100% xử lý cục bộ trên máy).</p>
+        </div>
+        <div id="accDropzone" class="dropzone-main" onclick="document.getElementById('accFileInput').click()">
+          <div class="dz-title">📂 Bấm chọn hoặc kéo thả file SALARY XIN RONG HUI (.xlsx)</div>
+          <div class="dz-sub">Tự co giãn theo mọi số lượng nhân sự tăng/giảm • Đọc đủ bảng lương, BANG TONG, CKTT &amp; 12 sheet phụ</div>
+        </div>
+        <input id="accFileInput" type="file" accept=".xlsx,.xls" style="display:none" onchange="handleAccountantFile(event)">
+        <div id="fileLoadedBar" class="file-loaded-bar">
+          <div>
+            <b id="loadedFileName">—</b>
+            <span id="loadedFileMeta" style="opacity:0.88; margin-left:6px;"></span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" style="background:#fff; color:#0f766e; border:none;" onclick="reRunAudit()">Tính lại</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.35);" onclick="copyZaloReport()">📋 Copy Zalo</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="exportAuditExcel()">⬇ Xuất Excel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="params-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+          <b style="font-size:14px;">Tham số công thức đối chiếu</b>
+          <span id="periodTag" class="tag tag-blue">Tự nhận diện</span>
+        </div>
+        <div class="params-grid">
+          <div class="pfield"><label>Số công chuẩn/tháng</label><input id="cfgStdDays" type="number" class="input" value="26" min="20" max="31" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Ngày chốt BHXH</label><input id="cfgCutoffDay" type="number" class="input" value="16" min="1" max="28" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Trần BHXH / BHYT (đ)</label><input id="cfgCapBhxh" type="number" class="input" value="46800000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Trần BHTN NLĐ (đ)</label><input id="cfgCapBhtn" type="number" class="input" value="99200000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Giảm trừ bản thân (đ)</label><input id="cfgSelfDed" type="number" class="input" value="15500000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Giảm trừ 1 NPT (đ)</label><input id="cfgDepDed" type="number" class="input" value="6200000" step="100000" onchange="onParamChange()"></div>
+        </div>
+        <div class="master-mini-bar">
+          <div>
+            <b>Hồ sơ NV chuẩn (DATA_NV):</b>
+            <span id="masterMiniStatus" style="color:var(--muted);">Chưa nạp</span>
+          </div>
+          <button type="button" class="btn btn-xs btn-primary" onclick="switchView('master')">Quản lý NV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY WELCOME STATE -->
+    <div id="auditEmptyState" class="card" style="text-align:center; padding:34px 18px;">
+      <div style="font-size:36px; margin-bottom:8px;">🧾</div>
+      <h3 style="font-size:16px; margin-bottom:6px;">Sẵn sàng kiểm toán bảng lương tháng mới</h3>
+      <p style="color:var(--muted); max-width:660px; margin:0 auto 14px; font-size:13.5px;">
+        Khi kế toán gửi file <b>SALARY XIN RONG HUI YYYYMM.xlsx</b>, kéo thả vào khung màu xanh phía trên. Bản <b>v2</b> tự động xử lý <b>nhân sự tăng mới / nghỉ việc / vắng mặt</b>, cho cập nhật hồ sơ NV bằng 1 nút bấm và tự so sánh biến động quỹ lương với tháng trước.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('accFileInput').click()">📂 Chọn file SALARY XIN RONG HUI</button>
+        <button type="button" class="btn" onclick="switchView('master')">Nạp Hồ sơ NV (DATA_NV)</button>
+      </div>
+    </div>
+
+    <!-- AUDIT RESULTS AREA -->
+    <div id="auditResultsArea" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi-card green">
+          <div class="kpi-lbl">Tổng NV &amp; Tỷ lệ khớp</div>
+          <div id="kpiMatched" class="kpi-val">0 / 0</div>
+          <div id="kpiMatchSub" class="kpi-sub">—</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-lbl">Tổng Thực Nhận (Kế toán)</div>
+          <div id="kpiAccNet" class="kpi-val">0 đ</div>
+          <div id="kpiCalcNetSub" class="kpi-sub">Công thức: 0 đ</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-lbl">Chênh lệch Thực nhận</div>
+          <div id="kpiNetDiff" class="kpi-val">0 đ</div>
+          <div id="kpiAbsDiffSub" class="kpi-sub">Tổng lệch gộp: 0 đ</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-lbl">Cảnh báo cần xử lý</div>
+          <div id="kpiIssuesCnt" class="kpi-val">0 mục</div>
+          <div id="kpiIssuesSub" class="kpi-sub">—</div>
+        </div>
+      </div>
+
+      <!-- NEW IN V2: HEADCOUNT MOVEMENT & PRIOR-PERIOD COMPARISON CARD -->
+      <div id="headcountCard" class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>👥 Biến động Nhân sự (Tăng / Giảm) &amp; So với kỳ trước</span>
+            <span id="hcBadge" class="tag tag-green">Ổn định</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs btn-primary" onclick="saveCurrentPeriodSnapshot(true)" title="Lưu số liệu kỳ này vào lịch sử để tháng sau tự so sánh">💾 Lưu mốc kỳ này</button>
+            <button type="button" class="btn btn-xs" onclick="switchView('master')">Mở Hồ sơ NV</button>
+          </div>
+        </div>
+        <div id="momComparisonArea"></div>
+        <div id="headcountGridArea"></div>
+      </div>
+
+      <!-- ACTIONABLE FINDINGS PANEL -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🎯 CẦN ĐIỀU CHỈNH &amp; XÁC NHẬN VỚI KẾ TOÁN</span>
+            <span id="findingsBadge" class="tag tag-red">0 vấn đề</span>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="copyZaloReport()">📋 Copy gửi Zalo</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="exportAuditExcel()">⬇ Xuất Excel đối chiếu</button>
+          </div>
+        </div>
+        <div id="findingsContainer"></div>
+      </div>
+
+      <!-- DETAILED EMPLOYEE TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>Bảng đối chiếu chi tiết từng nhân viên</span>
+            <span id="empTableBadge" class="tag tag-blue">0 NV</span>
+          </div>
+          <input id="empSearch" type="text" class="input" style="width:230px;" placeholder="Tìm mã NV, họ tên, bộ phận..." oninput="renderEmpTable()">
+        </div>
+
+        <div class="filter-row">
+          <div class="pills-scroll" id="empFilterPills">
+            <button type="button" class="fpill red active" data-ef="issues" onclick="setEmpFilter('issues')">Chỉ người có lỗi / lệch</button>
+            <button type="button" class="fpill" data-ef="all" onclick="setEmpFilter('all')">Tất cả nhân viên</button>
+            <button type="button" class="fpill" data-ef="net" onclick="setEmpFilter('net')">Lệch Thực nhận</button>
+            <button type="button" class="fpill" data-ef="bh" onclick="setEmpFilter('bh')">Lệch Bảo hiểm</button>
+            <button type="button" class="fpill" data-ef="cc" onclick="setEmpFilter('cc')">Lệch Chuyên cần</button>
+            <button type="button" class="fpill" data-ef="sub" onclick="setEmpFilter('sub')">Lệch Sheet con / Sinh nhật</button>
+            <button type="button" class="fpill" data-ef="pit" onclick="setEmpFilter('pit')">Lệch Thuế TNCN</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="max-height:62vh;">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th><th>Mã NV</th><th>Họ và tên</th><th>Bộ phận</th>
+                <th class="num">Công</th><th class="num">Gross (KT)</th>
+                <th class="num">BH NLĐ (KT / CT)</th><th class="num">Thuế (KT / CT)</th>
+                <th class="num">Thực nhận KT</th><th class="num">Thực nhận CT</th>
+                <th class="num">Chênh lệch</th><th>Nguyên nhân / Ô sai</th><th>Soi</th>
+              </tr>
+            </thead>
+            <tbody id="empTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       VIEW 2: BẢNG TỔNG (BANG TONG) & CHUYỂN KHOẢN (CKTT)
+       =============================================================== -->
+  <section id="view-summary" class="view">
+    <div id="summaryEmpty" class="card" style="text-align:center; padding:30px; color:var(--muted);">
+      Hãy tải file <b>SALARY XIN RONG HUI</b> ở tab <b>Kiểm toán lương</b> trước để xem đối chiếu Bảng Tổng &amp; Chuyển khoản.
+    </div>
+
+    <div id="summaryContent" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">1. Đối chiếu Bảng Tổng bộ phận (BANG TONG) vs Bảng lương chi tiết</div>
+          <span id="btStatusBadge" class="tag tag-gray">—</span>
+        </div>
+        <div id="btAlertsBox" style="margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bộ phận</th><th class="num">Số NV (BT / Thực)</th>
+                <th class="num">Tổng lương (BT)</th><th class="num">Tổng lương (Thực CR)</th><th class="num">Lệch Tổng lương</th>
+                <th class="num">BH NLĐ (BT / Thực)</th>
+                <th class="num">Thực lãnh (BT)</th><th class="num">Thực lãnh (Thực DK)</th><th class="num">Lệch Thực lãnh</th>
+              </tr>
+            </thead>
+            <tbody id="btTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">2. Đối chiếu Danh sách Chuyển khoản (CKTT) vs Bảng lương &amp; Hồ sơ STK</div>
+          <span id="ckStatusBadge" class="tag tag-gray">—</span>
+        </div>
+        <div id="ckSummaryInfo" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
+        <div class="table-wrap" style="max-height:52vh;">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th><th>Họ tên (CKTT)</th><th>Số tài khoản (CKTT)</th><th>Ngân hàng</th>
+                <th class="num">Tiền CKTT</th><th class="num">Thực nhận (KT)</th><th class="num">Thực nhận (CT đúng)</th><th>Trạng thái đối chiếu</th>
+              </tr>
+            </thead>
+            <tbody id="ckTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       VIEW 3: HỒ SƠ NHÂN SỰ (DATA_NV) & LỊCH SỬ CÁC KỲ LƯƠNG
+       =============================================================== -->
+  <section id="view-master" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">0. Đồng bộ Online (Supabase — DATA_VUON_CAY)</div>
+        <span id="cloudSyncBadge" class="tag tag-gray">Chế độ cục bộ</span>
+      </div>
+      <div class="cloud-stat-grid">
+        <div class="cloud-stat-box"><span>Tài khoản Admin</span><b id="cloudUserSummary">Chưa đăng nhập</b></div>
+        <div class="cloud-stat-box"><span>Trạng thái đồng bộ</span><b id="cloudStateSummary">Lưu cục bộ trên máy</b></div>
+        <div class="cloud-stat-box"><span>Đồng bộ gần nhất</span><b id="cloudLastSyncSummary">Chưa đồng bộ</b></div>
+        <div class="cloud-stat-box"><span>Bảng dữ liệu Cloud</span><b>xrh_master_nv • xrh_audit_history</b></div>
+      </div>
+      <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCloudModal()">Đăng nhập / Quản lý Cloud</button>
+        <button id="btnCloudSyncTab" type="button" class="btn btn-green btn-sm" style="display:none;" onclick="syncCloudNow({ manual: true })">Đồng bộ 2 chiều ngay</button>
+        <button id="btnCloudPushTab" type="button" class="btn btn-purple btn-sm" style="display:none;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ máy lên Cloud</button>
+        <button id="btnCloudLogoutTab" type="button" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="logoutCloud()">Đăng xuất</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:9px; line-height:1.5;">
+        Dùng chung Project Supabase <b>DATA_VUON_CAY</b> (2 bảng riêng khóa RLS chỉ tài khoản Admin đọc/ghi, hoàn toàn không ảnh hưởng dữ liệu vườn cây hay địa điểm) và đã được giữ sống tự động bởi Google Apps Script <code>keepSupabaseAlive</code>. File Excel lương thả vào vẫn xử lý 100% trên máy tính của bạn — chỉ đồng bộ danh sách <b>DATA_NV</b> và <b>mốc tóm tắt các tháng</b> để đổi máy không bị mất dữ liệu.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">1. Quản lý Hồ sơ nhân sự chuẩn (DATA_NV — Cục bộ trên máy)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span id="masterCountBadge" class="tag tag-gray">0 NV</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openMasterEmpModal(null)">+ Thêm nhân viên</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="exportMasterExcel()">⬇ Xuất Excel DATA_NV</button>
+        </div>
+      </div>
+
+      <div class="radio-row">
+        <label><input type="radio" name="masterImportMode" value="merge" checked> Ghép &amp; cập nhật theo Mã NV (giữ lại người đã chỉnh tay trên web)</label>
+        <label><input type="radio" name="masterImportMode" value="replace"> Ghi đè toàn bộ danh sách</label>
+      </div>
+
+      <div id="masterDropzone" class="dropzone-light" onclick="document.getElementById('masterFileInput').click()">
+        <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:2px;">📂 Nạp từ Excel có sheet DATA_NV (.xlsx) hoặc file sao lưu (.json)</div>
+        <div style="font-size:12px; color:var(--muted);">Lưu riêng tư trên máy bạn (IndexedDB) — dùng để tự bắt sót sinh nhật, sai STK, tăng/giảm nhân sự hàng tháng</div>
+      </div>
+      <input id="masterFileInput" type="file" accept=".xlsx,.xls,.json" style="display:none" onchange="handleMasterFile(event)">
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; justify-content:space-between;">
+        <div class="pills-scroll" id="masterFilterPills">
+          <button type="button" class="fpill active" data-mf="all" onclick="setMasterFilter('all')">Tất cả</button>
+          <button type="button" class="fpill" data-mf="active" onclick="setMasterFilter('active')">Đang làm</button>
+          <button type="button" class="fpill" data-mf="maternity" onclick="setMasterFilter('maternity')">Thai sản</button>
+          <button type="button" class="fpill" data-mf="resigned" onclick="setMasterFilter('resigned')">Đã nghỉ việc</button>
+          <button type="button" class="fpill" data-mf="no_dob" onclick="setMasterFilter('no_dob')">Thiếu ngày sinh</button>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <input id="masterSearch" type="text" class="input" style="width:210px;" placeholder="Tìm mã NV, tên, STK..." oninput="renderMasterTable()">
+          <button type="button" class="btn btn-sm" onclick="exportMasterJson()">Sao lưu JSON</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearMasterData()">Xóa sạch</button>
+        </div>
+      </div>
+
+      <div id="masterTableWrap" class="table-wrap" style="max-height:46vh; margin-top:10px; display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã NV</th><th>Họ và tên</th><th>Trạng thái</th><th>Bộ phận</th>
+              <th>Ngày sinh</th><th>Ngày ký HĐ</th>
+              <th class="num">LCB CT</th><th class="num">NPT</th><th>Số tài khoản</th><th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="masterTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">2. Lịch sử các kỳ lương đã kiểm toán (để so sánh tăng/giảm theo tháng)</div>
+        <span id="historyCountBadge" class="tag tag-blue">0 kỳ</span>
+      </div>
+      <div id="historyTableContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">3. Chế độ Offline PWA &amp; Tóm tắt quy tắc công thức</div>
+        <span id="pwaBadge" class="tag tag-gray">Đang kiểm tra...</span>
+      </div>
+      <div style="font-size:12.5px; line-height:1.6; color:var(--text);">
+        <p>• <b>Tự động co giãn nhân sự:</b> Mỗi tháng thả file mới vào, app đọc toàn bộ dòng nhân sự hiện có, tự báo <b>NV mới vào</b>, <b>NV đang làm bị vắng mặt</b> và <b>NV ghi nhận nghỉ việc</b> để bạn cập nhật <code>DATA_NV</code> ngay trên web chỉ bằng 1 bấm.</p>
+        <p>• <b>Công thức áp dụng:</b> Bảo hiểm chốt ngày <code>16</code> (công CT+SL <code>&lt; 14</code> ngày: BHXH/BHTN/BH Cty = <code>0</code>, BHYT NLĐ = <code>4,5%</code> nếu ký HĐ trước tháng lương &amp; tổng công <code>&lt; 15</code>); Trần BHXH/BHYT <code>46,8 triệu</code>; Thuế TNCN biểu 2026 (bản thân <code>15,5 triệu</code>, NPT <code>6,2 triệu</code>); tự soi chéo toàn bộ 12 sheet con không bị lỗi <code>VLOOKUP</code> số/chữ.</p>
+      </div>
+      <div style="margin-top:11px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnCacheNow" type="button" class="btn btn-primary btn-sm" onclick="refreshPwaCache()">Lưu đệm Offline (PWA)</button>
+        <button type="button" class="btn btn-sm" onclick="resetDefaultParams()">Đặt lại tham số mặc định</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM NAV (Mobile) -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" data-view="audit" onclick="switchView('audit')">
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <span>Kiểm toán</span>
+  </button>
+  <button class="bnav-item" data-view="summary" onclick="switchView('summary')">
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+    <span>Tổng &amp; CK</span>
+  </button>
+  <button class="bnav-item" data-view="master" onclick="switchView('master')">
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <span>Hồ sơ NV</span>
+  </button>
+</nav>
+
+<!-- MODAL 1: SOI CHI TIẾT 1 NHÂN VIÊN -->
+<div id="modalEmpDetail" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalEmpDetail')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalEmpTitle">Chi tiết đối chiếu nhân viên</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalEmpDetail')">Đóng</button>
+    </div>
+    <div class="modal-body" id="modalEmpBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalEmpDetail')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: THÊM / SỬA HỒ SƠ NHÂN VIÊN (DATA_NV) -->
+<div id="modalMasterEmp" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalMasterEmp')">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3 id="modalMasterEmpTitle">Thêm / Sửa hồ sơ nhân viên</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalMasterEmp')">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="me_orig_id">
+      <div class="form-grid">
+        <div class="fgroup"><label for="me_id">Mã NV *</label><input id="me_id" type="text" class="input" placeholder="VD: 20260128"></div>
+        <div class="fgroup"><label for="me_status">Trạng thái làm việc *</label>
+          <select id="me_status" class="input">
+            <option value="active">Đang làm</option>
+            <option value="maternity">Thai sản</option>
+            <option value="resigned">Đã nghỉ việc</option>
+          </select>
+        </div>
+        <div class="fgroup full"><label for="me_name">Họ và tên *</label><input id="me_name" type="text" class="input" placeholder="VD: Nguyễn Văn A"></div>
+        <div class="fgroup"><label for="me_dept">Bộ phận</label><input id="me_dept" type="text" class="input" placeholder="VD: Vận Hành Máy CNC"></div>
+        <div class="fgroup"><label for="me_dob">Ngày sinh (để bắt sót sinh nhật)</label><input id="me_dob" type="date" class="input"></div>
+        <div class="fgroup"><label for="me_cdate">Ngày ký HĐLĐ Lần 1</label><input id="me_cdate" type="date" class="input"></div>
+        <div class="fgroup"><label for="me_npt">Số người phụ thuộc (NPT)</label><input id="me_npt" type="number" min="0" class="input" placeholder="0"></div>
+        <div class="fgroup"><label for="me_lcb_tv">LCB Thử việc (đ)</label><input id="me_lcb_tv" type="number" step="100000" class="input"></div>
+        <div class="fgroup"><label for="me_lcb_ct">LCB Chính thức (đ)</label><input id="me_lcb_ct" type="number" step="100000" class="input"></div>
+        <div class="fgroup"><label for="me_bank_acc">Số tài khoản ngân hàng</label><input id="me_bank_acc" type="text" class="input"></div>
+        <div class="fgroup"><label for="me_bank_name">Tên ngân hàng</label><input id="me_bank_name" type="text" class="input" placeholder="VD: VIETCOMBANK"></div>
+        <div class="fgroup full"><label for="me_note">Ghi chú (VD: ngày nghỉ việc, ghi chú thai sản...)</label><input id="me_note" type="text" class="input"></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button id="btnDeleteMasterEmp" type="button" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="deleteCurrentMasterEmp()">Xóa NV</button>
+      <div style="display:flex; gap:8px; margin-left:auto;">
+        <button type="button" class="btn btn-sm" onclick="closeModal('modalMasterEmp')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveMasterEmpForm()">Lưu hồ sơ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: ĐỒNG BỘ SUPABASE -->
+<div id="modalCloud" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalCloud')">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3>☁ Đồng bộ Online (Supabase)</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalCloud')">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div id="cloudLoginPanel">
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:11px; line-height:1.5;">
+          Đăng nhập <b>1 lần duy nhất</b> bằng tài khoản <b>Admin</b> của app <b>Quản lý vườn cây</b> để đồng bộ Hồ sơ nhân sự (<code>DATA_NV</code>) và Lịch sử các kỳ lương giữa máy tính văn phòng, laptop ở nhà và điện thoại.
+        </p>
+        <div class="form-grid">
+          <div class="fgroup full">
+            <label for="sb_email">Email tài khoản Admin *</label>
+            <input id="sb_email" type="email" class="input" placeholder="Nhập email đăng nhập Quản lý vườn cây..." autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('sb_password').focus()">
+          </div>
+          <div class="fgroup full">
+            <label for="sb_password">Mật khẩu *</label>
+            <div class="pw-wrap">
+              <input id="sb_password" type="password" class="input" placeholder="Nhập mật khẩu..." autocomplete="current-password" onkeydown="if(event.key==='Enter') loginCloud()">
+              <button type="button" class="pw-eye" onclick="toggleCloudPwVis()" title="Hiện/ẩn mật khẩu" aria-label="Hiện/ẩn mật khẩu">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="cloudLoginError" class="cloud-err-box"></div>
+        <div style="margin-top:12px;">
+          <button id="btnCloudLoginSubmit" type="button" class="btn btn-green" style="width:100%; min-height:42px; font-size:14px;" onclick="loginCloud()">Đăng nhập &amp; Đồng bộ ngay</button>
+        </div>
+      </div>
+
+      <div id="cloudAccountPanel" style="display:none;">
+        <div class="cloud-stat-grid">
+          <div class="cloud-stat-box"><span>Tài khoản đang dùng</span><b id="mCloudEmail">—</b></div>
+          <div class="cloud-stat-box"><span>Trạng thái đồng bộ</span><b id="mCloudState">—</b></div>
+          <div class="cloud-stat-box"><span>Chờ đẩy Offline</span><b id="mCloudPending">Không có</b></div>
+          <div class="cloud-stat-box"><span>Đồng bộ gần nhất</span><b id="mCloudLastSync">—</b></div>
+        </div>
+        <div id="cloudAccountError" class="cloud-err-box" style="margin-bottom:10px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" style="flex:1;" onclick="syncCloudNow({ manual: true })">Đồng bộ ngay</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ lên Cloud</button>
+        </div>
+        <div style="margin-top:9px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="logoutCloud()">Đăng xuất Cloud</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap" class="toast-wrap"></div>
+
+<script>
+/* =========================================================================
+   1. STATE & UTILITIES
+   ========================================================================= */
+const DB_NAME = 'KiemToanLuongXRH_DB';
+const DB_VER = 1;
+let db = null;
+
+const app = {
+  wb: null,
+  fileName: '',
+  masterMap: {}, // { [id]: { id, name, dept, dob, contractDate, lcb_tv, lcb_ct, npt, bankAcc, bankName, status, note } }
+  history: {},   // { 'YYYY-MM': { periodKey, month, year, fileName, savedAt, empCount, totAccGross, totAccNet, totCalcNet, totBhCty, issueCount, empIds, empNames } }
+  audit: null,
+  empFilter: 'issues',
+  masterFilter: 'all',
+  cfg: {
+    stdDays: 26,
+    cutoffDay: 16,
+    capBhxh: 46800000,
+    capBhtnNld: 99200000,
+    capBhtnCty: 88200000,
+    selfDed: 15500000,
+    depDed: 6200000,
+    probPitThreshold: 5000000
+  }
+};
+
+function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+function normTxt(s) { return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim(); }
+function cleanStr(v) { return v === null || v === undefined ? '' : String(v).replace(/\u200a/g, ' ').replace(/\s+/g, ' ').trim(); }
+function cleanId(v) {
+  if (v === null || v === undefined) return '';
+  let s = String(v).trim();
+  if (s.endsWith('.0')) s = s.slice(0, -2);
+  return s;
+}
+function n0(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const x = Number(v);
+  return Number.isFinite(x) ? x : 0;
+}
+function excelRound(val, digits = 0) {
+  const f = Math.pow(10, digits);
+  return val >= 0 ? Math.floor(val * f + 0.5) / f : Math.ceil(val * f - 0.5) / f;
+}
+function fmtVnd(v, showSign = false) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return '0';
+  const r = Math.round(v);
+  const sign = showSign && r > 0 ? '+' : '';
+  return sign + r.toLocaleString('vi-VN');
+}
+function parseExcelDate(v) {
+  if (!v) return null;
+  if (v instanceof Date && !isNaN(v)) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+  if (typeof v === 'number' && v > 20000 && v < 90000) {
+    const utc = Math.round((v - 25569) * 86400 * 1000);
+    const d = new Date(utc);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return null;
+}
+function toIsoDate(d) {
+  if (!d) return '';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function fmtDateVN(dOrIso) {
+  const d = (dOrIso instanceof Date) ? dOrIso : parseExcelDate(dOrIso);
+  if (!d) return '';
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+function extractChinese(name) { const m = String(name || '').match(/[\u4e00-\u9fff]+/g); return m ? m.join('') : ''; }
+function stripChinese(name) { return cleanStr(String(name || '').replace(/[\u4e00-\u9fff]+/g, '')); }
+
+function normalizeEmpStatus(rawStatus, rawNote, rawResignDate) {
+  if (rawStatus === 'active' || rawStatus === 'maternity' || rawStatus === 'resigned') return rawStatus;
+  if (rawResignDate) return 'resigned';
+  const combo = normTxt(`${rawStatus || ''} ${rawNote || ''}`);
+  if (combo.includes('nghi viec') || combo.includes('da nghi') || combo.includes('thoi viec') || combo.includes('resign')) return 'resigned';
+  if (combo.includes('thai san') || combo === 'ts') return 'maternity';
+  return 'active';
+}
+function statusBadgeHtml(st) {
+  if (st === 'resigned') return '<span class="tag tag-gray">Đã nghỉ việc</span>';
+  if (st === 'maternity') return '<span class="tag tag-purple">Thai sản</span>';
+  return '<span class="tag tag-green">Đang làm</span>';
+}
+function showToast(msg, type = 'info') {
+  const w = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  w.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3000);
+}
+
+/* =========================================================================
+   2. INDEXEDDB (MASTER DATA_NV + PERIOD HISTORY)
+   ========================================================================= */
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('store')) d.createObjectStore('store');
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e.target.error);
+  });
+}
+function dbGet(k) {
+  return new Promise((res, rej) => {
+    const req = db.transaction('store', 'readonly').objectStore('store').get(k);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+function dbSet(k, v) {
+  return new Promise((res, rej) => {
+    const req = db.transaction('store', 'readwrite').objectStore('store').put(v, k);
+    req.onsuccess = () => res();
+    req.onerror = () => rej(req.error);
+  });
+}
+async function persistMaster(syncCloud = true) {
+  if (db) await dbSet('master_nv', app.masterMap);
+  if (syncCloud) await markCloudDirty('master');
+}
+async function persistHistory(syncCloud = true) {
+  if (db) await dbSet('audit_history', app.history);
+  if (syncCloud) await markCloudDirty('history');
+}
+
+/* =========================================================================
+   3. SHEET HELPERS
+   ========================================================================= */
+function findSheet(wb, matchers) {
+  for (const fn of matchers) {
+    const hit = wb.SheetNames.find(name => fn(name, normTxt(name)));
+    if (hit) return hit;
+  }
+  return null;
+}
+function getCell(ws, r1, colLetter) { return ws ? (ws[`${colLetter}${r1}`] || null) : null; }
+function cellVal(ws, r1, colLetter) { const c = getCell(ws, r1, colLetter); return c ? c.v : null; }
+function cellNum(ws, r1, colLetter) { return n0(cellVal(ws, r1, colLetter)); }
+function cellFormula(ws, r1, colLetter) { const c = getCell(ws, r1, colLetter); return c && c.f ? String(c.f) : ''; }
+function cellHasFormula(ws, r1, colLetter) { const c = getCell(ws, r1, colLetter); return !!(c && c.f); }
+
+function sumSubSheetById(ws, startRow1, idColLetter, valColLetter) {
+  const map = {};
+  if (!ws || !ws['!ref']) return map;
+  const maxR = XLSX.utils.decode_range(ws['!ref']).e.r + 1;
+  for (let r = startRow1; r <= maxR; r++) {
+    const eid = cleanId(cellVal(ws, r, idColLetter));
+    if (eid && /^\d{4,}$/.test(eid)) map[eid] = (map[eid] || 0) + cellNum(ws, r, valColLetter);
+  }
+  return map;
+}
+
+function detectPayrollPeriod(wb, mainName, wsMain) {
+  const d1 = parseExcelDate(cellVal(wsMain, 2, 'DK'));
+  if (d1) return { year: d1.getFullYear(), month: d1.getMonth() + 1 };
+  const d2 = parseExcelDate(cellVal(wsMain, 3, 'DL'));
+  if (d2) return { year: d2.getFullYear(), month: d2.getMonth() + 1 };
+  const title = cleanStr(cellVal(wsMain, 1, 'M')) + ' ' + cleanStr(cellVal(wsMain, 2, 'M')) + ' ' + app.fileName;
+  let m = title.match(/th[aá]ng\s*(\d{1,2})\s*(?:n[ăa]m\s*)?(\d{4})/i);
+  if (m) return { year: Number(m[2]), month: Number(m[1]) };
+  m = title.match(/(20\d{2})(0[1-9]|1[0-2])/);
+  if (m) return { year: Number(m[1]), month: Number(m[2]) };
+  const now = new Date();
+  return { year: now.getFullYear(), month: now.getMonth() + 1 };
+}
+
+/* =========================================================================
+   4. CORE AUDIT ENGINE + DYNAMIC HEADCOUNT & PRIOR-MONTH RECONCILIATION
+   ========================================================================= */
+function runFullAudit(wb) {
+  const mainName = findSheet(wb, [
+    (raw) => raw.includes('薪資總表') || raw.includes('薪资总表'),
+    (raw, n) => n.includes('bang luong thang') && !raw.includes('基本核薪')
+  ]);
+  if (!mainName) throw new Error('Không tìm thấy sheet bảng lương tổng (ví dụ: "Bang luong thang 11薪資總表").');
+
+  const wsMain = wb.Sheets[mainName];
+  const period = detectPayrollPeriod(wb, mainName, wsMain);
+  const periodKey = `${period.year}-${String(period.month).padStart(2, '0')}`;
+
+  const fileStdDays = cellNum(wsMain, 5, 'AF');
+  if (fileStdDays >= 20 && fileStdDays <= 31 && !app._userEditedStdDays) {
+    app.cfg.stdDays = fileStdDays;
+    document.getElementById('cfgStdDays').value = fileStdDays;
+  }
+  const stdDays = app.cfg.stdDays || 26;
+  const eomonth = new Date(period.year, period.month, 0);
+  const cutoffDate = new Date(period.year, period.month - 1, app.cfg.cutoffDay || 16);
+
+  const sHx = findSheet(wb, [(r) => r.includes('基本核薪')]);
+  const sTong = findSheet(wb, [(r, n) => n.includes('bang tong') || r.includes('总表')]);
+  const sCktt = findSheet(wb, [(r, n) => n === 'cktt' || n.includes('chuyen khoan')]);
+  const sAn = findSheet(wb, [(r, n) => n.includes('tien an') || n.includes('bu tien')]);
+  const sSl = findSheet(wb, [(r, n) => n.includes('san luong') || r.includes('产量')]);
+  const sHs = findSheet(wb, [(r, n) => r.includes('绩效') || n.includes('hieu suat')]);
+  const sSn = findSheet(wb, [(r, n) => n.includes('sinh nhat') || r.includes('生日')]);
+  const sCd = findSheet(wb, [(r, n) => n.includes('cong doan') || r.includes('工会')]);
+  const sGt = findSheet(wb, [(r, n) => n.includes('gioi thieu')]);
+  const sT13 = findSheet(wb, [(r, n) => n.includes('thang 13') || r.includes('年终')]);
+  const sKt = findSheet(wb, [(r, n) => (n.includes('khau tru') || r.includes('扣钱')) && !n.includes('bhyt')]);
+  const sKtBh = findSheet(wb, [(r, n) => (n.includes('khau tru') || r.includes('扣钱')) && n.includes('bhyt')]);
+  const sNpt = findSheet(wb, [(r, n) => n === 'npt' || n.includes('phu thuoc')]);
+
+  const anMap = sAn ? sumSubSheetById(wb.Sheets[sAn], 5, 'B', 'H') : {};
+  const slMap = sSl ? sumSubSheetById(wb.Sheets[sSl], 5, 'A', 'I') : {};
+  const hsMap = sHs ? sumSubSheetById(wb.Sheets[sHs], 4, 'B', 'L') : {};
+  const snMap = sSn ? sumSubSheetById(wb.Sheets[sSn], 5, 'B', 'G') : {};
+  const cdMap = sCd ? sumSubSheetById(wb.Sheets[sCd], 5, 'B', 'F') : {};
+  const gtMap = sGt ? sumSubSheetById(wb.Sheets[sGt], 5, 'B', 'J') : {};
+  const t13Map = sT13 ? sumSubSheetById(wb.Sheets[sT13], 5, 'B', 'I') : {};
+  const ktMap = sKt ? sumSubSheetById(wb.Sheets[sKt], 5, 'B', 'E') : {};
+  const ktBhMap = sKtBh ? sumSubSheetById(wb.Sheets[sKtBh], 5, 'B', 'E') : {};
+  const nptMap = sNpt ? sumSubSheetById(wb.Sheets[sNpt], 5, 'B', 'F') : {};
+
+  const hxMap = {};
+  if (sHx) {
+    const wsH = wb.Sheets[sHx];
+    const maxR = XLSX.utils.decode_range(wsH['!ref']).e.r + 1;
+    for (let r = 5; r <= maxR; r++) {
+      const eid = cleanId(cellVal(wsH, r, 'B'));
+      if (eid && /^\d{4,}$/.test(eid)) {
+        hxMap[eid] = {
+          lcb_tv: cellNum(wsH, r, 'K'), lcb_ct: cellNum(wsH, r, 'R'),
+          note: cleanStr(cellVal(wsH, r, 'Z'))
+        };
+      }
+    }
+  }
+
+  const mainRange = XLSX.utils.decode_range(wsMain['!ref']);
+  const maxMainR = mainRange.e.r + 1;
+  const employees = [];
+  const empFindings = [];
+  const techFindings = [];
+  let textIdCount = 0, numIdCount = 0, oldCapFormulaCount = 0, pieceworkInCkTotal = 0;
+  const cnNameGroups = {};
+
+  for (let r = 9; r <= maxMainR; r++) {
+    const idCell = getCell(wsMain, r, 'B');
+    const eid = cleanId(idCell ? idCell.v : null);
+    if (!eid || !/^\d{4,}$/.test(eid)) continue;
+
+    if (idCell.t === 's') textIdCount++; else numIdCount++;
+
+    const nameRaw = cleanStr(cellVal(wsMain, r, 'C'));
+    const viName = stripChinese(nameRaw);
+    const cnName = extractChinese(nameRaw);
+    if (cnName.length >= 2) {
+      if (!cnNameGroups[cnName]) cnNameGroups[cnName] = [];
+      cnNameGroups[cnName].push({ eid, viName, row: r });
+    }
+
+    const status = cleanStr(cellVal(wsMain, r, 'E'));
+    const dept = cleanStr(cellVal(wsMain, r, 'H'));
+    const cdate = parseExcelDate(cellVal(wsMain, r, 'G'));
+    const lcb_tv = cellNum(wsMain, r, 'M');
+    const lcb_ct = cellNum(wsMain, r, 'N');
+
+    const o = cellNum(wsMain, r, 'O'), p = cellNum(wsMain, r, 'P'), q = cellNum(wsMain, r, 'Q'), r_bu = cellNum(wsMain, r, 'R');
+    const s_dem_tv = cellNum(wsMain, r, 'S'), t_tn = cellNum(wsMain, r, 'T'), u_kh = cellNum(wsMain, r, 'U'), v_pt = cellNum(wsMain, r, 'V');
+    const w_sl = cellNum(wsMain, r, 'W');
+    const x_tt = cellNum(wsMain, r, 'X'), y_le = cellNum(wsMain, r, 'Y'), z_pn = cellNum(wsMain, r, 'Z'), aa_bu = cellNum(wsMain, r, 'AA');
+    const ab_dem_ct = cellNum(wsMain, r, 'AB'), ac_tn = cellNum(wsMain, r, 'AC'), ad_kh = cellNum(wsMain, r, 'AD'), ae_pt = cellNum(wsMain, r, 'AE');
+
+    const cong_tv_sum = o + p + q + r_bu + s_dem_tv + t_tn + u_kh + v_pt;
+    const cong_ct_sum = x_tt + y_le + z_pn + aa_bu + ab_dem_ct + ac_tn + ad_kh + ae_pt;
+    const tot_days = cong_tv_sum + w_sl + cong_ct_sum;
+    const ag_kl_tv = cellNum(wsMain, r, 'AG'), ah_kp_tv = cellNum(wsMain, r, 'AH');
+    const aq_kl_ct = cellNum(wsMain, r, 'AQ'), ar_kp_ct = cellNum(wsMain, r, 'AR');
+
+    const calc_af = (lcb_tv / stdDays * (o + p + q + r_bu + t_tn + u_kh + v_pt) + lcb_tv / stdDays * s_dem_tv * 1.3)
+                  + (lcb_ct / stdDays * (x_tt + y_le + z_pn + aa_bu + ac_tn + ad_kh + ae_pt) + lcb_ct / stdDays * ab_dem_ct * 1.3);
+    const acc_af = cellNum(wsMain, r, 'AF');
+
+    const otTv = ['AS','AT','AU','AV','AW','AX','AY','AZ'].map(c => cellNum(wsMain, r, c));
+    const otCt = ['BA','BC','BD','BE','BF','BG','BH','BI'].map(c => cellNum(wsMain, r, c));
+    const otRates = [1.3, 1.5, 2.0, 2.1, 2.0, 2.7, 3.0, 3.9];
+    const calc_bk = (lcb_tv / (stdDays * 8)) * otTv.reduce((s, h, i) => s + h * otRates[i], 0)
+                  + (lcb_ct / (stdDays * 8)) * otCt.reduce((s, h, i) => s + h * otRates[i], 0);
+    const acc_bk = cellNum(wsMain, r, 'BK');
+    const calc_ot_exempt = calc_bk - (lcb_tv / (stdDays * 8)) * otTv.reduce((a, b) => a + b, 0)
+                                   - (lcb_ct / (stdDays * 8)) * otCt.reduce((a, b) => a + b, 0);
+
+    const bl = cellNum(wsMain, r, 'BL'), bm = cellNum(wsMain, r, 'BM'), bn = cellNum(wsMain, r, 'BN'), bp = cellNum(wsMain, r, 'BP'), bq = cellNum(wsMain, r, 'BQ');
+    const br = cellNum(wsMain, r, 'BR'), bs = cellNum(wsMain, r, 'BS'), bt = cellNum(wsMain, r, 'BT'), bv = cellNum(wsMain, r, 'BV'), bw = cellNum(wsMain, r, 'BW');
+    const calc_by = bl / stdDays * cong_tv_sum + br / stdDays * cong_ct_sum;
+    const calc_bz = bm / stdDays * cong_tv_sum + bs / stdDays * cong_ct_sum;
+    const calc_ca = bn / stdDays * cong_tv_sum + bt / stdDays * cong_ct_sum;
+    const calc_cc = bp / stdDays * cong_tv_sum + bv / stdDays * cong_ct_sum;
+    const calc_cd = bq / stdDays * cong_tv_sum + bw / stdDays * cong_ct_sum;
+    const acc_by = cellNum(wsMain, r, 'BY'), acc_bz = cellNum(wsMain, r, 'BZ'), acc_ca = cellNum(wsMain, r, 'CA');
+    const acc_cc = cellNum(wsMain, r, 'CC'), acc_cd = cellNum(wsMain, r, 'CD');
+
+    const isResignedInFile = status.toUpperCase().includes('NGHỈ');
+    const missCc = aq_kl_ct + ag_kl_tv + ah_kp_tv + ar_kp_ct;
+    let calc_cb = 0;
+    if (!isResignedInFile && (o + w_sl + x_tt) >= 2 && (ah_kp_tv + ar_kp_ct) === 0 && missCc < 2.5) {
+      const baseCc = missCc >= 1.5 ? 100000 : (missCc >= 0.625 ? 200000 : (missCc >= 0.0625 ? 250000 : 300000));
+      calc_cb = (cdate && cdate <= eomonth) ? baseCc : (baseCc / stdDays * (o + w_sl + x_tt));
+    }
+    const acc_cb = cellNum(wsMain, r, 'CB');
+    const cbHardcoded = !cellHasFormula(wsMain, r, 'CB') && acc_cb !== 0;
+
+    const calc_cg = sAn ? (anMap[eid] || 0) : cellNum(wsMain, r, 'CG');
+    const calc_ch = sHs ? (hsMap[eid] || 0) : cellNum(wsMain, r, 'CH');
+    const calc_ci = sSn ? (snMap[eid] || 0) : cellNum(wsMain, r, 'CI');
+    const calc_cj = sGt ? (gtMap[eid] || 0) : cellNum(wsMain, r, 'CJ');
+    const calc_sl = sSl ? (slMap[eid] || 0) : (cellNum(wsMain, r, 'BX') + cellNum(wsMain, r, 'CK'));
+    const calc_cn = sT13 ? (t13Map[eid] || 0) : cellNum(wsMain, r, 'CN');
+    const calc_cp = sKt ? (ktMap[eid] || 0) : cellNum(wsMain, r, 'CP');
+    const calc_cq = sKtBh ? (ktBhMap[eid] || 0) : cellNum(wsMain, r, 'CQ');
+    const calc_di = sCd ? (cdMap[eid] || 0) : cellNum(wsMain, r, 'DI');
+    const calc_de = sNpt ? (nptMap[eid] || 0) : cellNum(wsMain, r, 'DE');
+
+    const acc_cg = cellNum(wsMain, r, 'CG'), acc_ch = cellNum(wsMain, r, 'CH'), acc_ci = cellNum(wsMain, r, 'CI'), acc_cj = cellNum(wsMain, r, 'CJ');
+    const acc_bx = cellNum(wsMain, r, 'BX'), acc_ck = cellNum(wsMain, r, 'CK'), acc_cm = cellNum(wsMain, r, 'CM'), acc_cn = cellNum(wsMain, r, 'CN');
+    const acc_cp = cellNum(wsMain, r, 'CP'), acc_cq = cellNum(wsMain, r, 'CQ');
+    const acc_di = cellNum(wsMain, r, 'DI'), acc_dj = cellNum(wsMain, r, 'DJ'), acc_de = cellNum(wsMain, r, 'DE');
+    if (acc_ck > 0 && acc_bx === 0 && Math.abs(acc_ck - calc_sl) < 1) pieceworkInCkTotal += acc_ck;
+
+    const calc_ce = calc_by + calc_bz + calc_ca + calc_cb + calc_cc + calc_cd;
+    const acc_ce = cellNum(wsMain, r, 'CE');
+    const calc_gross = calc_af + calc_bk + calc_ce + calc_sl + calc_cg + calc_ch + calc_ci + calc_cj + acc_cm + calc_cn - calc_cp - calc_cq;
+    const acc_gross = cellNum(wsMain, r, 'CR');
+
+    const masterEmp = app.masterMap[eid] || null;
+    const hxEmp = hxMap[eid] || null;
+    const isMat = (hxEmp && ['TS','THAI SAN','THAI SẢN'].includes(hxEmp.note.toUpperCase()))
+               || (masterEmp && masterEmp.status === 'maternity');
+    if (cellFormula(wsMain, r, 'CS').includes('29800000')) oldCapFormulaCount++;
+
+    const ctPlusSl = cong_ct_sum + w_sl;
+    let calc_cs = 0, calc_ct = 0, calc_cu = 0, calc_cw = 0, calc_cx = 0, calc_cy = 0, calc_cz = 0;
+    if (cdate && cdate < cutoffDate && !isMat) {
+      const capBh = Math.min(lcb_ct, app.cfg.capBhxh);
+      const capTnNld = Math.min(lcb_ct, app.cfg.capBhtnNld);
+      const capTnCty = Math.min(lcb_ct, app.cfg.capBhtnCty);
+      if (ctPlusSl < 14) {
+        const signedThisMonth = (cdate.getFullYear() === period.year && (cdate.getMonth() + 1) === period.month);
+        if (!signedThisMonth) calc_ct = excelRound(capBh * (tot_days < 15 ? 0.045 : 0.015), 0);
+      } else {
+        calc_cs = excelRound(capBh * 0.08, 0);
+        calc_ct = excelRound(capBh * (tot_days < 15 ? 0.045 : 0.015), 0);
+        calc_cu = excelRound(capTnNld * 0.01, 0);
+        calc_cw = excelRound(capBh * 0.17, 0);
+        calc_cx = excelRound(capBh * 0.005, 0);
+        calc_cy = excelRound(capBh * 0.03, 0);
+        calc_cz = excelRound(capTnCty * 0.01, 0);
+      }
+    }
+    const calc_bh_nld = calc_cs + calc_ct + calc_cu;
+    const calc_bh_cty = calc_cw + calc_cx + calc_cy + calc_cz;
+    const acc_bh_nld = cellNum(wsMain, r, 'CV');
+    const acc_bh_cty = cellNum(wsMain, r, 'DA');
+
+    const calc_taxable = Math.max(0, calc_gross - calc_bh_nld - app.cfg.selfDed - calc_de * app.cfg.depDed - calc_ot_exempt - calc_cg);
+    let calc_pit = 0;
+    if (!cdate || cdate > eomonth) {
+      calc_pit = calc_gross >= app.cfg.probPitThreshold ? excelRound(calc_gross * 0.10, 0) : 0;
+    } else {
+      const bks = [[0.05,0],[0.10,500000],[0.20,3500000],[0.30,9500000],[0.35,14500000]];
+      calc_pit = excelRound(Math.max(0, ...bks.map(([rt, sub]) => calc_taxable * rt - sub)), 0);
+    }
+    const acc_pit = cellNum(wsMain, r, 'DH');
+
+    const calc_net = excelRound(calc_gross - calc_bh_nld - calc_di - calc_pit - acc_dj, -3);
+    const acc_net = cellNum(wsMain, r, 'DK');
+    const net_diff = calc_net - acc_net;
+
+    const reasons = [];
+    const tags = new Set();
+    const pushEmpIssue = (sev, cat, cellRef, title, detail, fix, diffVal = 0) => {
+      reasons.push(title); tags.add(cat);
+      empFindings.push({ sev, cat, eid, name: viName, dept, row: r, cellRef, title, detail, fix, diffVal });
+    };
+
+    if (Math.abs(calc_af - acc_af) > 50) pushEmpIssue('high', 'luong', `AF${r}`, 'Lệch Lương ngày công / ca đêm', `Kế toán = ${fmtVnd(acc_af)} đ | Công thức = ${fmtVnd(calc_af)} đ (lệch ${fmtVnd(calc_af - acc_af, true)} đ).`, `Kiểm tra công thức ô AF${r} và công chuẩn ${stdDays}.`, calc_af - acc_af);
+    if (Math.abs(calc_bk - acc_bk) > 50) pushEmpIssue('high', 'luong', `BK${r}`, 'Lệch Tiền tăng ca', `Kế toán = ${fmtVnd(acc_bk)} đ | Công thức = ${fmtVnd(calc_bk)} đ (lệch ${fmtVnd(calc_bk - acc_bk, true)} đ).`, `Kiểm tra hệ số tăng ca ô BK${r}.`, calc_bk - acc_bk);
+    const accPcOther = acc_by + acc_bz + acc_ca + acc_cc + acc_cd;
+    const calcPcOther = calc_by + calc_bz + calc_ca + calc_cc + calc_cd;
+    if (Math.abs(calcPcOther - accPcOther) > 50) pushEmpIssue('high', 'luong', `BY${r}:CD${r}`, 'Lệch Phụ cấp theo ngày công', `Tổng 5 phụ cấp: KT = ${fmtVnd(accPcOther)} đ | CT = ${fmtVnd(calcPcOther)} đ.`, `Kiểm tra cột BY..CD dòng ${r}.`, calcPcOther - accPcOther);
+    if (Math.abs(calc_cb - acc_cb) > 50) pushEmpIssue('med', 'cc', `CB${r}`, cbHardcoded ? 'Chuyên cần bị ghi đè thủ công' : 'Lệch Trợ cấp chuyên cần', `KT = ${fmtVnd(acc_cb)} đ${cbHardcoded ? ' (nhập tay cứng)' : ''} | CT = ${fmtVnd(calc_cb)} đ (nghỉ KL+KP = ${missCc} ngày).`, `Xác nhận lý do giữ chuyên cần; nếu không duyệt sửa ô CB${r} về ${fmtVnd(calc_cb)} đ.`, calc_cb - acc_cb);
+    if (Math.abs(calc_ci - acc_ci) > 10) pushEmpIssue('high', 'sub', `CI${r}`, 'Lệch Tiền sinh nhật (lỗi kéo từ sheet con)', `Sheet "${sSn}" có ${fmtVnd(calc_ci)} đ nhưng CI${r} = ${fmtVnd(acc_ci)} đ (Mã NV ô B${r} định dạng ${idCell.t === 's' ? 'Chữ (Text)' : 'Số'} làm hỏng VLOOKUP).`, `Đổi Mã NV ô B${r} về dạng Số hoặc cập nhật CI${r} = ${fmtVnd(calc_ci)} đ.`, calc_ci - acc_ci);
+    if (Math.abs(calc_cg - acc_cg) > 10) pushEmpIssue('high', 'sub', `CG${r}`, 'Lệch Tiền bù ăn / bổ sung', `Sheet "${sAn}" = ${fmtVnd(calc_cg)} đ nhưng CG${r} = ${fmtVnd(acc_cg)} đ.`, `Kiểm tra SUMIF/định dạng Mã NV ô CG${r}.`, calc_cg - acc_cg);
+    if (Math.abs(calc_ch - acc_ch) > 10) pushEmpIssue('high', 'sub', `CH${r}`, 'Lệch Thưởng hiệu suất', `Sheet "${sHs}" = ${fmtVnd(calc_ch)} đ nhưng CH${r} = ${fmtVnd(acc_ch)} đ.`, `Kiểm tra VLOOKUP ô CH${r}.`, calc_ch - acc_ch);
+    if (Math.abs(calc_cj - acc_cj) > 10) pushEmpIssue('high', 'sub', `CJ${r}`, 'Lệch Giới thiệu lao động', `Sheet "${sGt}" = ${fmtVnd(calc_cj)} đ nhưng CJ${r} = ${fmtVnd(acc_cj)} đ.`, `Kiểm tra cột CJ${r}.`, calc_cj - acc_cj);
+    if (Math.abs(calc_sl - (acc_bx + acc_ck)) > 10) pushEmpIssue('high', 'sub', `BX${r}/CK${r}`, 'Lệch Tiền sản lượng', `Sheet "${sSl}" = ${fmtVnd(calc_sl)} đ nhưng BX+CK = ${fmtVnd(acc_bx + acc_ck)} đ.`, `Kiểm tra SUMIF sản lượng dòng ${r}.`, calc_sl - (acc_bx + acc_ck));
+    if (Math.abs(calc_di - acc_di) > 10) pushEmpIssue('med', 'sub', `DI${r}`, 'Lệch Phí công đoàn', `Sheet "${sCd}" = ${fmtVnd(calc_di)} đ nhưng DI${r} = ${fmtVnd(acc_di)} đ.`, `Kiểm tra cột DI${r}.`, -(calc_di - acc_di));
+    if (Math.abs(calc_cp - acc_cp) > 10) pushEmpIssue('high', 'sub', `CP${r}`, 'Lệch Khấu trừ đồng phục/thẻ', `Sheet "${sKt}" = ${fmtVnd(calc_cp)} đ nhưng CP${r} = ${fmtVnd(acc_cp)} đ.`, `Kiểm tra cột CP${r}.`, -(calc_cp - acc_cp));
+    if (Math.abs(calc_de - acc_de) > 0.01) pushEmpIssue('med', 'sub', `DE${r}`, 'Lệch Số NPT', `Sheet "${sNpt}" = ${calc_de} NPT nhưng DE${r} = ${acc_de} NPT.`, `Cập nhật lại ô DE${r}.`, 0);
+    if (Math.abs(calc_bh_nld - acc_bh_nld) > 50 || Math.abs(calc_bh_cty - acc_bh_cty) > 50) {
+      const noteLow = ctPlusSl < 14 ? ` (Công CT+SL = ${ctPlusSl.toFixed(2)} < 14 ngày!)` : '';
+      pushEmpIssue('high', 'bh', `CS${r}:DA${r}`, `Lệch Bảo hiểm bắt buộc${noteLow}`,
+        `NLĐ: KT = ${fmtVnd(acc_bh_nld)} đ vs CT = ${fmtVnd(calc_bh_nld)} đ (${fmtVnd(calc_bh_nld - acc_bh_nld, true)} đ) • Cty: KT = ${fmtVnd(acc_bh_cty)} đ vs CT = ${fmtVnd(calc_bh_cty)} đ (${fmtVnd(calc_bh_cty - acc_bh_cty, true)} đ).`,
+        ctPlusSl < 14 ? `Công < 14 ngày: xác nhận không đóng BHXH/BHTN/BH Cty, chỉ thu 4,5% BHYT (${fmtVnd(calc_ct)} đ) ở CT${r}.` : `Kiểm tra ngày ký HĐLĐ (G${r}), thai sản & mức trần BHXH.`,
+        -(calc_bh_nld - acc_bh_nld));
+    }
+    if (Math.abs(calc_pit - acc_pit) > 200) pushEmpIssue('med', 'pit', `DH${r}`, 'Lệch Thuế TNCN', `KT = ${fmtVnd(acc_pit)} đ | CT = ${fmtVnd(calc_pit)} đ (lệch ${fmtVnd(calc_pit - acc_pit, true)} đ).`, `Kiểm tra lại ô DH${r} sau khi chỉnh Gross/Chuyên cần/BHXH.`, -(calc_pit - acc_pit));
+    if (Math.abs(net_diff) >= 1000 && reasons.length === 0) pushEmpIssue('high', 'net', `DK${r}`, 'Lệch Lương thực nhận', `KT = ${fmtVnd(acc_net)} đ | CT = ${fmtVnd(calc_net)} đ (lệch ${fmtVnd(net_diff, true)} đ).`, `Kiểm tra lại công thức ô DK${r}.`, net_diff);
+
+    // Master DATA_NV cross-checks
+    if (masterEmp) {
+      if (masterEmp.dob) {
+        const dObj = parseExcelDate(masterEmp.dob);
+        if (dObj && (dObj.getMonth() + 1) === period.month && acc_ci === 0 && calc_ci === 0) {
+          pushEmpIssue('high', 'sub', `CI${r}`, `Sót tiền sinh nhật tháng ${period.month} (theo DATA_NV)`,
+            `Theo DATA_NV, nhân viên sinh ngày ${fmtDateVN(dObj)} nhưng chưa có trong sheet "${sSn || 'sinh nhật'}" và CI${r} = 0 đ.`,
+            `Bổ sung ${viName} (${eid}) vào sheet sinh nhật (100.000 đ).`, 100000);
+        }
+      }
+      if (masterEmp.lcb_ct > 0 && Math.abs(masterEmp.lcb_ct - lcb_ct) > 100) {
+        pushEmpIssue('med', 'luong', `N${r}`, 'LCB Chính thức khác hồ sơ DATA_NV', `File KT = ${fmtVnd(lcb_ct)} đ | DATA_NV = ${fmtVnd(masterEmp.lcb_ct)} đ.`, `Xác nhận điều chỉnh lương hoặc cập nhật lại DATA_NV.`, 0);
+      }
+      if (masterEmp.npt !== null && masterEmp.npt !== undefined && Math.abs(masterEmp.npt - acc_de) > 0) {
+        pushEmpIssue('med', 'sub', `DE${r}`, 'Số NPT khác hồ sơ DATA_NV', `File KT = ${acc_de} NPT | DATA_NV = ${masterEmp.npt} NPT.`, `Đối chiếu lại hồ sơ NPT.`, 0);
+      }
+    }
+    if (hxEmp && (Math.abs(hxEmp.lcb_ct - lcb_ct) > 10 || Math.abs(hxEmp.lcb_tv - lcb_tv) > 10)) {
+      pushEmpIssue('high', 'luong', `M${r}/N${r}`, 'LCB khác sheet 基本核薪', `Bảng tổng: TV=${fmtVnd(lcb_tv)}, CT=${fmtVnd(lcb_ct)} vs 基本核薪: TV=${fmtVnd(hxEmp.lcb_tv)}, CT=${fmtVnd(hxEmp.lcb_ct)}.`, `Kiểm tra lại link từ sheet 基本核薪.`, 0);
+    }
+
+    employees.push({
+      row: r, eid, name: viName, rawName: nameRaw, dept, status, isResignedInFile, cdate,
+      tot_days, cong_tv_sum, cong_ct_sum, w_sl, s_dem_tv, ab_dem_ct, missCc,
+      lcb_tv, lcb_ct,
+      acc_af, calc_af, acc_bk, calc_bk, acc_ce, calc_ce,
+      acc_by, calc_by, acc_bz, calc_bz, acc_ca, calc_ca, acc_cb, calc_cb, cbHardcoded, acc_cc, calc_cc, acc_cd, calc_cd,
+      acc_cg, calc_cg, acc_ch, calc_ch, acc_ci, calc_ci, acc_cj, calc_cj,
+      acc_sl: acc_bx + acc_ck, calc_sl, acc_bx, acc_ck, acc_cn, calc_cn, acc_cp, calc_cp, acc_cq, calc_cq,
+      acc_gross, calc_gross,
+      acc_bh_nld, calc_bh_nld, acc_bh_cty, calc_bh_cty,
+      acc_pit, calc_pit, acc_di, calc_di, acc_dj, acc_de, calc_de,
+      acc_net, calc_net, net_diff,
+      bankAcc: cleanStr(cellVal(wsMain, r, 'DN')),
+      bankName: cleanStr(cellVal(wsMain, r, 'DO')),
+      reasons, tags: Array.from(tags),
+      hasIssue: reasons.length > 0 || Math.abs(net_diff) >= 1000
+    });
+  }
+
+  // HEADCOUNT RECONCILIATION vs DATA_NV (New Hires / Missing Active / Resigned-in-Month)
+  const fileIdSet = new Set(employees.map(e => e.eid));
+  const masterList = Object.values(app.masterMap);
+  const hcNewHires = masterList.length ? employees.filter(e => !app.masterMap[e.eid]) : [];
+  const hcMissingActive = masterList.filter(m => m.status !== 'resigned' && !fileIdSet.has(m.id));
+  const hcResignedToSync = employees.filter(e => e.isResignedInFile && app.masterMap[e.eid] && app.masterMap[e.eid].status !== 'resigned');
+
+  // PERIOD-OVER-PERIOD COMPARISON (Find latest saved period < current periodKey)
+  const priorKeys = Object.keys(app.history || {}).filter(k => k !== periodKey).sort();
+  const prevKey = priorKeys.filter(k => k < periodKey).pop() || priorKeys.pop() || null;
+  const prevSnap = prevKey ? app.history[prevKey] : null;
+  let momDiff = null;
+  if (prevSnap) {
+    const prevSet = new Set(prevSnap.empIds || []);
+    const joinedIds = employees.filter(e => !prevSet.has(e.eid)).map(e => `${e.name} (${e.eid})`);
+    const leftIds = (prevSnap.empIds || []).filter(id => !fileIdSet.has(id)).map(id => `${(prevSnap.empNames && prevSnap.empNames[id]) || 'NV'} (${id})`);
+    const totAccNetCur = employees.reduce((s, e) => s + e.acc_net, 0);
+    const totAccGrossCur = employees.reduce((s, e) => s + e.acc_gross, 0);
+    const totBhCtyCur = employees.reduce((s, e) => s + e.acc_bh_cty, 0);
+    momDiff = {
+      prevKey,
+      prevLabel: `T${String(prevSnap.month).padStart(2,'0')}/${prevSnap.year}`,
+      empDelta: employees.length - (prevSnap.empCount || 0),
+      netDelta: totAccNetCur - (prevSnap.totAccNet || 0),
+      netPct: prevSnap.totAccNet ? ((totAccNetCur - prevSnap.totAccNet) / prevSnap.totAccNet * 100) : 0,
+      grossDelta: totAccGrossCur - (prevSnap.totAccGross || 0),
+      bhCtyDelta: totBhCtyCur - (prevSnap.totBhCty || 0),
+      joinedIds, leftIds
+    };
+  }
+
+  // Technical findings
+  if (textIdCount > 0 && numIdCount > 0) {
+    techFindings.push({
+      sev: 'high', title: `Mã NV bị trộn định dạng Số (${numIdCount}) và Chữ (${textIdCount})`,
+      detail: `Trên "${mainName}", ${textIdCount} mã NV lưu dạng Text lẫn ${numIdCount} mã dạng Number — gây hỏng hàm VLOOKUP kéo dữ liệu từ sheet con.`,
+      fix: `Bôi đen cột B ở bảng lương tổng & sheet phụ → Data → Text to Columns → Finish để chuẩn hóa về 1 kiểu.`
+    });
+  }
+  Object.entries(cnNameGroups).forEach(([cn, list]) => {
+    if (list.length > 1) {
+      techFindings.push({
+        sev: 'info', title: `Trùng tên tiếng Trung "${cn}" ở ${list.length} nhân viên`,
+        detail: list.map(x => `${x.viName} (${x.eid}, dòng ${x.row})`).join(' • '),
+        fix: `Kế toán copy bị dính tên chữ Hoa từ dòng trên — chỉnh lại cho đúng nhân sự.`
+      });
+    }
+  });
+  if (pieceworkInCkTotal > 0) {
+    techFindings.push({
+      sev: 'med', title: `Tiền sản lượng (${fmtVnd(pieceworkInCkTotal)} đ) đặt ở cột CK thay vì cột BX`,
+      detail: `Làm cột CF và Bảng Tổng (BANG TONG) bị thiếu hơn ${fmtVnd(pieceworkInCkTotal)} đ tổng lương.`,
+      fix: `Chuyển SUMIF sản lượng về cột BX hoặc sửa cột C của BANG TONG cộng từ cột CR.`
+    });
+  }
+  if (oldCapFormulaCount > 0) {
+    techFindings.push({
+      sev: 'info', title: `Công thức BHXH kế toán vẫn dùng trần cũ 29.800.000 đ (${oldCapFormulaCount} dòng)`,
+      detail: `Mức trần hiện hành là 46.800.000 đ (20 × 2.340.000 đ). Sẽ tính thiếu nếu có nhân sự LCB > 29,8 triệu.`,
+      fix: `Đổi 29800000 → 46800000 ở cột CS, CT, CW, CX, CY.`
+    });
+  }
+
+  // Audit BANG TONG
+  const btRows = [], btAlerts = [];
+  if (sTong) {
+    const wsT = wb.Sheets[sTong];
+    const deptAgg = {};
+    employees.forEach(e => {
+      const k = normTxt(e.dept);
+      if (!deptAgg[k]) deptAgg[k] = { dept: e.dept, cnt: 0, gross: 0, bh: 0, pit: 0, net: 0 };
+      deptAgg[k].cnt++; deptAgg[k].gross += e.acc_gross; deptAgg[k].bh += e.acc_bh_nld; deptAgg[k].pit += e.acc_pit; deptAgg[k].net += e.acc_net;
+    });
+    const maxTR = Math.min(25, XLSX.utils.decode_range(wsT['!ref']).e.r + 1);
+    let btSumGross = 0, btSumOtherDed = 0, btSumPit = 0;
+    for (let r = 5; r <= maxTR; r++) {
+      const stt = cellVal(wsT, r, 'A'), dName = cleanStr(cellVal(wsT, r, 'B'));
+      if (!dName || String(stt).toLowerCase().includes('tổng')) break;
+      if (typeof stt !== 'number') continue;
+      const btCnt = cellNum(wsT, r, 'H'), btGross = cellNum(wsT, r, 'C'), btBh = cellNum(wsT, r, 'D');
+      const btPit = cellNum(wsT, r, 'E'), btOther = cellNum(wsT, r, 'F'), btNet = cellNum(wsT, r, 'G');
+      btSumGross += btGross; btSumOtherDed += btOther; btSumPit += btPit;
+      const act = deptAgg[normTxt(dName)] || { cnt: 0, gross: 0, bh: 0, pit: 0, net: 0 };
+      const fNet = cellFormula(wsT, r, 'G');
+      if (btCnt !== act.cnt || Math.abs(btNet - act.net) > 100) {
+        btAlerts.push({
+          sev: 'high', title: `BANG TONG dòng ${r} (${dName}) sai số NV / thực lãnh`,
+          detail: `BANG TONG: ${btCnt} người (${fmtVnd(btNet)} đ) vs Chi tiết: ${act.cnt} người (${fmtVnd(act.net)} đ).${fNet.includes('$DH$') ? ' (Ô G' + r + ' bị dán nhầm cột Thuế $DH$!)' : ''}`,
+          fix: `Sửa lại công thức SUMIF dòng ${r} trên "${sTong}".`
+        });
+      }
+      btRows.push({ row: r, dept: dName, btCnt, actCnt: act.cnt, btGross, actGross: act.gross, btBh, actBh: act.bh, btPit, btOther, btNet, actNet: act.net });
+    }
+    const totActGross = employees.reduce((s, e) => s + e.acc_gross, 0);
+    if (Math.abs(btSumGross - totActGross) > 1000) {
+      btAlerts.push({
+        sev: 'high', title: `BANG TONG cột C (Tổng lương) thiếu ${fmtVnd(totActGross - btSumGross)} đ`,
+        detail: `Cột C cộng từ CF (${fmtVnd(btSumGross)} đ) thay vì CR (${fmtVnd(totActGross)} đ) nên bỏ sót Tiền sản lượng & thưởng.`,
+        fix: `Sửa vùng cộng cột C trên "${sTong}" sang cột $CR$.`
+      });
+    }
+    if (btSumPit > 0 && Math.abs(btSumOtherDed - btSumPit) < 10) {
+      btAlerts.push({
+        sev: 'med', title: `BANG TONG cột F (Các khoản trừ khác) bị cộng trùng Thuế TNCN (${fmtVnd(btSumOtherDed)} đ)`,
+        detail: `Cột F tham chiếu nhầm cùng cột $DH$ giống cột E.`,
+        fix: `Sửa công thức cột F trỏ về Khấu trừ + Công đoàn.`
+      });
+    }
+  }
+
+  // Audit CKTT
+  const ckRows = [], ckAlerts = [];
+  let ckSum = 0;
+  if (sCktt) {
+    const wsC = wb.Sheets[sCktt];
+    const maxCR = XLSX.utils.decode_range(wsC['!ref']).e.r + 1;
+    let empIdx = 0;
+    for (let r = 5; r <= maxCR; r++) {
+      const stt = cellVal(wsC, r, 'A'), cName = cleanStr(cellVal(wsC, r, 'B'));
+      if (!cName || String(stt).toUpperCase().includes('TỔNG')) continue;
+      if (typeof stt !== 'number') continue;
+      const stk = cleanStr(cellVal(wsC, r, 'C')), bank = cleanStr(cellVal(wsC, r, 'D')), amt = cellNum(wsC, r, 'E');
+      ckSum += amt;
+      let matched = employees.find(e => normTxt(e.name) === normTxt(cName));
+      if (!matched && empIdx < employees.length) matched = employees[empIdx];
+      empIdx++;
+      const diffs = [];
+      if (!matched) diffs.push('Không khớp tên trong bảng lương');
+      else {
+        if (Math.abs(amt - matched.acc_net) > 1) diffs.push(`Lệch vs Bảng lương KT (${fmtVnd(amt - matched.acc_net, true)} đ)`);
+        if (Math.abs(amt - matched.calc_net) >= 1000) diffs.push(`Lệch vs CT đúng (${fmtVnd(matched.calc_net - amt, true)} đ)`);
+        if (matched.bankAcc && stk && stk.replace(/\s+/g,'') !== matched.bankAcc.replace(/\s+/g,'')) diffs.push(`STK khác cột DN (${matched.bankAcc})`);
+        const mEmp = app.masterMap[matched.eid];
+        if (mEmp && mEmp.bankAcc && stk && stk.replace(/\s+/g,'') !== mEmp.bankAcc.replace(/\s+/g,'')) {
+          diffs.push(`STK khác DATA_NV (${mEmp.bankAcc})`);
+          ckAlerts.push({
+            sev: 'high', title: `Sai Số tài khoản trên CKTT: ${matched.name} (${matched.eid})`,
+            detail: `CKTT ghi "${stk}" nhưng DATA_NV ghi "${mEmp.bankAcc}".`,
+            fix: `Kiểm tra kỹ STK trước khi chuyển khoản!`
+          });
+        }
+      }
+      ckRows.push({ stt, row: r, name: cName, stk, bank, amt, accNet: matched ? matched.acc_net : 0, calcNet: matched ? matched.calc_net : 0, eid: matched ? matched.eid : '', diffs });
+    }
+    const totAccNet = employees.reduce((s, e) => s + e.acc_net, 0);
+    if (ckRows.length !== employees.length || Math.abs(ckSum - totAccNet) > 10) {
+      ckAlerts.push({
+        sev: 'high', title: `Tổng CKTT không khớp Bảng lương tổng`,
+        detail: `CKTT: ${ckRows.length} người (${fmtVnd(ckSum)} đ) vs Bảng lương: ${employees.length} người (${fmtVnd(totAccNet)} đ).`,
+        fix: `Kiểm tra danh sách chuyển khoản và tiền mặt.`
+      });
+    }
+  }
+
+  const totAccGross = employees.reduce((s, e) => s + e.acc_gross, 0);
+  const totCalcGross = employees.reduce((s, e) => s + e.calc_gross, 0);
+  const totAccNet = employees.reduce((s, e) => s + e.acc_net, 0);
+  const totCalcNet = employees.reduce((s, e) => s + e.calc_net, 0);
+  const totBhNld = employees.reduce((s, e) => s + e.acc_bh_nld, 0);
+  const totBhCty = employees.reduce((s, e) => s + e.acc_bh_cty, 0);
+  const totAbsNetDiff = employees.reduce((s, e) => s + (Math.abs(e.net_diff) >= 1000 ? Math.abs(e.net_diff) : 0), 0);
+  const matchedCnt = employees.filter(e => !e.hasIssue).length;
+
+  return {
+    period, periodKey, stdDays, mainName,
+    employees, empFindings, techFindings, btRows, btAlerts, ckRows, ckAlerts, ckSum,
+    hc: { newHires: hcNewHires, missingActive: hcMissingActive, resignedToSync: hcResignedToSync },
+    momDiff,
+    totals: {
+      empCount: employees.length, matchedCnt, issueEmpCnt: employees.length - matchedCnt,
+      totAccGross, totCalcGross, totAccNet, totCalcNet, totBhNld, totBhCty,
+      netDiff: totCalcNet - totAccNet, totAbsNetDiff
+    }
+  };
+}
+
+/* =========================================================================
+   5. RENDER UI
+   ========================================================================= */
+function renderAuditUI() {
+  const res = app.audit;
+  if (!res) return;
+
+  document.getElementById('auditEmptyState').style.display = 'none';
+  document.getElementById('auditResultsArea').style.display = 'block';
+  document.getElementById('summaryEmpty').style.display = 'none';
+  document.getElementById('summaryContent').style.display = 'block';
+  document.getElementById('btnTopExport').style.display = 'inline-flex';
+
+  document.getElementById('periodTag').textContent = `Kỳ ${String(res.period.month).padStart(2,'0')}/${res.period.year} • ${res.stdDays} công`;
+  document.getElementById('fileLoadedBar').classList.add('show');
+  document.getElementById('loadedFileName').textContent = app.fileName;
+  document.getElementById('loadedFileMeta').textContent = `(${res.totals.empCount} NV • Kỳ ${res.period.month}/${res.period.year})`;
+
+  const t = res.totals;
+  document.getElementById('kpiMatched').textContent = `${t.matchedCnt} / ${t.empCount} NV`;
+  document.getElementById('kpiMatchSub').textContent = t.issueEmpCnt === 0 ? 'Khớp hoàn toàn 100%!' : `${t.issueEmpCnt} nhân viên có điểm lệch / cảnh báo`;
+  document.getElementById('kpiAccNet').textContent = `${fmtVnd(t.totAccNet)} đ`;
+  document.getElementById('kpiCalcNetSub').textContent = `Theo công thức: ${fmtVnd(t.totCalcNet)} đ`;
+  const diffEl = document.getElementById('kpiNetDiff');
+  diffEl.textContent = `${fmtVnd(t.netDiff, true)} đ`;
+  diffEl.style.color = t.netDiff === 0 ? 'var(--green)' : (t.netDiff > 0 ? 'var(--green)' : 'var(--red)');
+  document.getElementById('kpiAbsDiffSub').textContent = `Tổng độ lệch gộp: ${fmtVnd(t.totAbsNetDiff)} đ`;
+
+  const hcAlertsCnt = res.hc.newHires.length + res.hc.missingActive.length + res.hc.resignedToSync.length;
+  const totalAlerts = res.empFindings.length + res.btAlerts.length + res.ckAlerts.length + res.techFindings.length;
+  document.getElementById('kpiIssuesCnt').textContent = `${totalAlerts} mục`;
+  document.getElementById('kpiIssuesSub').textContent = `${res.empFindings.length} lỗi NV • ${res.btAlerts.length + res.ckAlerts.length} Bảng tổng/CK • ${hcAlertsCnt} biến động NS`;
+
+  const b1 = document.getElementById('tabErrCnt');
+  b1.textContent = t.issueEmpCnt;
+  b1.classList.toggle('alert', t.issueEmpCnt > 0);
+  const b2 = document.getElementById('tabSysCnt');
+  const sysCnt = res.btAlerts.length + res.ckAlerts.length;
+  b2.textContent = sysCnt;
+  b2.classList.toggle('alert', sysCnt > 0);
+  document.getElementById('findingsBadge').textContent = `${totalAlerts} mục cần lưu ý`;
+
+  renderHeadcountPanel(res);
+  renderFindingsPanel(res);
+  renderEmpTable();
+  renderSummaryTab(res);
+}
+
+function renderHeadcountPanel(res) {
+  const masterCnt = Object.keys(app.masterMap).length;
+  const { newHires, missingActive, resignedToSync } = res.hc;
+  const momArea = document.getElementById('momComparisonArea');
+  const gridArea = document.getElementById('headcountGridArea');
+  const badge = document.getElementById('hcBadge');
+
+  // 1. Period-over-period comparison strip
+  if (res.momDiff) {
+    const m = res.momDiff;
+    const empSign = m.empDelta > 0 ? `+${m.empDelta}` : String(m.empDelta);
+    const pctStr = `${m.netPct > 0 ? '+' : ''}${m.netPct.toFixed(1)}%`;
+    momArea.innerHTML = `
+      <div class="mom-strip">
+        <div class="mom-item">
+          <span>So với kỳ ${escHtml(m.prevLabel)} — Nhân sự</span>
+          <b>${res.totals.empCount} NV (${empSign} NV)</b>
+          <small>Vào mới: ${m.joinedIds.length} • Rời đi: ${m.leftIds.length}</small>
+        </div>
+        <div class="mom-item">
+          <span>Biến động Quỹ Thực nhận</span>
+          <b>${fmtVnd(m.netDelta, true)} đ (${pctStr})</b>
+          <small>Kỳ này: ${fmtVnd(res.totals.totAccNet)} đ</small>
+        </div>
+        <div class="mom-item">
+          <span>Biến động Tổng Gross</span>
+          <b>${fmtVnd(m.grossDelta, true)} đ</b>
+          <small>Kỳ này: ${fmtVnd(res.totals.totAccGross)} đ</small>
+        </div>
+        <div class="mom-item">
+          <span>Biến động BHXH Công ty (21,5%)</span>
+          <b>${fmtVnd(m.bhCtyDelta, true)} đ</b>
+          <small>Kỳ này: ${fmtVnd(res.totals.totBhCty)} đ</small>
+        </div>
+      </div>
+    `;
+  } else {
+    momArea.innerHTML = `<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+      💡 Đã tự động lưu mốc <b>T${String(res.period.month).padStart(2,'0')}/${res.period.year}</b> vào trình duyệt — sang tháng sau khi thả file mới, app sẽ tự so sánh biến động nhân sự &amp; quỹ lương so với tháng này.
+    </div>`;
+  }
+
+  // 2. Reconciliation vs DATA_NV
+  if (!masterCnt) {
+    badge.className = 'tag tag-amber';
+    badge.textContent = 'Chưa có DATA_NV';
+    gridArea.innerHTML = `<div style="padding:11px 13px; border-radius:10px; background:var(--amber-light); color:#92400e; font-size:12.5px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>Bạn chưa nạp <b>Hồ sơ NV (DATA_NV)</b> nên app chưa kiểm tra được nhân sự Tăng/Giảm, sót sinh nhật &amp; STK. Bạn có thể nạp file <b>Bang luong</b> có sheet <code>DATA_NV</code> hoặc khởi tạo nhanh ngay từ file kế toán này!</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-xs btn-primary" onclick="switchView('master')">Nạp sheet DATA_NV</button>
+        <button type="button" class="btn btn-xs" onclick="bootstrapMasterFromCurrentFile()">Khởi tạo từ file KT này (${res.totals.empCount} NV)</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const totalMoves = newHires.length + missingActive.length + resignedToSync.length;
+  if (totalMoves === 0) {
+    badge.className = 'tag tag-green';
+    badge.textContent = 'Khớp 100% với DATA_NV';
+    gridArea.innerHTML = `<div style="padding:10px 12px; border-radius:10px; background:var(--green-light); color:var(--green); font-size:12.5px; font-weight:700;">
+      ✅ Danh sách nhân sự trên file kế toán khớp hoàn toàn với Hồ sơ chuẩn DATA_NV (không có người mới chưa nhập, không có người đang làm bị sót).
+    </div>`;
+    return;
+  }
+
+  badge.className = missingActive.length ? 'tag tag-red' : 'tag tag-amber';
+  badge.textContent = `+${newHires.length} mới • ${missingActive.length} vắng • ${resignedToSync.length} nghỉ`;
+
+  let boxes = '';
+  if (newHires.length) {
+    boxes += `<div class="hc-box is-new">
+      <div class="hc-box-head">
+        <b>🟢 Nhân sự mới tăng (${newHires.length} NV)</b>
+        <button type="button" class="btn btn-xs btn-green" onclick="addAllNewHiresToMaster()">+ Thêm tất cả vào DATA_NV</button>
+      </div>
+      ${newHires.map(e => `<div class="hc-row">
+        <div class="hc-row-info"><b>[${escHtml(e.eid)}] ${escHtml(e.name)}</b><span>${escHtml(stripChinese(e.dept))} • LCB: ${fmtVnd(e.lcb_ct || e.lcb_tv)} đ</span></div>
+        <div class="hc-row-acts">
+          <button type="button" class="btn btn-xs btn-primary" onclick="openMasterModalFromPayroll('${escHtml(e.eid)}')">+ Thêm</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  if (missingActive.length) {
+    boxes += `<div class="hc-box is-miss">
+      <div class="hc-box-head">
+        <b>🔴 Đang làm nhưng vắng mặt trên file KT (${missingActive.length} NV)</b>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted);">Kiểm tra xem kế toán <b>bỏ sót tên</b> hay nhân viên <b>đã nghỉ việc / nghỉ thai sản</b>:</div>
+      ${missingActive.map(m => `<div class="hc-row">
+        <div class="hc-row-info"><b>[${escHtml(m.id)}] ${escHtml(m.name)}</b><span>${escHtml(m.dept || '—')} • LCB CT: ${fmtVnd(m.lcb_ct)} đ</span></div>
+        <div class="hc-row-acts">
+          <button type="button" class="btn btn-xs btn-amber" onclick="quickSetMasterStatus('${escHtml(m.id)}','resigned')">Đã nghỉ</button>
+          <button type="button" class="btn btn-xs" onclick="quickSetMasterStatus('${escHtml(m.id)}','maternity')">Thai sản</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  if (resignedToSync.length) {
+    boxes += `<div class="hc-box is-resign">
+      <div class="hc-box-head">
+        <b>🟡 Nghỉ việc trong tháng này (${resignedToSync.length} NV)</b>
+        <button type="button" class="btn btn-xs btn-amber" onclick="syncAllResignedToMaster()">Đồng bộ Đã nghỉ (${resignedToSync.length})</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted);">File KT ghi trạng thái <b>NGHỈ VIỆC</b> — bấm đồng bộ để tháng sau không báo sót:</div>
+      ${resignedToSync.map(e => `<div class="hc-row">
+        <div class="hc-row-info"><b>[${escHtml(e.eid)}] ${escHtml(e.name)}</b><span>Thực nhận cuối: ${fmtVnd(e.acc_net)} đ</span></div>
+        <div class="hc-row-acts">
+          <button type="button" class="btn btn-xs btn-amber" onclick="quickSetMasterStatus('${escHtml(e.eid)}','resigned')">Đã nghỉ</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  gridArea.innerHTML = `<div class="hc-grid">${boxes}</div>`;
+}
+
+function renderFindingsPanel(res) {
+  const box = document.getElementById('findingsContainer');
+  let html = '';
+
+  if (res.empFindings.length) {
+    html += `<div class="issue-section-title">A. Sai lệch từng nhân viên (${res.empFindings.length} mục)</div><div class="issue-list">`;
+    res.empFindings.forEach(f => {
+      const diffTxt = f.diffVal !== 0 ? `<span class="ic-diff ${f.diffVal > 0 ? 'pos' : 'neg'}">${fmtVnd(f.diffVal, true)} đ</span>` : '';
+      html += `<div class="issue-card sev-${f.sev}">
+        <div class="ic-top">
+          <div class="ic-title">
+            <span class="tag ${f.sev === 'high' ? 'tag-red' : 'tag-amber'}">${escHtml(f.cellRef)}</span>
+            <span>[${escHtml(f.eid)}] ${escHtml(f.name)}</span>
+            <span style="font-weight:600; color:var(--muted);">— ${escHtml(f.title)}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${diffTxt}
+            <button type="button" class="btn btn-xs" onclick="openEmpDetail('${escHtml(f.eid)}')">Soi chi tiết</button>
+          </div>
+        </div>
+        <div class="ic-detail">${escHtml(f.detail)}</div>
+        <div class="ic-fix">👉 Cần chỉnh: ${escHtml(f.fix)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div style="padding:13px; border-radius:10px; background:var(--green-light); color:var(--green); font-weight:700; margin-bottom:10px;">✅ Không phát hiện sai lệch công thức hay lỗi kéo sheet con nào ở cả ${res.totals.empCount} nhân viên.</div>`;
+  }
+
+  const structAlerts = [...res.btAlerts, ...res.ckAlerts];
+  if (structAlerts.length) {
+    html += `<div class="issue-section-title">B. Lỗi Bảng Tổng (BANG TONG) &amp; Chuyển khoản (CKTT) (${structAlerts.length} mục)</div><div class="issue-list">`;
+    structAlerts.forEach(f => {
+      html += `<div class="issue-card sev-${f.sev}">
+        <div class="ic-top">
+          <div class="ic-title"><span class="tag tag-red">Cấu trúc</span><span>${escHtml(f.title)}</span></div>
+          <button type="button" class="btn btn-xs" onclick="switchView('summary')">Xem bảng</button>
+        </div>
+        <div class="ic-detail">${escHtml(f.detail)}</div>
+        <div class="ic-fix">👉 Cần chỉnh: ${escHtml(f.fix)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (res.techFindings.length) {
+    html += `<div class="issue-section-title">C. Cảnh báo kỹ thuật ẩn trong file Excel (${res.techFindings.length} mục)</div><div class="issue-list">`;
+    res.techFindings.forEach(f => {
+      html += `<div class="issue-card sev-${f.sev}">
+        <div class="ic-top"><div class="ic-title"><span class="tag ${f.sev === 'high' ? 'tag-red' : (f.sev === 'med' ? 'tag-amber' : 'tag-blue')}">Kỹ thuật</span><span>${escHtml(f.title)}</span></div></div>
+        <div class="ic-detail">${escHtml(f.detail)}</div>
+        <div class="ic-fix">👉 Khuyến nghị: ${escHtml(f.fix)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  box.innerHTML = html;
+}
+
+function setEmpFilter(f) {
+  app.empFilter = f;
+  document.querySelectorAll('#empFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.ef === f));
+  renderEmpTable();
+}
+
+function renderEmpTable() {
+  if (!app.audit) return;
+  const q = normTxt(document.getElementById('empSearch')?.value || '');
+  let list = app.audit.employees;
+  if (app.empFilter === 'issues') list = list.filter(e => e.hasIssue);
+  else if (app.empFilter === 'net') list = list.filter(e => Math.abs(e.net_diff) >= 1000);
+  else if (app.empFilter === 'bh') list = list.filter(e => e.tags.includes('bh'));
+  else if (app.empFilter === 'cc') list = list.filter(e => e.tags.includes('cc'));
+  else if (app.empFilter === 'sub') list = list.filter(e => e.tags.includes('sub'));
+  else if (app.empFilter === 'pit') list = list.filter(e => e.tags.includes('pit'));
+  if (q) list = list.filter(e => normTxt(`${e.eid} ${e.name} ${e.dept} ${e.reasons.join(' ')}`).includes(q));
+
+  document.getElementById('empTableBadge').textContent = `${list.length} / ${app.audit.employees.length} NV`;
+  const tbody = document.getElementById('empTableBody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:24px; color:var(--muted);">Không có nhân viên nào thuộc bộ lọc này.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((e, i) => {
+    const rowCls = Math.abs(e.net_diff) >= 1000 ? 'row-err' : (e.hasIssue ? 'row-warn' : '');
+    const diffCls = e.net_diff > 0 ? 'val-pos' : (e.net_diff < 0 ? 'val-neg' : 'val-zero');
+    const bhM = Math.abs(e.calc_bh_nld - e.acc_bh_nld) > 50;
+    const pitM = Math.abs(e.calc_pit - e.acc_pit) > 200;
+    return `<tr class="${rowCls}" style="cursor:pointer;" onclick="openEmpDetail('${escHtml(e.eid)}')">
+      <td class="num">${i + 1}</td>
+      <td><b>${escHtml(e.eid)}</b></td>
+      <td><b>${escHtml(e.name)}</b>${e.isResignedInFile ? ' <span class="tag tag-gray">Nghỉ</span>' : ''}</td>
+      <td style="font-size:11.5px; color:var(--muted);">${escHtml(stripChinese(e.dept))}</td>
+      <td class="num">${e.tot_days.toFixed(2).replace(/\.00$/, '')}</td>
+      <td class="num">${fmtVnd(e.acc_gross)}</td>
+      <td class="num">${bhM ? `<span class="val-neg">${fmtVnd(e.acc_bh_nld)}</span> / <span class="val-pos">${fmtVnd(e.calc_bh_nld)}</span>` : fmtVnd(e.acc_bh_nld)}</td>
+      <td class="num">${pitM ? `<span class="val-neg">${fmtVnd(e.acc_pit)}</span> / <span class="val-pos">${fmtVnd(e.calc_pit)}</span>` : fmtVnd(e.acc_pit)}</td>
+      <td class="num">${fmtVnd(e.acc_net)}</td>
+      <td class="num"><b>${fmtVnd(e.calc_net)}</b></td>
+      <td class="num ${diffCls}">${e.net_diff === 0 ? '0' : fmtVnd(e.net_diff, true)}</td>
+      <td style="max-width:250px;">${e.reasons.length ? e.reasons.map(r => `<span class="tag ${Math.abs(e.net_diff)>=1000?'tag-red':'tag-amber'}" style="margin:1px 2px;">${escHtml(r)}</span>`).join('') : '<span class="tag tag-green">Khớp</span>'}</td>
+      <td><button type="button" class="btn btn-xs" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Soi</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function openEmpDetail(eid) {
+  const e = app.audit?.employees.find(x => x.eid === eid);
+  if (!e) return;
+  document.getElementById('modalEmpTitle').textContent = `[${e.eid}] ${e.name} — Dòng ${e.row}`;
+  const rows = [
+    ['Lương ngày công + Ca đêm 30% (AF)', e.acc_af, e.calc_af],
+    ['Tiền tăng ca (BK)', e.acc_bk, e.calc_bk],
+    ['Hỗ trợ nhà ở (BY)', e.acc_by, e.calc_by],
+    ['Trợ cấp đi lại (BZ)', e.acc_bz, e.calc_bz],
+    ['Trợ cấp điện thoại (CA)', e.acc_ca, e.calc_ca],
+    ['Trợ cấp chuyên cần (CB)' + (e.cbHardcoded ? ' ⚠ Ghi đè tay' : ''), e.acc_cb, e.calc_cb],
+    ['Trợ cấp 6S (CC)', e.acc_cc, e.calc_cc],
+    ['Hỗ trợ khác (CD)', e.acc_cd, e.calc_cd],
+    ['Tiền sản lượng (BX+CK)', e.acc_sl, e.calc_sl],
+    ['Bù tiền ăn / bổ sung (CG)', e.acc_cg, e.calc_cg],
+    ['Thưởng hiệu suất (CH)', e.acc_ch, e.calc_ch],
+    ['Tiền sinh nhật (CI)', e.acc_ci, e.calc_ci],
+    ['Giới thiệu lao động (CJ)', e.acc_cj, e.calc_cj],
+    ['Thưởng tháng 13 (CN)', e.acc_cn, e.calc_cn],
+    ['Khấu trừ đồng phục/thẻ (CP)', -e.acc_cp, -e.calc_cp],
+    ['Tổng lương trước thuế & BH (CR)', e.acc_gross, e.calc_gross, true],
+    ['BHXH-YT-TN NLĐ đóng (CV)', -e.acc_bh_nld, -e.calc_bh_nld],
+    ['BHXH-YT-TN Công ty đóng (DA — tham khảo)', e.acc_bh_cty, e.calc_bh_cty],
+    ['Phí công đoàn (DI)', -e.acc_di, -e.calc_di],
+    ['Thuế TNCN (DH)', -e.acc_pit, -e.calc_pit],
+    ['LƯƠNG THỰC NHẬN (DK)', e.acc_net, e.calc_net, true]
+  ];
+  const myFindings = app.audit.empFindings.filter(f => f.eid === eid);
+  document.getElementById('modalEmpBody').innerHTML = `
+    <div class="emp-meta-grid">
+      <div class="em-box"><span>Bộ phận / Trạng thái</span><b>${escHtml(stripChinese(e.dept))} • ${escHtml(stripChinese(e.status))}</b></div>
+      <div class="em-box"><span>Ngày ký HĐLĐ</span><b>${e.cdate ? fmtDateVN(e.cdate) : 'Chưa ký HĐ'}</b></div>
+      <div class="em-box"><span>LCB TV / CT</span><b>${fmtVnd(e.lcb_tv)} / ${fmtVnd(e.lcb_ct)}</b></div>
+      <div class="em-box"><span>Công (TV / CT / SL / Tổng)</span><b>${e.cong_tv_sum} / ${e.cong_ct_sum} / ${e.w_sl} = ${e.tot_days.toFixed(2)}</b></div>
+    </div>
+    ${myFindings.length ? `<div style="margin-bottom:12px;">${myFindings.map(f => `<div class="issue-card sev-${f.sev}" style="margin-bottom:6px;"><div class="ic-title"><span class="tag tag-red">${escHtml(f.cellRef)}</span> ${escHtml(f.title)}</div><div class="ic-detail">${escHtml(f.detail)}</div><div class="ic-fix">👉 ${escHtml(f.fix)}</div></div>`).join('')}</div>` : ''}
+    <div class="table-wrap"><table>
+      <thead><tr><th>Khoản mục</th><th class="num">Kế toán tính</th><th class="num">Công thức đối chiếu</th><th class="num">Chênh lệch (CT − KT)</th></tr></thead>
+      <tbody>${rows.map(([lbl, av, cv, isB]) => {
+        const d = cv - av, isD = Math.abs(d) > 50;
+        return `<tr class="${isD ? 'row-err' : ''}" style="${isB ? 'font-weight:800; background:var(--bg);' : ''}">
+          <td>${escHtml(lbl)}</td><td class="num">${fmtVnd(av)}</td><td class="num">${fmtVnd(cv)}</td>
+          <td class="num ${d>50?'val-pos':(d<-50?'val-neg':'val-zero')}">${Math.abs(d)<1?'0':fmtVnd(d, true)}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>`;
+  openModal('modalEmpDetail');
+}
+
+function renderSummaryTab(res) {
+  const btBadge = document.getElementById('btStatusBadge');
+  btBadge.className = res.btAlerts.length ? 'tag tag-red' : 'tag tag-green';
+  btBadge.textContent = res.btAlerts.length ? `${res.btAlerts.length} lỗi cần sửa` : 'Khớp 100%';
+  document.getElementById('btAlertsBox').innerHTML = res.btAlerts.length
+    ? res.btAlerts.map(a => `<div class="issue-card sev-${a.sev}" style="margin-bottom:7px;"><div class="ic-title">${escHtml(a.title)}</div><div class="ic-detail">${escHtml(a.detail)}</div><div class="ic-fix">👉 ${escHtml(a.fix)}</div></div>`).join('')
+    : '<div style="color:var(--green); font-weight:700; font-size:13px;">✅ Bảng tổng hợp bộ phận khớp hoàn toàn với bảng lương chi tiết.</div>';
+
+  document.getElementById('btTableBody').innerHTML = res.btRows.map(r => {
+    const gDiff = r.btGross - r.actGross, nDiff = r.btNet - r.actNet;
+    const hasErr = r.btCnt !== r.actCnt || Math.abs(nDiff) > 100 || Math.abs(gDiff) > 100;
+    return `<tr class="${hasErr ? 'row-err' : ''}">
+      <td><b>${escHtml(stripChinese(r.dept))}</b></td>
+      <td class="num">${r.btCnt !== r.actCnt ? `<span class="val-neg">${r.btCnt}</span> / <span class="val-pos">${r.actCnt}</span>` : r.btCnt}</td>
+      <td class="num">${fmtVnd(r.btGross)}</td><td class="num">${fmtVnd(r.actGross)}</td>
+      <td class="num ${Math.abs(gDiff)>100?'val-neg':'val-zero'}">${Math.abs(gDiff)<1?'0':fmtVnd(gDiff, true)}</td>
+      <td class="num">${fmtVnd(r.btBh)} / ${fmtVnd(r.actBh)}</td>
+      <td class="num">${fmtVnd(r.btNet)}</td><td class="num">${fmtVnd(r.actNet)}</td>
+      <td class="num ${Math.abs(nDiff)>100?'val-neg':'val-zero'}">${Math.abs(nDiff)<1?'0':fmtVnd(nDiff, true)}</td>
+    </tr>`;
+  }).join('');
+
+  const ckDiffRows = res.ckRows.filter(x => x.diffs.length > 0);
+  const ckBadge = document.getElementById('ckStatusBadge');
+  ckBadge.className = (res.ckAlerts.length || ckDiffRows.length) ? 'tag tag-amber' : 'tag tag-green';
+  ckBadge.textContent = (res.ckAlerts.length || ckDiffRows.length) ? `${ckDiffRows.length} dòng cần lưu ý` : 'Khớp 100%';
+  document.getElementById('ckSummaryInfo').innerHTML =
+    `Tổng lệnh chuyển khoản <b>CKTT</b>: <b>${res.ckRows.length} người</b> • <b>${fmtVnd(res.ckSum)} đ</b> (Thực nhận KT: <b>${fmtVnd(res.totals.totAccNet)} đ</b> • Công thức đúng: <b>${fmtVnd(res.totals.totCalcNet)} đ</b>).`;
+  document.getElementById('ckTableBody').innerHTML = res.ckRows.map(r => `
+    <tr class="${r.diffs.length ? 'row-warn' : ''}">
+      <td class="num">${r.stt}</td><td><b>${escHtml(r.name)}</b></td>
+      <td style="font-variant-numeric:tabular-nums;">${escHtml(r.stk)}</td><td>${escHtml(r.bank)}</td>
+      <td class="num"><b>${fmtVnd(r.amt)}</b></td><td class="num">${fmtVnd(r.accNet)}</td><td class="num">${fmtVnd(r.calcNet)}</td>
+      <td>${r.diffs.length ? r.diffs.map(d => `<span class="tag tag-amber" style="margin:1px;">${escHtml(d)}</span>`).join('') : '<span class="tag tag-green">Khớp</span>'}</td>
+    </tr>`).join('');
+}
+
+/* =========================================================================
+   6. ONE-CLICK HEADCOUNT SYNC & MASTER DATA_NV CRUD
+   ========================================================================= */
+function buildMasterObjFromPayrollEmp(e) {
+  return {
+    id: e.eid,
+    name: e.name,
+    dept: stripChinese(e.dept),
+    dob: '',
+    contractDate: e.cdate ? toIsoDate(e.cdate) : '',
+    lcb_tv: e.lcb_tv,
+    lcb_ct: e.lcb_ct,
+    npt: e.acc_de,
+    bankAcc: e.bankAcc,
+    bankName: e.bankName,
+    status: e.isResignedInFile ? 'resigned' : 'active',
+    note: e.isResignedInFile ? `Nghỉ việc (T${String(app.audit.period.month).padStart(2,'0')}/${app.audit.period.year})` : 'Đang làm'
+  };
+}
+
+async function bootstrapMasterFromCurrentFile() {
+  if (!app.audit || !app.audit.employees.length) return;
+  app.audit.employees.forEach(e => { app.masterMap[e.eid] = buildMasterObjFromPayrollEmp(e); });
+  await persistMaster();
+  updateMasterUI();
+  reRunAudit();
+  showToast(`Đã khởi tạo ${app.audit.employees.length} hồ sơ NV từ file kế toán (bạn có thể bổ sung thêm Ngày sinh sau)!`, 'success');
+}
+
+async function addAllNewHiresToMaster() {
+  if (!app.audit || !app.audit.hc.newHires.length) return;
+  const cnt = app.audit.hc.newHires.length;
+  app.audit.hc.newHires.forEach(e => { app.masterMap[e.eid] = buildMasterObjFromPayrollEmp(e); });
+  await persistMaster();
+  updateMasterUI();
+  reRunAudit();
+  showToast(`Đã thêm ${cnt} nhân sự mới vào Hồ sơ DATA_NV!`, 'success');
+}
+
+async function syncAllResignedToMaster() {
+  if (!app.audit || !app.audit.hc.resignedToSync.length) return;
+  const p = app.audit.period;
+  const tag = `Nghỉ việc (T${String(p.month).padStart(2,'0')}/${p.year})`;
+  const cnt = app.audit.hc.resignedToSync.length;
+  app.audit.hc.resignedToSync.forEach(e => {
+    if (app.masterMap[e.eid]) {
+      app.masterMap[e.eid].status = 'resigned';
+      app.masterMap[e.eid].note = tag;
+    }
+  });
+  await persistMaster();
+  updateMasterUI();
+  reRunAudit();
+  showToast(`Đã đồng bộ ${cnt} nhân sự sang trạng thái Đã nghỉ việc!`, 'success');
+}
+
+async function quickSetMasterStatus(eid, newStatus) {
+  const m = app.masterMap[eid];
+  if (!m) return;
+  m.status = newStatus;
+  if (newStatus === 'resigned') {
+    const p = app.audit ? `T${String(app.audit.period.month).padStart(2,'0')}/${app.audit.period.year}` : '';
+    m.note = p ? `Nghỉ việc (${p})` : 'Đã nghỉ việc';
+  } else if (newStatus === 'maternity') {
+    m.note = 'Thai sản';
+  } else {
+    m.note = 'Đang làm';
+  }
+  await persistMaster();
+  updateMasterUI();
+  if (app.wb) reRunAudit();
+  showToast(`Đã cập nhật [${eid}] ${m.name} → ${newStatus === 'resigned' ? 'Đã nghỉ việc' : 'Thai sản'}.`, 'success');
+}
+
+function openMasterModalFromPayroll(eid) {
+  const e = app.audit?.employees.find(x => x.eid === eid);
+  if (!e) return;
+  const pre = buildMasterObjFromPayrollEmp(e);
+  openMasterEmpModal(null, pre);
+}
+
+function openMasterEmpModal(editId = null, preset = null) {
+  const isEdit = !!(editId && app.masterMap[editId]);
+  const m = isEdit ? app.masterMap[editId] : (preset || {});
+  document.getElementById('modalMasterEmpTitle').textContent = isEdit ? `Chỉnh sửa NV [${editId}]` : (preset ? `Thêm NV mới từ bảng lương [${preset.id}]` : 'Thêm nhân viên mới vào DATA_NV');
+  document.getElementById('me_orig_id').value = isEdit ? editId : '';
+  document.getElementById('me_id').value = m.id || '';
+  document.getElementById('me_status').value = m.status || 'active';
+  document.getElementById('me_name').value = m.name || '';
+  document.getElementById('me_dept').value = m.dept || '';
+  document.getElementById('me_dob').value = m.dob || '';
+  document.getElementById('me_cdate').value = m.contractDate || '';
+  document.getElementById('me_npt').value = (m.npt !== null && m.npt !== undefined) ? m.npt : '';
+  document.getElementById('me_lcb_tv').value = m.lcb_tv || '';
+  document.getElementById('me_lcb_ct').value = m.lcb_ct || '';
+  document.getElementById('me_bank_acc').value = m.bankAcc || '';
+  document.getElementById('me_bank_name').value = m.bankName || '';
+  document.getElementById('me_note').value = m.note || '';
+  document.getElementById('btnDeleteMasterEmp').style.display = isEdit ? 'inline-flex' : 'none';
+  openModal('modalMasterEmp');
+}
+
+async function saveMasterEmpForm() {
+  const origId = cleanId(document.getElementById('me_orig_id').value);
+  const id = cleanId(document.getElementById('me_id').value);
+  const name = cleanStr(document.getElementById('me_name').value);
+  if (!id || !name) { showToast('Vui lòng nhập Mã NV và Họ tên!', 'error'); return; }
+
+  const st = document.getElementById('me_status').value || 'active';
+  const nptRaw = document.getElementById('me_npt').value;
+  const obj = {
+    id, name,
+    dept: cleanStr(document.getElementById('me_dept').value),
+    dob: document.getElementById('me_dob').value || '',
+    contractDate: document.getElementById('me_cdate').value || '',
+    lcb_tv: n0(document.getElementById('me_lcb_tv').value),
+    lcb_ct: n0(document.getElementById('me_lcb_ct').value),
+    npt: nptRaw !== '' ? n0(nptRaw) : null,
+    bankAcc: cleanStr(document.getElementById('me_bank_acc').value),
+    bankName: cleanStr(document.getElementById('me_bank_name').value),
+    status: st,
+    note: cleanStr(document.getElementById('me_note').value) || (st === 'active' ? 'Đang làm' : (st === 'maternity' ? 'Thai sản' : 'Đã nghỉ việc'))
+  };
+
+  if (origId && origId !== id) delete app.masterMap[origId];
+  app.masterMap[id] = obj;
+  await persistMaster();
+  closeModal('modalMasterEmp');
+  updateMasterUI();
+  if (app.wb) reRunAudit();
+  showToast(`Đã lưu hồ sơ [${id}] ${name}!`, 'success');
+}
+
+async function deleteCurrentMasterEmp() {
+  const origId = cleanId(document.getElementById('me_orig_id').value);
+  if (!origId || !app.masterMap[origId]) return;
+  if (!confirm(`Xóa hồ sơ [${origId}] ${app.masterMap[origId].name} khỏi DATA_NV?`)) return;
+  delete app.masterMap[origId];
+  await persistMaster();
+  closeModal('modalMasterEmp');
+  updateMasterUI();
+  if (app.wb) reRunAudit();
+  showToast('Đã xóa khỏi DATA_NV.', 'info');
+}
+
+/* =========================================================================
+   7. PERIOD HISTORY SNAPSHOTS
+   ========================================================================= */
+async function saveCurrentPeriodSnapshot(showMsg = false) {
+  const res = app.audit;
+  if (!res) return;
+  const empNames = {};
+  res.employees.forEach(e => { empNames[e.eid] = e.name; });
+  app.history[res.periodKey] = {
+    periodKey: res.periodKey,
+    month: res.period.month,
+    year: res.period.year,
+    fileName: app.fileName,
+    savedAt: new Date().toISOString(),
+    empCount: res.totals.empCount,
+    totAccGross: Math.round(res.totals.totAccGross),
+    totAccNet: Math.round(res.totals.totAccNet),
+    totCalcNet: Math.round(res.totals.totCalcNet),
+    totBhCty: Math.round(res.totals.totBhCty),
+    issueCount: res.empFindings.length,
+    empIds: res.employees.map(e => e.eid),
+    empNames
+  };
+  await persistHistory();
+  renderHistoryTable();
+  if (showMsg) showToast(`Đã lưu mốc kiểm toán kỳ ${String(res.period.month).padStart(2,'0')}/${res.period.year}!`, 'success');
+}
+
+async function deleteHistoryPeriod(pKey) {
+  if (!app.history[pKey] || !confirm(`Xóa lịch sử kỳ ${pKey}?`)) return;
+  delete app.history[pKey];
+  await persistHistory();
+  renderHistoryTable();
+  if (app.wb) reRunAudit();
+  showToast(`Đã xóa mốc kỳ ${pKey}.`, 'info');
+}
+
+function renderHistoryTable() {
+  const keys = Object.keys(app.history || {}).sort().reverse();
+  document.getElementById('historyCountBadge').textContent = `${keys.length} kỳ`;
+  const box = document.getElementById('historyTableContainer');
+  if (!keys.length) {
+    box.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa có kỳ lương nào được lưu. Khi bạn tải file bảng lương lên, app sẽ tự động lưu mốc từng tháng tại đây để đối chiếu tăng/giảm.</div>';
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Kỳ lương</th><th>File đã kiểm toán</th><th class="num">Số NV</th><th class="num">Tổng Gross</th><th class="num">Thực nhận (KT)</th><th class="num">Thực nhận (CT)</th><th class="num">Lỗi NV</th><th>Xóa</th></tr></thead>
+    <tbody>${keys.map(k => {
+      const h = app.history[k];
+      return `<tr>
+        <td><b>T${String(h.month).padStart(2,'0')}/${h.year}</b></td>
+        <td style="font-size:12px; color:var(--muted);">${escHtml(h.fileName || '')}</td>
+        <td class="num"><b>${h.empCount}</b></td>
+        <td class="num">${fmtVnd(h.totAccGross)}</td>
+        <td class="num">${fmtVnd(h.totAccNet)}</td>
+        <td class="num">${fmtVnd(h.totCalcNet)}</td>
+        <td class="num"><span class="tag ${h.issueCount?'tag-amber':'tag-green'}">${h.issueCount}</span></td>
+        <td><button type="button" class="btn btn-xs btn-danger-outline" onclick="deleteHistoryPeriod('${escHtml(k)}')">Xóa</button></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
+
+/* =========================================================================
+   8. EXPORT EXCEL (4 SHEETS) & COPY ZALO
+   ========================================================================= */
+function copyZaloReport() {
+  const res = app.audit;
+  if (!res) return;
+  const lines = [
+    `📋 KIỂM TRA BẢNG LƯƠNG THÁNG ${String(res.period.month).padStart(2,'0')}/${res.period.year} (XINRONGHUI)`,
+    `• Tổng NV: ${res.totals.empCount} | Khớp: ${res.totals.matchedCnt} | Cần xem lại: ${res.totals.issueEmpCnt}`,
+    `• Thực nhận KT: ${fmtVnd(res.totals.totAccNet)} đ | Công thức đối chiếu: ${fmtVnd(res.totals.totCalcNet)} đ (Lệch ròng: ${fmtVnd(res.totals.netDiff, true)} đ)`,
+    ''
+  ];
+  if (res.hc.missingActive.length) {
+    lines.push(`⚠️ NHÂN SỰ ĐANG LÀM NHƯNG KHÔNG CÓ TRÊN BẢNG LƯƠNG (${res.hc.missingActive.length} NV):`);
+    res.hc.missingActive.forEach((m, i) => lines.push(`${i+1}. [${m.id}] ${m.name} (${m.dept || '—'}) — nhờ KT kiểm tra lại xem đã nghỉ hay bị sót tên.`));
+    lines.push('');
+  }
+  if (res.empFindings.length) {
+    lines.push('1️⃣ CÁC NHÂN VIÊN CẦN KIỂM TRA / ĐIỀU CHỈNH:');
+    res.empFindings.forEach((f, i) => lines.push(`${i+1}. [${f.eid}] ${f.name} (Ô ${f.cellRef}) — ${f.title}: ${f.detail}`));
+    lines.push('');
+  }
+  if (res.btAlerts.length || res.ckAlerts.length) {
+    lines.push('2️⃣ LỖI BẢNG TỔNG & CHUYỂN KHOẢN:');
+    [...res.btAlerts, ...res.ckAlerts].forEach((f, i) => lines.push(`${i+1}. ${f.title}: ${f.detail}`));
+    lines.push('');
+  }
+  if (res.techFindings.length) {
+    lines.push('3️⃣ LỖI KỸ THUẬT CẦN CHỈNH:');
+    res.techFindings.forEach((f, i) => lines.push(`${i+1}. ${f.title}`));
+  }
+  const txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Đã copy danh sách lỗi — dán gửi Zalo ngay!', 'success'));
+  } else prompt('Copy nội dung sau:', txt);
+}
+
+function exportAuditExcel() {
+  const res = app.audit;
+  if (!res || typeof XLSX === 'undefined') { showToast('Chưa có dữ liệu kiểm toán.', 'error'); return; }
+  const wb = XLSX.utils.book_new();
+
+  const s1Rows = [
+    ...res.empFindings.map((f, i) => ({
+      'STT': i + 1, 'Nhóm': 'Nhân viên', 'Mã NV': f.eid, 'Họ và tên': f.name, 'Ô / Sheet': f.cellRef,
+      'Nội dung sai lệch': f.title, 'Chi tiết đối chiếu': f.detail, 'Chênh lệch (CT - KT)': Math.round(f.diffVal),
+      'Hướng dẫn điều chỉnh': f.fix
+    })),
+    ...[...res.btAlerts, ...res.ckAlerts, ...res.techFindings].map((f, i) => ({
+      'STT': res.empFindings.length + i + 1, 'Nhóm': 'Hệ thống / Bảng tổng', 'Mã NV': '', 'Họ và tên': '', 'Ô / Sheet': '',
+      'Nội dung sai lệch': f.title, 'Chi tiết đối chiếu': f.detail, 'Chênh lệch (CT - KT)': 0,
+      'Hướng dẫn điều chỉnh': f.fix
+    }))
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s1Rows.length ? s1Rows : [{ 'Kết quả': 'Không phát hiện sai lệch' }]), '1_Can_Dieu_Chinh');
+
+  const s2Rows = res.employees.map((e, i) => ({
+    'STT': i + 1, 'Mã NV': e.eid, 'Họ và tên': e.name, 'Bộ phận': stripChinese(e.dept),
+    'Tổng công': Number(e.tot_days.toFixed(4)),
+    'Gross (KT)': Math.round(e.acc_gross), 'Gross (CT)': Math.round(e.calc_gross),
+    'Chuyên cần (KT)': Math.round(e.acc_cb), 'Chuyên cần (CT)': Math.round(e.calc_cb),
+    'Sinh nhật (KT)': Math.round(e.acc_ci), 'Sinh nhật (CT)': Math.round(e.calc_ci),
+    'BH NLĐ (KT)': Math.round(e.acc_bh_nld), 'BH NLĐ (CT)': Math.round(e.calc_bh_nld),
+    'BH Cty (KT)': Math.round(e.acc_bh_cty), 'BH Cty (CT)': Math.round(e.calc_bh_cty),
+    'Thuế TNCN (KT)': Math.round(e.acc_pit), 'Thuế TNCN (CT)': Math.round(e.calc_pit),
+    'Thực nhận (KT)': Math.round(e.acc_net), 'Thực nhận (CT)': Math.round(e.calc_net),
+    'Chênh lệch Thực nhận': Math.round(e.net_diff),
+    'Ghi chú lỗi': e.reasons.join(' | ')
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s2Rows), '2_Doi_Chieu_NV');
+
+  const s3Rows = res.btRows.map(r => ({
+    'Bộ phận': stripChinese(r.dept),
+    'Số NV (BANG TONG)': r.btCnt, 'Số NV (Thực tế)': r.actCnt,
+    'Tổng lương (BANG TONG)': Math.round(r.btGross), 'Tổng lương (Thực CR)': Math.round(r.actGross),
+    'Lệch Tổng lương': Math.round(r.btGross - r.actGross),
+    'Thực lãnh (BANG TONG)': Math.round(r.btNet), 'Thực lãnh (Thực DK)': Math.round(r.actNet),
+    'Lệch Thực lãnh': Math.round(r.btNet - r.actNet)
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s3Rows.length ? s3Rows : [{ 'Ghi chú': 'Không có sheet BANG TONG' }]), '3_Bang_Tong');
+
+  const s4Rows = [
+    ...res.hc.newHires.map(e => ({ 'Loại biến động': 'Nhân sự mới tăng (chưa có trong DATA_NV)', 'Mã NV': e.eid, 'Họ và tên': e.name, 'Bộ phận': stripChinese(e.dept), 'Ghi chú': `LCB: ${fmtVnd(e.lcb_ct || e.lcb_tv)}` })),
+    ...res.hc.missingActive.map(m => ({ 'Loại biến động': 'Đang làm nhưng vắng mặt trên file KT', 'Mã NV': m.id, 'Họ và tên': m.name, 'Bộ phận': m.dept || '', 'Ghi chú': 'Kiểm tra sót tên hay đã nghỉ việc' })),
+    ...res.hc.resignedToSync.map(e => ({ 'Loại biến động': 'Nghỉ việc trong tháng (cần đổi trạng thái DATA_NV)', 'Mã NV': e.eid, 'Họ và tên': e.name, 'Bộ phận': stripChinese(e.dept), 'Ghi chú': `Thực nhận cuối: ${fmtVnd(e.acc_net)}` }))
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s4Rows.length ? s4Rows : [{ 'Kết quả': 'Không có biến động chưa đồng bộ' }]), '4_Bien_Dong_Nhan_Su');
+
+  const fname = `Bao_Cao_Kiem_Toan_Luong_T${String(res.period.month).padStart(2,'0')}_${res.period.year}.xlsx`;
+  XLSX.writeFile(wb, fname);
+  showToast(`Đã xuất ${fname}!`, 'success');
+}
+
+/* =========================================================================
+   9. FILE HANDLERS & MASTER IMPORT / EXPORT
+   ========================================================================= */
+async function handleAccountantFile(ev) {
+  const file = ev.target.files[0]; if (!file) return; ev.target.value = '';
+  await loadAccountantFile(file);
+}
+async function loadAccountantFile(file) {
+  if (typeof XLSX === 'undefined') { showToast('Chưa tải được SheetJS.', 'error'); return; }
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true, cellFormula: true });
+    app.wb = wb; app.fileName = file.name; app._userEditedStdDays = false;
+    app.audit = runFullAudit(wb);
+    renderAuditUI();
+    await saveCurrentPeriodSnapshot(false);
+    showToast(`Đã kiểm toán xong ${app.audit.totals.empCount} nhân viên!`, 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Lỗi đọc file: ' + err.message, 'error');
+  }
+}
+
+function onParamChange() {
+  app._userEditedStdDays = true;
+  app.cfg.stdDays = Number(document.getElementById('cfgStdDays').value) || 26;
+  app.cfg.cutoffDay = Number(document.getElementById('cfgCutoffDay').value) || 16;
+  app.cfg.capBhxh = Number(document.getElementById('cfgCapBhxh').value) || 46800000;
+  app.cfg.capBhtnNld = Number(document.getElementById('cfgCapBhtn').value) || 99200000;
+  app.cfg.selfDed = Number(document.getElementById('cfgSelfDed').value) || 15500000;
+  app.cfg.depDed = Number(document.getElementById('cfgDepDed').value) || 6200000;
+  try { localStorage.setItem('xrh_cfg', JSON.stringify(app.cfg)); } catch (_) {}
+  if (app.wb) reRunAudit();
+}
+function reRunAudit() { if (!app.wb) return; app.audit = runFullAudit(app.wb); renderAuditUI(); }
+function resetDefaultParams() {
+  app.cfg = { stdDays: 26, cutoffDay: 16, capBhxh: 46800000, capBhtnNld: 99200000, capBhtnCty: 88200000, selfDed: 15500000, depDed: 6200000, probPitThreshold: 5000000 };
+  syncParamsInputs();
+  try { localStorage.removeItem('xrh_cfg'); } catch (_) {}
+  if (app.wb) reRunAudit();
+  showToast('Đã đặt lại tham số mặc định!', 'info');
+}
+function syncParamsInputs() {
+  document.getElementById('cfgStdDays').value = app.cfg.stdDays;
+  document.getElementById('cfgCutoffDay').value = app.cfg.cutoffDay;
+  document.getElementById('cfgCapBhxh').value = app.cfg.capBhxh;
+  document.getElementById('cfgCapBhtn').value = app.cfg.capBhtnNld;
+  document.getElementById('cfgSelfDed').value = app.cfg.selfDed;
+  document.getElementById('cfgDepDed').value = app.cfg.depDed;
+}
+
+async function handleMasterFile(ev) {
+  const file = ev.target.files[0]; if (!file) return; ev.target.value = '';
+  await loadMasterFile(file);
+}
+async function loadMasterFile(file) {
+  const mode = document.querySelector('input[name="masterImportMode"]:checked')?.value || 'merge';
+  const ext = file.name.toLowerCase().split('.').pop();
+  try {
+    const incoming = {};
+    if (ext === 'json') {
+      const data = JSON.parse(await file.text());
+      const srcObj = Array.isArray(data) ? Object.fromEntries(data.map(x => [cleanId(x.id), x])) : (data.masterMap || data);
+      Object.values(srcObj).forEach(x => {
+        const id = cleanId(x.id);
+        if (id) incoming[id] = { ...x, id, status: normalizeEmpStatus(x.status, x.note, null) };
+      });
+    } else {
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+      const shName = findSheet(wb, [(r, n) => n === 'data_nv', (r, n) => n.includes('data_nv') || n.includes('nhan vien')]);
+      if (!shName) { showToast('Không tìm thấy sheet DATA_NV trong file!', 'error'); return; }
+      const ws = wb.Sheets[shName];
+      const maxR = XLSX.utils.decode_range(ws['!ref']).e.r + 1;
+      // Detect if it's our exported compact DATA_NV (row 1 header) vs Bang luong T11 DATA_NV (row 3 header)
+      const h1 = normTxt(cellVal(ws, 1, 'B'));
+      const isCompactExport = h1.includes('ma nv');
+      if (isCompactExport) {
+        for (let r = 2; r <= maxR; r++) {
+          const eid = cleanId(cellVal(ws, r, 'B'));
+          if (!eid || !/^\d{4,}$/.test(eid)) continue;
+          const dob = parseExcelDate(cellVal(ws, r, 'E'));
+          const cdate = parseExcelDate(cellVal(ws, r, 'F'));
+          const stRaw = cleanStr(cellVal(ws, r, 'D'));
+          const note = cleanStr(cellVal(ws, r, 'L'));
+          incoming[eid] = {
+            id: eid, name: stripChinese(cleanStr(cellVal(ws, r, 'C'))),
+            dept: cleanStr(cellVal(ws, r, 'G')),
+            dob: dob ? toIsoDate(dob) : '', contractDate: cdate ? toIsoDate(cdate) : '',
+            lcb_tv: cellNum(ws, r, 'H'), lcb_ct: cellNum(ws, r, 'I'),
+            npt: cellVal(ws, r, 'J') !== null && cellVal(ws, r, 'J') !== '' ? cellNum(ws, r, 'J') : null,
+            bankAcc: cleanStr(cellVal(ws, r, 'K')), bankName: '',
+            status: normalizeEmpStatus(stRaw, note, null), note
+          };
+        }
+      } else {
+        for (let r = 4; r <= maxR; r++) {
+          const eid = cleanId(cellVal(ws, r, 'B'));
+          if (!eid || !/^\d{4,}$/.test(eid)) continue;
+          const dob = parseExcelDate(cellVal(ws, r, 'D'));
+          const cdate = parseExcelDate(cellVal(ws, r, 'H'));
+          const stRaw = cleanStr(cellVal(ws, r, 'AH'));
+          const rdate = parseExcelDate(cellVal(ws, r, 'AI'));
+          const note = cleanStr(cellVal(ws, r, 'AK'));
+          incoming[eid] = {
+            id: eid, name: stripChinese(cleanStr(cellVal(ws, r, 'C'))),
+            dept: stripChinese(cleanStr(cellVal(ws, r, 'K'))),
+            dob: dob ? toIsoDate(dob) : '', contractDate: cdate ? toIsoDate(cdate) : '',
+            lcb_tv: cellNum(ws, r, 'O'), lcb_ct: cellNum(ws, r, 'V'),
+            npt: cellVal(ws, r, 'AE') !== null && cellVal(ws, r, 'AE') !== '' ? cellNum(ws, r, 'AE') : null,
+            bankAcc: cleanStr(cellVal(ws, r, 'AF')), bankName: cleanStr(cellVal(ws, r, 'AG')),
+            status: normalizeEmpStatus(stRaw, note, rdate), note
+          };
+        }
+      }
+    }
+
+    const cnt = Object.keys(incoming).length;
+    if (!cnt) { showToast('Không đọc được dòng nhân viên nào.', 'error'); return; }
+    if (mode === 'replace') {
+      app.masterMap = incoming;
+    } else {
+      Object.entries(incoming).forEach(([id, rec]) => {
+        const old = app.masterMap[id];
+        if (!old) app.masterMap[id] = rec;
+        else {
+          app.masterMap[id] = {
+            ...old, ...rec,
+            // Giữ lại ngày sinh / trạng thái nghỉ đã sửa trên web nếu file mới để trống
+            dob: rec.dob || old.dob,
+            status: (old.status === 'resigned' && rec.status === 'active') ? 'resigned' : rec.status
+          };
+        }
+      });
+    }
+    await persistMaster();
+    updateMasterUI();
+    if (app.wb) reRunAudit();
+    showToast(`Đã cập nhật ${cnt} hồ sơ nhân sự (tổng ${Object.keys(app.masterMap).length} NV)!`, 'success');
+  } catch (err) { showToast('Lỗi đọc hồ sơ NV: ' + err.message, 'error'); }
+}
+
+function setMasterFilter(f) {
+  app.masterFilter = f;
+  document.querySelectorAll('#masterFilterPills .fpill').forEach(b => b.classList.toggle('active', b.dataset.mf === f));
+  renderMasterTable();
+}
+
+function updateMasterUI() {
+  const list = Object.values(app.masterMap);
+  const activeCnt = list.filter(x => x.status === 'active').length;
+  const resCnt = list.filter(x => x.status === 'resigned').length;
+  document.getElementById('tabMasterCnt').textContent = activeCnt;
+  document.getElementById('masterCountBadge').textContent = `${activeCnt} đang làm / ${list.length} tổng`;
+  document.getElementById('masterCountBadge').className = list.length ? 'tag tag-green' : 'tag tag-gray';
+  document.getElementById('masterMiniStatus').innerHTML = list.length
+    ? `<span style="color:var(--green); font-weight:700;">${activeCnt} đang làm</span>${resCnt ? ` (${resCnt} đã nghỉ)` : ''}`
+    : 'Chưa nạp';
+  document.getElementById('masterTableWrap').style.display = list.length ? 'block' : 'none';
+  renderMasterTable();
+}
+
+function renderMasterTable() {
+  const q = normTxt(document.getElementById('masterSearch')?.value || '');
+  let list = Object.values(app.masterMap).sort((a, b) => a.id.localeCompare(b.id));
+  if (app.masterFilter === 'active') list = list.filter(x => x.status === 'active');
+  else if (app.masterFilter === 'maternity') list = list.filter(x => x.status === 'maternity');
+  else if (app.masterFilter === 'resigned') list = list.filter(x => x.status === 'resigned');
+  else if (app.masterFilter === 'no_dob') list = list.filter(x => x.status !== 'resigned' && !x.dob);
+  if (q) list = list.filter(x => normTxt(`${x.id} ${x.name} ${x.dept} ${x.bankAcc}`).includes(q));
+
+  document.getElementById('masterTableBody').innerHTML = list.map(x => `
+    <tr>
+      <td><b>${escHtml(x.id)}</b></td>
+      <td><b>${escHtml(x.name)}</b></td>
+      <td>${statusBadgeHtml(x.status)}</td>
+      <td style="font-size:11.5px; color:var(--muted);">${escHtml(x.dept || '')}</td>
+      <td>${x.dob ? escHtml(fmtDateVN(x.dob)) : '<span class="tag tag-amber">Thiếu</span>'}</td>
+      <td>${escHtml(fmtDateVN(x.contractDate))}</td>
+      <td class="num">${fmtVnd(x.lcb_ct)}</td>
+      <td class="num">${x.npt ?? ''}</td>
+      <td style="font-variant-numeric:tabular-nums;">${escHtml(x.bankAcc)}</td>
+      <td><button type="button" class="btn btn-xs" onclick="openMasterEmpModal('${escHtml(x.id)}')">Sửa</button></td>
+    </tr>`).join('');
+}
+
+function exportMasterExcel() {
+  const list = Object.values(app.masterMap).sort((a, b) => a.id.localeCompare(b.id));
+  if (!list.length) { showToast('Chưa có hồ sơ NV để xuất.', 'error'); return; }
+  const rows = list.map((x, i) => ({
+    'STT': i + 1, 'Mã NV': x.id, 'Họ và tên': x.name,
+    'Trạng thái': x.status === 'resigned' ? 'Đã nghỉ việc' : (x.status === 'maternity' ? 'Thai sản' : 'Đang làm'),
+    'Ngày sinh': x.dob, 'Ngày ký HĐLĐ': x.contractDate, 'Bộ phận': x.dept || '',
+    'LCB Thử việc': x.lcb_tv || 0, 'LCB Chính thức': x.lcb_ct || 0, 'NPT': x.npt ?? 0,
+    'Số tài khoản': x.bankAcc || '', 'Ghi chú': x.note || ''
+  }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'DATA_NV');
+  XLSX.writeFile(wb, `DATA_NV_Chuan_${new Date().toISOString().slice(0,10)}.xlsx`);
+  showToast(`Đã xuất DATA_NV (${rows.length} nhân sự)!`, 'success');
+}
+
+function exportMasterJson() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), masterMap: app.masterMap }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `DATA_NV_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+}
+
+async function clearMasterData() {
+  if (!confirm('Xóa toàn bộ hồ sơ DATA_NV đang lưu trên máy này?')) return;
+  app.masterMap = {}; await persistMaster(); updateMasterUI();
+  if (app.wb) reRunAudit();
+  showToast('Đã xóa hồ sơ DATA_NV.', 'info');
+}
+
+/* =========================================================================
+   10. NAVIGATION, THEME, MODAL & PWA
+   ========================================================================= */
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.dtab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.getElementById(`view-${v}`)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function applyTheme(dark) {
+  document.body.classList.toggle('dark-mode', dark);
+  localStorage.setItem('xrh_theme', dark ? 'dark' : 'light');
+  document.getElementById('icoSun').style.display = dark ? 'block' : 'none';
+  document.getElementById('icoMoon').style.display = dark ? 'none' : 'block';
+  document.getElementById('metaThemeColor').setAttribute('content', dark ? '#090d16' : '#ffffff');
+}
+function toggleDarkMode() { applyTheme(!document.body.classList.contains('dark-mode')); }
+
+async function checkPwaStatus() {
+  const b = document.getElementById('pwaBadge'); if (!b) return;
+  const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isHttps || !('serviceWorker' in navigator)) { b.textContent = 'Chạy trực tiếp cục bộ'; return; }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration('./');
+    const keys = await caches.keys();
+    if (reg && keys.some(k => k.startsWith('kiemluong-'))) { b.className = 'tag tag-green'; b.textContent = 'Sẵn sàng Offline 100%'; }
+    else { b.className = 'tag tag-amber'; b.textContent = 'Chưa lưu đệm Offline'; }
+  } catch (_) {}
+}
+async function refreshPwaCache() {
+  const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isHttps || !('serviceWorker' in navigator)) { showToast('Cần mở qua GitHub Pages (https://...) để bật PWA Offline.', 'error'); return; }
+  const btn = document.getElementById('btnCacheNow'); btn.disabled = true;
+  try {
+    let reg = await navigator.serviceWorker.getRegistration('./');
+    if (!reg) reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    else await reg.update();
+    const ready = await navigator.serviceWorker.ready;
+    const worker = ready.active || navigator.serviceWorker.controller;
+    if (worker) {
+      await new Promise(resolve => {
+        const ch = new MessageChannel(); const t = setTimeout(resolve, 5000);
+        ch.port1.onmessage = () => { clearTimeout(t); resolve(); };
+        worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
+      });
+    }
+    await checkPwaStatus(); showToast('Đã lưu đệm Offline (v2) đầy đủ!', 'success');
+  } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
+  finally { btn.disabled = false; }
+}
+function wireDrop(id, handler) {
+  const el = document.getElementById(id); if (!el) return;
+  ['dragenter', 'dragover'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove('dragover'); }));
+  el.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) handler(f); });
+}
+
+
+/* =========================================================================
+   11. ĐỒNG BỘ ONLINE SUPABASE (xrh_master_nv + xrh_audit_history)
+   ========================================================================= */
+const SUPABASE_URL = 'https://cnhxtehzqqcdcidsaqwa.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_op4N9eirASameh1nCFEULw_M7mVE0wf';
+const TBL_MASTER = 'xrh_master_nv';
+const TBL_HISTORY = 'xrh_audit_history';
+const LS_SB_EMAIL = 'xrh_sb_email';
+const LS_SB_SYNC_AT = 'xrh_sb_last_sync';
+
+const cloud = {
+  client: null, session: null, user: null,
+  dirtyMaster: false, dirtyHistory: false,
+  syncing: false, lastError: '',
+  lastSyncAt: localStorage.getItem(LS_SB_SYNC_AT) || '',
+  flushTimer: null
+};
+
+function initSupabaseSdk() {
+  if (cloud.client) return cloud.client;
+  if (typeof window.supabase === 'undefined' || !window.supabase.createClient) return null;
+  cloud.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+  cloud.client.auth.onAuthStateChange((ev, session) => {
+    if (ev === 'TOKEN_REFRESHED' && session) { cloud.session = session; cloud.user = session.user; updateCloudUI(); }
+    else if (ev === 'SIGNED_OUT' && navigator.onLine) { cloud.session = null; cloud.user = null; updateCloudUI(); }
+  });
+  return cloud.client;
+}
+
+function isCloudReady() { return !!(cloud.client && cloud.session && cloud.user); }
+
+function formatCloudError(err) {
+  const raw = (err && (err.message || err.error_description || err.details)) ? String(err.message || err.error_description || err.details) : String(err || 'Lỗi kết nối');
+  const code = err && err.code ? String(err.code) : '';
+  if (code === '42P01' || code === 'PGRST205' || raw.includes('xrh_master_nv') || raw.includes('xrh_audit_history')) {
+    return 'Chưa tạo 2 bảng xrh_master_nv & xrh_audit_history trên Supabase! Hãy mở SQL Editor của Project DATA_VUON_CAY và chạy file SQL thiết lập trước.';
+  }
+  if (code === '42501' || raw.toLowerCase().includes('row-level security')) {
+    return 'Tài khoản này không có quyền Admin trong bảng user_permissions. Hãy đăng nhập bằng tài khoản Admin của app Quản lý vườn cây.';
+  }
+  if (raw.toLowerCase().includes('invalid login credentials')) return 'Sai Email hoặc Mật khẩu.';
+  if (raw.toLowerCase().includes('failed to fetch') || raw.toLowerCase().includes('network')) return 'Không kết nối được Supabase (đang mất mạng). Dữ liệu vẫn lưu an toàn trên máy.';
+  return raw;
+}
+
+async function loadCloudDirtyFlags() {
+  try {
+    if (db) {
+      const f = await dbGet('cloud_dirty');
+      if (f && typeof f === 'object') { cloud.dirtyMaster = !!f.master; cloud.dirtyHistory = !!f.history; }
+    }
+  } catch (_) {}
+}
+async function saveCloudDirtyFlags() {
+  try { if (db) await dbSet('cloud_dirty', { master: cloud.dirtyMaster, history: cloud.dirtyHistory }); } catch (_) {}
+  updateCloudUI();
+}
+async function markCloudDirty(kind) {
+  if (kind === 'master') cloud.dirtyMaster = true;
+  if (kind === 'history') cloud.dirtyHistory = true;
+  await saveCloudDirtyFlags();
+  clearTimeout(cloud.flushTimer);
+  if (isCloudReady() && navigator.onLine) {
+    cloud.flushTimer = setTimeout(() => syncCloudNow({ manual: false }), 500);
+  }
+}
+
+function masterToCloudRow(m) {
+  return {
+    id: cleanId(m.id), name: cleanStr(m.name), dept: cleanStr(m.dept),
+    dob: m.dob || '', contract_date: m.contractDate || '',
+    lcb_tv: Math.round(n0(m.lcb_tv)), lcb_ct: Math.round(n0(m.lcb_ct)),
+    npt: (m.npt !== null && m.npt !== undefined && m.npt !== '') ? Math.round(n0(m.npt)) : null,
+    bank_acc: cleanStr(m.bankAcc), bank_name: cleanStr(m.bankName),
+    status: normalizeEmpStatus(m.status, m.note, null), note: cleanStr(m.note),
+    updated_at: new Date().toISOString()
+  };
+}
+function cloudRowToMaster(r) {
+  return {
+    id: cleanId(r.id), name: cleanStr(r.name), dept: cleanStr(r.dept),
+    dob: r.dob || '', contractDate: r.contract_date || '',
+    lcb_tv: n0(r.lcb_tv), lcb_ct: n0(r.lcb_ct),
+    npt: (r.npt !== null && r.npt !== undefined) ? Number(r.npt) : null,
+    bankAcc: cleanStr(r.bank_acc), bankName: cleanStr(r.bank_name),
+    status: normalizeEmpStatus(r.status, r.note, null), note: cleanStr(r.note)
+  };
+}
+function historyToCloudRow(h) {
+  return {
+    period_key: h.periodKey, month: h.month, year: h.year, file_name: h.fileName || '',
+    emp_count: h.empCount || 0, tot_acc_gross: Math.round(h.totAccGross || 0),
+    tot_acc_net: Math.round(h.totAccNet || 0), tot_calc_net: Math.round(h.totCalcNet || 0),
+    tot_bh_cty: Math.round(h.totBhCty || 0), issue_count: h.issueCount || 0,
+    emp_ids: h.empIds || [], emp_names: h.empNames || {},
+    saved_at: h.savedAt || new Date().toISOString()
+  };
+}
+function cloudRowToHistory(r) {
+  return {
+    periodKey: r.period_key, month: Number(r.month), year: Number(r.year), fileName: r.file_name || '',
+    empCount: Number(r.emp_count || 0), totAccGross: Number(r.tot_acc_gross || 0),
+    totAccNet: Number(r.tot_acc_net || 0), totCalcNet: Number(r.tot_calc_net || 0),
+    totBhCty: Number(r.tot_bh_cty || 0), issueCount: Number(r.issue_count || 0),
+    empIds: Array.isArray(r.emp_ids) ? r.emp_ids : [],
+    empNames: (r.emp_names && typeof r.emp_names === 'object') ? r.emp_names : {},
+    savedAt: r.saved_at || ''
+  };
+}
+
+async function pushMasterTableToCloud() {
+  const localList = Object.values(app.masterMap);
+  const { data: existing, error: e1 } = await cloud.client.from(TBL_MASTER).select('id');
+  if (e1) throw e1;
+  const localIds = new Set(localList.map(x => x.id));
+  const stale = (existing || []).map(x => x.id).filter(id => !localIds.has(id));
+  for (let i = 0; i < localList.length; i += 100) {
+    const { error } = await cloud.client.from(TBL_MASTER).upsert(localList.slice(i, i + 100).map(masterToCloudRow), { onConflict: 'id' });
+    if (error) throw error;
+  }
+  for (let i = 0; i < stale.length; i += 100) {
+    const { error } = await cloud.client.from(TBL_MASTER).delete().in('id', stale.slice(i, i + 100));
+    if (error) throw error;
+  }
+}
+
+async function pushHistoryTableToCloud() {
+  const localList = Object.values(app.history);
+  const { data: existing, error: e1 } = await cloud.client.from(TBL_HISTORY).select('period_key');
+  if (e1) throw e1;
+  const localKeys = new Set(localList.map(x => x.periodKey));
+  const stale = (existing || []).map(x => x.period_key).filter(k => !localKeys.has(k));
+  for (let i = 0; i < localList.length; i += 50) {
+    const { error } = await cloud.client.from(TBL_HISTORY).upsert(localList.slice(i, i + 50).map(historyToCloudRow), { onConflict: 'period_key' });
+    if (error) throw error;
+  }
+  for (let i = 0; i < stale.length; i += 50) {
+    const { error } = await cloud.client.from(TBL_HISTORY).delete().in('period_key', stale.slice(i, i + 50));
+    if (error) throw error;
+  }
+}
+
+async function syncCloudNow({ manual = false, pushAll = false } = {}) {
+  if (!isCloudReady()) { if (manual) openCloudModal(); return; }
+  if (!navigator.onLine) { if (manual) showToast('Đang mất mạng — thay đổi sẽ tự đồng bộ khi có mạng.', 'info'); return; }
+  if (cloud.syncing) return;
+
+  cloud.syncing = true; cloud.lastError = ''; updateCloudUI();
+  try {
+    if (pushAll || cloud.dirtyMaster) { await pushMasterTableToCloud(); cloud.dirtyMaster = false; }
+    if (pushAll || cloud.dirtyHistory) { await pushHistoryTableToCloud(); cloud.dirtyHistory = false; }
+
+    const { data: remMaster, error: mErr } = await cloud.client.from(TBL_MASTER).select('*');
+    if (mErr) throw mErr;
+    const remMList = Array.isArray(remMaster) ? remMaster : [];
+    const localMCount = Object.keys(app.masterMap).length;
+    if (remMList.length === 0 && localMCount > 0 && !pushAll) {
+      await pushMasterTableToCloud();
+    } else if (remMList.length > 0 || pushAll) {
+      const nextM = {};
+      remMList.forEach(r => { const obj = cloudRowToMaster(r); nextM[obj.id] = obj; });
+      app.masterMap = nextM;
+      await persistMaster(false);
+    }
+
+    const { data: remHist, error: hErr } = await cloud.client.from(TBL_HISTORY).select('*');
+    if (hErr) throw hErr;
+    const remHList = Array.isArray(remHist) ? remHist : [];
+    const localHCount = Object.keys(app.history).length;
+    if (remHList.length === 0 && localHCount > 0 && !pushAll) {
+      await pushHistoryTableToCloud();
+    } else if (remHList.length > 0 || pushAll) {
+      const nextH = {};
+      remHList.forEach(r => { const obj = cloudRowToHistory(r); nextH[obj.periodKey] = obj; });
+      app.history = nextH;
+      await persistHistory(false);
+    }
+
+    cloud.lastSyncAt = new Date().toISOString();
+    try { localStorage.setItem(LS_SB_SYNC_AT, cloud.lastSyncAt); } catch (_) {}
+    await saveCloudDirtyFlags();
+    updateMasterUI();
+    renderHistoryTable();
+    if (app.wb) reRunAudit();
+    if (manual) showToast(`Đã đồng bộ Cloud (${Object.keys(app.masterMap).length} NV • ${Object.keys(app.history).length} kỳ lương)!`, 'success');
+  } catch (err) {
+    console.error('syncCloudNow:', err);
+    cloud.lastError = formatCloudError(err);
+    if (manual) showToast(cloud.lastError, 'error');
+  } finally {
+    cloud.syncing = false;
+    updateCloudUI();
+  }
+}
+
+function toggleCloudPwVis() {
+  const inp = document.getElementById('sb_password');
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function openCloudModal() {
+  const e = document.getElementById('sb_email');
+  if (e && !e.value) e.value = localStorage.getItem(LS_SB_EMAIL) || '';
+  document.getElementById('cloudLoginError').classList.remove('show');
+  updateCloudUI();
+  openModal('modalCloud');
+}
+async function loginCloud() {
+  const email = cleanStr(document.getElementById('sb_email')?.value);
+  const password = document.getElementById('sb_password')?.value || '';
+  const errBox = document.getElementById('cloudLoginError');
+  const btn = document.getElementById('btnCloudLoginSubmit');
+  errBox.classList.remove('show');
+  if (!email || !password) { errBox.textContent = 'Vui lòng nhập đầy đủ Email và Mật khẩu.'; errBox.classList.add('show'); return; }
+  if (!navigator.onLine) { errBox.textContent = 'Cần kết nối mạng cho lần đăng nhập đầu tiên.'; errBox.classList.add('show'); return; }
+  const client = initSupabaseSdk();
+  if (!client) { errBox.textContent = 'Chưa tải được thư viện Supabase (hãy tải lại trang khi có mạng).'; errBox.classList.add('show'); return; }
+
+  btn.disabled = true; btn.textContent = 'Đang đăng nhập...';
+  try {
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    cloud.session = data.session; cloud.user = data.user; cloud.lastError = '';
+    try { localStorage.setItem(LS_SB_EMAIL, email); } catch (_) {}
+    document.getElementById('sb_password').value = '';
+    updateCloudUI();
+    await syncCloudNow({ manual: true });
+    if (!cloud.lastError) closeModal('modalCloud');
+  } catch (err) { errBox.textContent = formatCloudError(err); errBox.classList.add('show'); }
+  finally { btn.disabled = false; btn.textContent = 'Đăng nhập & Đồng bộ ngay'; }
+}
+async function logoutCloud() {
+  if (!confirm('Đăng xuất đồng bộ Cloud trên máy này? (Dữ liệu đang lưu trên máy vẫn được giữ lại)')) return;
+  try { if (cloud.client) await cloud.client.auth.signOut(); } catch (_) {}
+  cloud.session = null; cloud.user = null; cloud.lastError = '';
+  updateCloudUI();
+  showToast('Đã đăng xuất Cloud.', 'info');
+}
+
+function fmtSyncTs(iso) {
+  if (!iso) return 'Chưa đồng bộ';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} • ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+
+function updateCloudUI() {
+  const loggedIn = isCloudReady();
+  const hasDirty = cloud.dirtyMaster || cloud.dirtyHistory;
+  const topBtn = document.getElementById('topbarCloudBtn');
+  const topLbl = document.getElementById('topbarCloudLabel');
+
+  if (topBtn) {
+    topBtn.classList.remove('is-synced', 'is-pending', 'is-syncing', 'is-error');
+    if (cloud.syncing) { topBtn.classList.add('is-syncing'); if (topLbl) topLbl.textContent = 'Đang đồng bộ...'; }
+    else if (cloud.lastError) { topBtn.classList.add('is-error'); if (topLbl) topLbl.textContent = 'Lỗi Cloud'; }
+    else if (loggedIn && hasDirty) { topBtn.classList.add('is-pending'); if (topLbl) topLbl.textContent = 'Chờ đẩy Cloud'; }
+    else if (loggedIn) { topBtn.classList.add('is-synced'); if (topLbl) topLbl.textContent = 'Đã đồng bộ'; }
+    else { if (topLbl) topLbl.textContent = 'Đăng nhập Cloud'; }
+  }
+  document.getElementById('cloudLoginPanel').style.display = loggedIn ? 'none' : 'block';
+  document.getElementById('cloudAccountPanel').style.display = loggedIn ? 'block' : 'none';
+
+  const emailTxt = loggedIn ? (cloud.user.email || 'Admin') : 'Chưa đăng nhập';
+  const stateTxt = cloud.syncing ? 'Đang đồng bộ...' : (cloud.lastError ? 'Có lỗi kết nối' : (loggedIn ? (hasDirty ? 'Có thay đổi chờ đẩy' : 'Đã đồng bộ 2 chiều') : 'Lưu cục bộ trên máy'));
+  const pendingTxt = hasDirty ? [cloud.dirtyMaster ? 'DATA_NV' : '', cloud.dirtyHistory ? 'Lịch sử' : ''].filter(Boolean).join(', ') : 'Không có';
+  const timeTxt = fmtSyncTs(cloud.lastSyncAt);
+
+  document.getElementById('mCloudEmail').textContent = emailTxt;
+  document.getElementById('mCloudState').textContent = stateTxt;
+  document.getElementById('mCloudPending').textContent = pendingTxt;
+  document.getElementById('mCloudLastSync').textContent = timeTxt;
+  const accErr = document.getElementById('cloudAccountError');
+  accErr.textContent = cloud.lastError || '';
+  accErr.classList.toggle('show', !!cloud.lastError);
+
+  const badge = document.getElementById('cloudSyncBadge');
+  if (cloud.syncing) { badge.className = 'tag tag-blue'; badge.textContent = 'Đang đồng bộ...'; }
+  else if (cloud.lastError) { badge.className = 'tag tag-red'; badge.textContent = 'Lỗi Cloud'; }
+  else if (loggedIn && hasDirty) { badge.className = 'tag tag-amber'; badge.textContent = 'Chờ đẩy'; }
+  else if (loggedIn) { badge.className = 'tag tag-green'; badge.textContent = 'Đã đồng bộ Online'; }
+  else { badge.className = 'tag tag-gray'; badge.textContent = 'Chế độ cục bộ'; }
+
+  document.getElementById('cloudUserSummary').textContent = emailTxt;
+  document.getElementById('cloudStateSummary').textContent = stateTxt;
+  document.getElementById('cloudLastSyncSummary').textContent = timeTxt;
+  ['btnCloudSyncTab', 'btnCloudPushTab', 'btnCloudLogoutTab'].forEach(id => {
+    document.getElementById(id).style.display = loggedIn ? 'inline-flex' : 'none';
+  });
+}
+
+async function restoreCloudOnBoot() {
+  await loadCloudDirtyFlags();
+  const client = initSupabaseSdk();
+  if (!client) { updateCloudUI(); return; }
+  try {
+    const { data } = await client.auth.getSession();
+    if (data && data.session && data.session.user) {
+      cloud.session = data.session; cloud.user = data.session.user;
+      updateCloudUI();
+      if (navigator.onLine) syncCloudNow({ manual: false });
+      return;
+    }
+  } catch (_) {}
+  updateCloudUI();
+}
+window.addEventListener('online', () => { if (isCloudReady()) syncCloudNow({ manual: false }); });
+
+(async function boot() {
+  applyTheme(localStorage.getItem('xrh_theme') === 'dark');
+  try {
+    const savedCfg = JSON.parse(localStorage.getItem('xrh_cfg') || 'null');
+    if (savedCfg && typeof savedCfg === 'object') Object.assign(app.cfg, savedCfg);
+  } catch (_) {}
+  syncParamsInputs();
+  wireDrop('accDropzone', loadAccountantFile);
+  wireDrop('masterDropzone', loadMasterFile);
+
+  try {
+    await openDB();
+    const m = await dbGet('master_nv');
+    if (m && typeof m === 'object') {
+      Object.values(m).forEach(rec => { rec.status = normalizeEmpStatus(rec.status, rec.note, null); });
+      app.masterMap = m;
+    }
+    const h = await dbGet('audit_history');
+    if (h && typeof h === 'object') app.history = h;
+  } catch (_) {}
+  updateMasterUI();
+  renderHistoryTable();
+
+  const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (isHttps && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(() => checkPwaStatus()).catch(() => {});
+  } else checkPwaStatus();
+
+  const startCloud = () => restoreCloudOnBoot();
+  if (typeof window.supabase !== 'undefined') startCloud();
+  else window.addEventListener('load', startCloud, { once: true });
+})();
+</script>
+</body>
+</html>
