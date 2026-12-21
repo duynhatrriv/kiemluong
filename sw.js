@@ -1,5 +1,5 @@
-/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v5 Offline-First PWA + Supabase Cloud) */
-const CACHE_NAME = 'kiemluong-pwa-v5';
+/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v6 Offline-First PWA + RBAC + Supabase Cloud) */
+const CACHE_NAME = 'kiemluong-pwa-v6';
 const CORE_LOCAL = [
   './',
   './index.html',
