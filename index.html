@@ -8,89 +8,95 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kiểm Lương">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f766e'/%3E%3Crect x='14' y='11' width='32' height='42' rx='5' fill='%23f8fafc'/%3E%3Ccircle cx='44' cy='44' r='13' fill='%2310b981' stroke='%230f766e' stroke-width='3'/%3E%3Cpolyline points='38,44 42,48 50,39' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Kiểm Toán Bảng Lương XINRONGHUI v6 — NGUYỄN VĂN DUY NHẤT</title>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='11' width='32' height='42' rx='5' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='44' r='13' fill='%2310b981' stroke='%232563eb' stroke-width='3'/%3E%3Cpolyline points='38,44 42,48 50,39' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Kiểm Tra Bảng Lương XINRONGHUI — NGUYỄN VĂN DUY NHẤT</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <style>
   :root {
-    --primary: #0f766e;
-    --primary-dark: #115e59;
-    --primary-light: #e6f5f3;
-    --blue: #1a73e8;
-    --blue-light: #e8f0fe;
-    --green: #168a3d;
-    --green-light: #e6f4ea;
-    --red: #dc2626;
-    --red-light: #fee2e2;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --blue: #0284c7;
+    --blue-light: #e0f2fe;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --red: #e11d48;
+    --red-light: #fff1f2;
     --amber: #d97706;
-    --amber-light: #fef3c7;
+    --amber-light: #fffbeb;
     --purple: #7c3aed;
-    --purple-light: #f3e8ff;
-    --bg: #f3f6f9;
+    --purple-light: #f5f3ff;
+    --bg: #f6f8fc;
     --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #1e293b;
+    --border: #e5eaf2;
+    --text: #0f172a;
     --muted: #64748b;
-    --header-h: 58px;
-    --radius: 14px;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --header-h: 60px;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14.5px; line-height: 1.5;
     overflow-x: hidden; -webkit-tap-highlight-color: transparent;
   }
 
-  /* Topbar */
+  /* TOPBAR */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0;
     height: calc(var(--header-h) + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) 16px 0;
+    padding: env(safe-area-inset-top) 18px 0;
     background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center; gap: 10px; z-index: 120;
+    align-items: center; gap: 12px; z-index: 120;
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .app-logo {
-    height: 34px; padding: 0 12px; border-radius: 9px;
-    background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
-    display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px;
-    cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+    height: 36px; padding: 0 13px; border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13.5px;
+    cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
   }
   .desktop-tabs { display: flex; align-items: center; gap: 4px; }
   .dtab-btn {
-    border: none; background: transparent; padding: 7px 11px; border-radius: 8px;
-    color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s;
+    border: none; background: transparent; padding: 8px 12px; border-radius: 10px;
+    color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s;
   }
   .dtab-btn:hover { background: var(--bg); color: var(--text); }
   .dtab-btn.active { background: var(--primary-light); color: var(--primary); }
   .dtab-badge {
-    font-size: 10.5px; padding: 1px 6px; border-radius: 10px;
+    font-size: 11px; padding: 1px 7px; border-radius: 10px;
     background: var(--bg); color: var(--muted); font-weight: 800;
   }
   .dtab-badge.alert { background: var(--red-light); color: var(--red); }
 
   .topbar-center { text-align: center; display: flex; flex-direction: column; align-items: center; min-width: 0; overflow: hidden; }
-  .topbar-sub { display: none; font-size: 12px; font-weight: 800; color: var(--primary); }
-  .topbar-owner { font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
+  .topbar-sub { display: none; font-size: 12.5px; font-weight: 800; color: var(--primary); }
+  .topbar-owner { font-size: 14.5px; font-weight: 800; letter-spacing: 0.35px; white-space: nowrap; color: var(--text); }
   .topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .icon-btn {
-    width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--card); color: var(--text); display: inline-flex; align-items: center;
-    justify-content: center; cursor: pointer; flex-shrink: 0;
+    justify-content: center; cursor: pointer; flex-shrink: 0; transition: all 0.14s;
   }
-  .icon-btn:hover { background: var(--bg); }
+  .icon-btn:hover { background: var(--bg); border-color: #cbd5e1; }
+  .guide-btn {
+    height: 36px; padding: 0 11px; border-radius: 10px; border: 1px solid #bfdbfe;
+    background: var(--primary-light); color: var(--primary-dark);
+    font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer; flex-shrink: 0; transition: all 0.14s;
+  }
+  .guide-btn:hover { background: #dbeafe; }
 
-  /* Cloud Button */
   .topbar-cloud-btn {
-    position: relative; height: 34px; padding: 0 10px; border-radius: 9px;
+    position: relative; height: 36px; padding: 0 11px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--card); color: var(--text);
     font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
     cursor: pointer; flex-shrink: 0; transition: all 0.14s ease;
@@ -98,266 +104,423 @@
   .topbar-cloud-btn:hover { background: var(--bg); }
   .topbar-cloud-btn .cloud-ico { display: none; flex-shrink: 0; }
   .topbar-cloud-btn .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
-  .topbar-cloud-btn.is-synced { background: var(--green-light); border-color: rgba(16, 185, 129, 0.45); color: var(--green); }
-  .topbar-cloud-btn.is-synced .cloud-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+  .topbar-cloud-btn.is-synced { background: var(--green-light); border-color: rgba(16, 185, 129, 0.4); color: var(--green); }
+  .topbar-cloud-btn.is-synced .cloud-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
   .topbar-cloud-btn.is-pending { background: var(--amber-light); border-color: #f59e0b; color: #b45309; }
   .topbar-cloud-btn.is-pending .cloud-dot { background: #f59e0b; }
-  .topbar-cloud-btn.is-syncing { background: var(--blue-light); border-color: #60a5fa; color: var(--blue); }
-  .topbar-cloud-btn.is-syncing .cloud-dot { background: #3b82f6; }
-  .topbar-cloud-btn.is-error { background: var(--red-light); border-color: rgba(220, 38, 38, 0.45); color: var(--red); }
+  .topbar-cloud-btn.is-syncing { background: var(--primary-light); border-color: #93c5fd; color: var(--primary); }
+  .topbar-cloud-btn.is-syncing .cloud-dot { background: #2563eb; }
+  .topbar-cloud-btn.is-error { background: var(--red-light); border-color: rgba(225, 29, 72, 0.4); color: var(--red); }
   .topbar-cloud-btn.is-error .cloud-dot { background: var(--red); }
 
-  /* Main */
+  /* MAIN */
   .main {
     margin-top: calc(var(--header-h) + env(safe-area-inset-top));
-    padding: 14px 16px 52px; max-width: 1320px; margin-left: auto; margin-right: auto;
+    padding: 16px 18px 56px; max-width: 1260px; margin-left: auto; margin-right: auto;
   }
   .view { display: none; }
-  .view.active { display: block; animation: fadeIn 0.14s ease; }
+  .view.active { display: block; animation: fadeIn 0.16s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Cards & Buttons */
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 15px 16px; margin-bottom: 13px;
+    box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 14px;
   }
   .card-header {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 11px;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
   }
-  .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 13px; font-weight: 700;
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
     cursor: pointer; white-space: nowrap; transition: all 0.13s; text-decoration: none;
   }
-  .btn:hover { background: var(--bg); }
+  .btn:hover { background: var(--bg); border-color: #cbd5e1; }
   .btn:active { transform: scale(0.97); }
-  .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.26); }
-  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #0f766e, #0d9488); }
-  .btn-blue { background: linear-gradient(135deg, #1a73e8, #0284c7); color: #fff; border: none; }
-  .btn-green { background: linear-gradient(135deg, #168a3d, #0f9d58); color: #fff; border: none; }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25); }
+  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .btn-blue { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; border: none; }
+  .btn-green { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.24); }
+  .btn-green:hover { filter: brightness(1.06); background: linear-gradient(135deg, #059669, #10b981); }
   .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
   .btn-purple { background: var(--purple); color: #fff; border: none; }
-  .btn-danger-outline { background: transparent; color: var(--red); border-color: rgba(220, 38, 38, 0.4); }
+  .btn-danger-outline { background: transparent; color: var(--red); border-color: rgba(225, 29, 72, 0.35); }
   .btn-danger-outline:hover { background: var(--red-light); }
-  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-  .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
+  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+  .btn-xs { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
 
   .input, select.input {
-    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
-    font-size: 13.5px; background: var(--card); color: var(--text); outline: none; font-family: inherit;
+    width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font-size: 14px; background: var(--card); color: var(--text); outline: none; font-family: inherit;
+    transition: border-color 0.14s, box-shadow 0.14s;
   }
-  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 2.5px rgba(15, 118, 110, 0.15); }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
 
   .tag {
-    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
-    border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+    border-radius: 14px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
   }
   .tag-green { background: var(--green-light); color: var(--green); }
   .tag-red { background: var(--red-light); color: var(--red); }
   .tag-amber { background: var(--amber-light); color: #b45309; }
-  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-blue { background: var(--primary-light); color: var(--primary-dark); }
   .tag-purple { background: var(--purple-light); color: var(--purple); }
   .tag-gray { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
 
-  /* Global Month Switcher Bar (Always Visible at Top) */
+  /* MONTH BAR */
   .month-bar {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    padding: 10px 14px; margin-bottom: 13px; border-radius: var(--radius);
-    background: var(--card); border: 1.5px solid rgba(15, 118, 110, 0.32); box-shadow: var(--shadow);
+    padding: 11px 15px; margin-bottom: 14px; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
   }
-  .month-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1; }
+  .month-bar-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; flex: 1; }
   .month-cur-badge {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 10px;
-    background: var(--primary-light); color: var(--primary-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px;
+    background: var(--primary-light); color: var(--primary-dark); font-size: 13.5px; font-weight: 800; white-space: nowrap;
   }
   .month-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; align-items: center; }
   .month-pills::-webkit-scrollbar { display: none; }
   .mpill {
     flex-shrink: 0; border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 700;
+    padding: 6px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700;
     cursor: pointer; transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 5px;
   }
   .mpill:hover { border-color: var(--primary); color: var(--primary); }
-  .mpill.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
-  .mpill .mp-sub { font-size: 10.5px; opacity: 0.85; font-weight: 600; }
+  .mpill.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28); }
+  .mpill .mp-sub { font-size: 11px; opacity: 0.85; font-weight: 600; }
   .month-bar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
 
-  /* Upload Hero Grid (Isolated for Selected Month) */
-  .upload-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 13px; margin-bottom: 13px; }
-  .hero-upload {
-    background: linear-gradient(135deg, #0f4c46 0%, #0f766e 55%, #0d9488 100%);
-    color: #fff; border-radius: 16px; padding: 16px 17px; box-shadow: 0 10px 26px rgba(15, 118, 110, 0.2);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+  /* UPLOAD PANEL + AUTO-COMPACT BAR */
+  .upload-compact-bar {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 11px 15px; margin-bottom: 13px; border-radius: 14px;
+    background: var(--card); border: 1px solid #bfdbfe; box-shadow: var(--shadow);
   }
-  .hero-upload h1 { font-size: 18px; font-weight: 800; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .hero-upload p { font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
+  .upload-compact-bar.show { display: flex; }
+  .ucb-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .ucb-ico {
+    width: 38px; height: 38px; border-radius: 11px; background: var(--primary-light); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .ucb-info { min-width: 0; }
+  .ucb-info b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ucb-info span { font-size: 12px; color: var(--muted); }
 
-  .dual-drop-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
-  .dropzone-main {
-    border: 2px dashed rgba(255,255,255,0.58); border-radius: 12px; padding: 15px 12px;
-    background: rgba(255,255,255,0.13); text-align: center; cursor: pointer; transition: all 0.15s ease;
-    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  .hero-upload {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #0ea5e9 100%);
+    color: #fff; border-radius: 18px; padding: 20px; margin-bottom: 12px;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.2);
   }
-  .dropzone-main:hover, .dropzone-main.dragover { background: rgba(255,255,255,0.23); border-color: #fff; }
-  .dropzone-main.is-secondary { background: rgba(0,0,0,0.16); border-color: rgba(255,255,255,0.38); }
-  .dropzone-main.is-secondary:hover, .dropzone-main.is-secondary.dragover { background: rgba(255,255,255,0.18); border-color: #fff; }
-  .dropzone-main .dz-title { font-size: 13.5px; font-weight: 800; }
-  .dropzone-main .dz-sub { font-size: 11.5px; color: rgba(255,255,255,0.88); }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hero-upload h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero-upload p { font-size: 13.5px; color: rgba(255,255,255,0.92); line-height: 1.5; max-width: 760px; }
+
+  .dual-drop-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+  .dropzone-main {
+    border: 2px dashed rgba(255,255,255,0.65); border-radius: 14px; padding: 20px 16px;
+    background: rgba(255,255,255,0.14); text-align: center; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  .dropzone-main:hover, .dropzone-main.dragover { background: rgba(255,255,255,0.24); border-color: #fff; transform: translateY(-1px); }
+  .dropzone-main.is-secondary { background: rgba(15, 23, 42, 0.18); border-color: rgba(255,255,255,0.42); }
+  .dropzone-main.is-secondary:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 10px; border-radius: 20px; background: #fff; color: #1d4ed8;
+    font-size: 11.5px; font-weight: 800; margin-bottom: 2px;
+  }
+  .dropzone-main.is-secondary .step-num { background: rgba(255,255,255,0.22); color: #fff; }
+  .dropzone-main .dz-title { font-size: 15px; font-weight: 800; }
+  .dropzone-main .dz-sub { font-size: 12.5px; color: rgba(255,255,255,0.9); }
 
   .file-loaded-bar {
     display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    padding: 8px 11px; border-radius: 10px; background: rgba(0,0,0,0.22); font-size: 12px;
+    margin-top: 12px; padding: 9px 12px; border-radius: 11px; background: rgba(15, 23, 42, 0.22); font-size: 12.5px;
   }
   .file-loaded-bar.show { display: flex; }
 
-  /* Params Card */
-  .params-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px;
+  /* COLLAPSIBLE SETTINGS STRIP */
+  .params-strip-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 11px 15px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
-  .params-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pfield label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-  .pfield .input { padding: 6px 8px; font-size: 13px; font-weight: 700; }
-  .master-mini-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
-    font-size: 12px;
+  .params-strip-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    cursor: pointer; user-select: none;
   }
+  .params-strip-info { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .params-strip-info b { color: var(--text); }
+  .params-drawer-body {
+    display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  }
+  .params-drawer-body.open { display: block; animation: fadeIn 0.14s ease; }
+  .params-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .pfield label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .pfield .input { padding: 7px 9px; font-size: 13.5px; font-weight: 700; }
 
-  /* KPI Strip & MoM Strip */
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 13px; }
-  .kpi-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-    padding: 12px 14px; border-left: 4px solid var(--primary); box-shadow: var(--shadow); min-width: 0;
+  /* VERDICT BANNER */
+  .verdict-banner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 15px 18px; border-radius: 16px; margin-bottom: 14px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
   }
-  .kpi-card.red { border-left-color: var(--red); }
-  .kpi-card.amber { border-left-color: var(--amber); }
-  .kpi-card.green { border-left-color: var(--green); }
-  .kpi-card.blue { border-left-color: var(--blue); }
-  .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .verdict-banner.is-ok { background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #6ee7b7; }
+  .verdict-banner.is-alert { background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%); border-color: #fda4af; }
+  .vb-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 240px; }
+  .vb-icon { font-size: 28px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .vb-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+  .verdict-banner.is-ok .vb-title { color: #065f46; }
+  .verdict-banner.is-alert .vb-title { color: #9f1239; }
+  .vb-desc { font-size: 13px; color: var(--text); line-height: 1.45; }
+  .vb-actions { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+
+  /* KPI & MOM */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; border-top: 3.5px solid var(--primary); box-shadow: var(--shadow); min-width: 0;
+  }
+  .kpi-card.red { border-top-color: var(--red); }
+  .kpi-card.amber { border-top-color: var(--amber); }
+  .kpi-card.green { border-top-color: var(--green); }
+  .kpi-card.blue { border-top-color: var(--primary); }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.2px; }
+  .kpi-val { font-size: 21px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
   .archive-mode-banner {
     display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    padding: 9px 13px; margin-bottom: 12px; border-radius: 11px;
-    background: var(--blue-light); border: 1px solid rgba(26, 115, 232, 0.35); color: var(--blue);
-    font-size: 12.5px; font-weight: 700;
+    padding: 10px 14px; margin-bottom: 12px; border-radius: 12px;
+    background: var(--primary-light); border: 1px solid #bfdbfe; color: var(--primary-dark);
+    font-size: 13px; font-weight: 700;
   }
   .archive-mode-banner.show { display: flex; }
 
   .mom-strip {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 9px;
-    padding: 11px; border-radius: 11px; background: var(--primary-light);
-    border: 1px solid rgba(15, 118, 110, 0.25); margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px;
+    padding: 13px 15px; border-radius: 14px; background: var(--card);
+    border: 1px solid var(--border); margin-bottom: 14px; box-shadow: var(--shadow);
   }
-  .mom-item span { display: block; font-size: 11px; font-weight: 700; color: var(--primary-dark); }
-  .mom-item b { display: block; font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .mom-item small { font-size: 11px; color: var(--muted); }
+  .mom-item span { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mom-item b { display: block; font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mom-item small { font-size: 11.5px; color: var(--muted); }
 
-  /* Issue Action Cards */
+  /* ISSUE CARDS */
   .issue-section-title {
     font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase;
-    letter-spacing: 0.3px; margin: 12px 0 8px; display: flex; align-items: center; gap: 6px;
+    letter-spacing: 0.3px; margin: 14px 0 9px; display: flex; align-items: center; gap: 6px;
   }
-  .issue-list { display: flex; flex-direction: column; gap: 8px; }
+  .issue-list { display: flex; flex-direction: column; gap: 9px; }
   .issue-card {
-    border: 1px solid var(--border); border-left: 4px solid var(--red);
-    border-radius: 11px; padding: 11px 13px; background: var(--card);
-    display: flex; flex-direction: column; gap: 6px;
+    border: 1px solid var(--border); border-left: 4.5px solid var(--red);
+    border-radius: 12px; padding: 13px 15px; background: var(--card);
+    display: flex; flex-direction: column; gap: 7px;
   }
-  .issue-card.sev-high { border-left-color: var(--red); background: linear-gradient(90deg, rgba(220,38,38,0.04) 0%, var(--card) 30%); }
-  .issue-card.sev-med { border-left-color: var(--amber); background: linear-gradient(90deg, rgba(217,119,6,0.05) 0%, var(--card) 30%); }
-  .issue-card.sev-info { border-left-color: var(--blue); background: linear-gradient(90deg, rgba(26,115,232,0.04) 0%, var(--card) 30%); }
+  .issue-card.sev-high { border-left-color: var(--red); background: linear-gradient(90deg, rgba(225,29,72,0.04) 0%, var(--card) 26%); }
+  .issue-card.sev-med { border-left-color: var(--amber); background: linear-gradient(90deg, rgba(217,119,6,0.05) 0%, var(--card) 26%); }
+  .issue-card.sev-info { border-left-color: var(--primary); background: linear-gradient(90deg, rgba(37,99,235,0.04) 0%, var(--card) 26%); }
   .ic-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .ic-title { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .ic-diff { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ic-title { font-size: 14.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ic-diff { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ic-diff.pos { color: var(--green); }
   .ic-diff.neg { color: var(--red); }
-  .ic-detail { font-size: 12.5px; color: var(--text); line-height: 1.45; }
-  .ic-fix { font-size: 12px; color: var(--primary-dark); background: var(--primary-light); padding: 6px 9px; border-radius: 8px; font-weight: 600; }
+  .ic-detail { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+  .ic-fix { font-size: 13px; color: var(--primary-dark); background: var(--primary-light); padding: 8px 11px; border-radius: 9px; font-weight: 700; }
 
-  /* Filter Pills & Tables */
-  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  /* FILTERS, CARDS & TABLES */
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .pills-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .pills-scroll::-webkit-scrollbar { display: none; }
   .fpill {
     flex-shrink: 0; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-    padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer;
+    padding: 6px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
   .fpill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
   .fpill.active.red { background: var(--red); border-color: var(--red); }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-  th { background: var(--bg); font-weight: 800; color: var(--muted); font-size: 11.5px; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
-  tr:hover td { background: rgba(15, 118, 110, 0.04); }
-  tr.row-err td { background: rgba(220, 38, 38, 0.06); }
-  tr.row-warn td { background: rgba(217, 119, 6, 0.07); }
-  tr.row-active-period td { background: rgba(15, 118, 110, 0.08); }
+  .view-switch {
+    display: inline-flex; background: var(--bg); padding: 3px; border-radius: 9px;
+    border: 1px solid var(--border); gap: 2px; flex-shrink: 0;
+  }
+  .view-switch button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 7px;
+    font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .view-switch button.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  .emp-cards-grid {
+    display: none; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 11px;
+  }
+  .emp-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+    cursor: pointer; transition: all 0.14s; border-left: 4px solid var(--green);
+  }
+  .emp-card:hover { border-color: #93c5fd; transform: translateY(-1px); }
+  .emp-card.is-err { border-left-color: var(--red); }
+  .emp-card.is-warn { border-left-color: var(--amber); }
+  .ec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ec-name { font-size: 15px; font-weight: 800; color: var(--text); }
+  .ec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .ec-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; background: var(--bg); padding: 8px 10px; border-radius: 10px; }
+  .ec-num-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .ec-num-box b { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .ec-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ec-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--bg); font-weight: 800; color: var(--muted); font-size: 12px; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+  tr:hover td { background: rgba(37, 99, 235, 0.035); }
+  tr.row-err td { background: rgba(225, 29, 72, 0.055); }
+  tr.row-warn td { background: rgba(217, 119, 6, 0.065); }
+  tr.row-active-period td { background: rgba(37, 99, 235, 0.07); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .val-pos { color: var(--green); font-weight: 800; }
   .val-neg { color: var(--red); font-weight: 800; }
   .val-zero { color: var(--muted); }
 
-  /* Modals & Forms */
+  /* MODALS, GUIDE & AUTH */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.54); backdrop-filter: blur(2px);
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(3px);
     z-index: 500; display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: var(--card); border-radius: 16px; width: 100%; max-width: 780px;
-    max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    background: var(--card); border-radius: 18px; width: 100%; max-width: 780px;
+    max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
     border: 1px solid var(--border);
   }
-  .modal.modal-md { max-width: 580px; }
-  .modal.modal-sm { max-width: 420px; }
-  .modal-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .modal-header h3 { font-size: 15.5px; font-weight: 800; }
-  .modal-body { padding: 14px 16px; overflow-y: auto; }
-  .modal-footer { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+  .modal.modal-md { max-width: 600px; }
+  .modal.modal-sm { max-width: 430px; }
+  .modal-header { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .modal-header h3 { font-size: 16px; font-weight: 800; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; }
+  .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
 
-  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .guide-step {
+    display: flex; gap: 13px; align-items: flex-start; padding: 13px 14px;
+    border-radius: 13px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 10px;
+  }
+  .guide-step-num {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff;
+    font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .guide-step b { display: block; font-size: 14.5px; margin-bottom: 3px; color: var(--text); }
+  .guide-step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .fgroup { display: flex; flex-direction: column; gap: 4px; }
   .fgroup.full { grid-column: 1 / -1; }
-  .fgroup label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .fgroup label { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-  .emp-meta-grid, .cloud-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 11px; }
-  .em-box, .cloud-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .emp-meta-grid, .cloud-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 9px; margin-bottom: 12px; }
+  .em-box, .cloud-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
   .em-box span, .cloud-stat-box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .em-box b, .cloud-stat-box b { display: block; font-size: 13px; margin-top: 2px; word-break: break-word; }
+  .em-box b, .cloud-stat-box b { display: block; font-size: 13.5px; margin-top: 2px; word-break: break-word; }
 
   .pw-wrap { position: relative; display: flex; align-items: center; }
-  .pw-wrap .input { padding-right: 40px; }
+  .pw-wrap .input { padding-right: 42px; }
   .pw-eye {
-    position: absolute; right: 6px; width: 30px; height: 30px; border-radius: 7px;
+    position: absolute; right: 6px; width: 32px; height: 32px; border-radius: 8px;
     border: none; background: transparent; color: var(--muted); cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .cloud-err-box {
-    display: none; margin-top: 10px; padding: 9px 11px; border-radius: 9px;
-    background: var(--red-light); border: 1px solid rgba(220, 38, 38, 0.35);
-    color: var(--red); font-size: 12.5px; font-weight: 600; line-height: 1.45;
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    background: var(--red-light); border: 1px solid rgba(225, 29, 72, 0.35);
+    color: var(--red); font-size: 13px; font-weight: 600; line-height: 1.45;
   }
   .cloud-err-box.show { display: block; }
 
   .dropzone-light {
-    border: 2px dashed #94a3b8; border-radius: 12px; padding: 18px 14px; text-align: center;
-    background: var(--bg); cursor: pointer; transition: all 0.15s;
+    border: 2px dashed #93c5fd; border-radius: 13px; padding: 20px 16px; text-align: center;
+    background: var(--primary-light); cursor: pointer; transition: all 0.15s;
   }
-  .dropzone-light:hover, .dropzone-light.dragover { border-color: var(--primary); background: var(--primary-light); }
+  .dropzone-light:hover, .dropzone-light.dragover { border-color: var(--primary); background: #dbeafe; }
 
-  /* Toast & Bottom Nav */
-  .toast-wrap { position: fixed; bottom: 20px; right: 18px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
+  body.auth-locked { overflow: hidden !important; }
+  .auth-gate {
+    position: fixed; inset: 0; z-index: 2000; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 52%, #0f172a 100%);
+    overflow-y: auto;
+  }
+  .auth-gate.open { display: flex; }
+  .auth-card {
+    width: 100%; max-width: 420px; background: var(--card); color: var(--text);
+    border-radius: 20px; padding: 28px 26px 24px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38); border: 1px solid rgba(255,255,255,0.14);
+  }
+  .auth-logo-mark {
+    width: 60px; height: 60px; border-radius: 16px; margin: 0 auto 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  }
+  .auth-pill {
+    display: inline-flex; padding: 5px 14px; border-radius: 12px;
+    background: var(--primary-light); color: var(--primary-dark);
+    font-weight: 800; font-size: 13px; margin-bottom: 8px;
+  }
+  .auth-owner { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; }
+  .auth-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; line-height: 1.5; }
+  .auth-card .fgroup { text-align: left; }
+  .auth-foot {
+    margin-top: 15px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--muted); line-height: 1.45;
+  }
+
+  .perm-role-banner {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 9px 14px; margin-bottom: 12px; border-radius: 12px;
+    background: var(--primary-light); border: 1px solid #bfdbfe;
+    color: var(--primary-dark); font-size: 13px; font-weight: 600;
+  }
+  .perm-role-banner.show { display: flex; }
+
+  .perm-user-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .perm-user-card.is-locked { opacity: 0.72; border-color: rgba(225, 29, 72, 0.4); }
+  .perm-user-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .perm-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .perm-chk-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 16px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .perm-chk-pill input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; margin: 0; }
+  .unassigned-box {
+    margin-top: 11px; padding: 12px 13px; border-radius: 12px;
+    background: var(--primary-light); border: 1px dashed #93c5fd;
+  }
+  .unassigned-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 8px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+    margin-top: 7px; font-size: 13px;
+  }
+  .my-pw-box {
+    margin-top: 12px; padding: 13px; border-radius: 11px;
+    background: var(--bg); border: 1px solid var(--border); display: none;
+  }
+  .my-pw-box.open { display: block; }
+
+  body.perm-no-upload .perm-upload-only { display: none !important; }
+  body.perm-no-edit .perm-edit-only { display: none !important; }
+  body.perm-no-export .perm-export-only { display: none !important; }
+  body.perm-no-admin .perm-admin-only { display: none !important; }
+  body.perm-no-upload .hero-upload .dual-drop-grid { display: none !important; }
+
+  .toast-wrap { position: fixed; bottom: 22px; right: 18px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
   .toast {
-    background: #1e293b; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px;
-    font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.28); animation: fadeIn 0.16s ease;
+    background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 11px; font-size: 13.5px;
+    font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28); animation: fadeIn 0.16s ease;
   }
   .toast.success { background: var(--green); }
   .toast.error { background: var(--red); }
@@ -365,160 +528,89 @@
   .bottom-nav {
     display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
     background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(18px);
-    border-top: 1px solid var(--border); padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
   }
   .bnav-item {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 2px; padding: 4px; border: none; background: transparent;
-    color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; border-radius: 10px;
+    color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 10px;
   }
-  .bnav-pill { width: 48px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .bnav-pill { width: 50px; height: 29px; border-radius: 15px; display: flex; align-items: center; justify-content: center; }
   .bnav-item.active { color: var(--primary); }
   .bnav-item.active .bnav-pill { background: var(--primary-light); }
 
-  /* Dark Mode */
+  /* DARK MODE */
   body.dark-mode {
-    --bg: #070b12; --card: #111827; --border: #1f2937; --text: #f1f5f9; --muted: #94a3b8;
-    --primary: #14b8a6; --primary-dark: #5eead4; --primary-light: rgba(20, 184, 166, 0.15);
+    --bg: #0b1120; --card: #131c31; --border: #23304c; --text: #f1f5f9; --muted: #94a3b8;
+    --primary: #3b82f6; --primary-dark: #93c5fd; --primary-light: rgba(59, 130, 246, 0.16);
+    --blue: #38bdf8; --blue-light: rgba(56, 189, 248, 0.16);
     --green: #10b981; --green-light: rgba(16, 185, 129, 0.16);
-    --red: #f87171; --red-light: rgba(248, 113, 113, 0.15);
-    --amber: #fbbf24; --amber-light: rgba(251, 191, 36, 0.15);
-    --blue: #38bdf8; --blue-light: rgba(56, 189, 248, 0.15);
+    --red: #fb7185; --red-light: rgba(251, 113, 133, 0.16);
+    --amber: #fbbf24; --amber-light: rgba(251, 191, 36, 0.16);
     --purple: #a78bfa; --purple-light: rgba(167, 139, 250, 0.16);
   }
-  body.dark-mode .topbar { background: rgba(9, 13, 22, 0.92); }
-  body.dark-mode .bottom-nav { background: rgba(11, 16, 28, 0.96); }
-  body.dark-mode .input, body.dark-mode select.input { background: #0d1422; border-color: #293548; color: #f1f5f9; }
-  body.dark-mode th { background: #162032; color: #cbd5e1; }
+  body.dark-mode .topbar { background: rgba(11, 17, 32, 0.92); }
+  body.dark-mode .bottom-nav { background: rgba(15, 23, 42, 0.96); }
+  body.dark-mode .input, body.dark-mode select.input { background: #0d1424; border-color: #2c3c5e; color: #f1f5f9; }
+  body.dark-mode th { background: #19243d; color: #cbd5e1; }
   body.dark-mode .btn { background: #1e293b; border-color: #334155; color: #f1f5f9; }
-  body.dark-mode .btn-primary { background: linear-gradient(135deg, #0f766e, #14b8a6); border: none; color: #fff; }
+  body.dark-mode .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; color: #fff; }
   body.dark-mode .btn-green { background: linear-gradient(135deg, #059669, #10b981); border: none; color: #fff; }
-  body.dark-mode .btn-blue { background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff; }
-  body.dark-mode .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); border: none; color: #fff; }
-  body.dark-mode .ic-fix { background: rgba(20, 184, 166, 0.16); color: #5eead4; }
-  body.dark-mode .archive-mode-banner { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+  body.dark-mode .guide-btn { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.45); color: #93c5fd; }
+  body.dark-mode .verdict-banner.is-ok { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45); }
+  body.dark-mode .verdict-banner.is-ok .vb-title { color: #6ee7b7; }
+  body.dark-mode .verdict-banner.is-alert { background: rgba(251,113,133,0.14); border-color: rgba(251,113,133,0.45); }
+  body.dark-mode .verdict-banner.is-alert .vb-title { color: #fda4af; }
+  body.dark-mode .ic-fix { background: rgba(59,130,246,0.18); color: #93c5fd; }
+  body.dark-mode .archive-mode-banner, body.dark-mode .perm-role-banner { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.38); color: #93c5fd; }
+  body.dark-mode .dropzone-light { background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.45); }
   body.dark-mode .tag-amber { color: #fcd34d; }
 
   @media (max-width: 960px) {
-    .upload-grid, .dual-drop-grid { grid-template-columns: 1fr; }
+    .dual-drop-grid { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .desktop-tabs, .topbar-export-btn { display: none !important; }
-    .topbar { grid-template-columns: 44px minmax(0, 1fr) 44px !important; padding: env(safe-area-inset-top) 10px 0 !important; }
+    .topbar { grid-template-columns: 44px minmax(0, 1fr) 82px !important; padding: env(safe-area-inset-top) 10px 0 !important; }
     .topbar-left { display: none; }
     .topbar-center { grid-column: 2; }
     .topbar-sub { display: block; }
     .topbar-owner { font-size: 12px; }
-    .topbar-right { grid-column: 3; }
+    .topbar-right { grid-column: 3; gap: 6px; }
+    .guide-btn span { display: none; }
+    .guide-btn { width: 36px; padding: 0; justify-content: center; font-size: 15px; }
     .topbar-cloud-btn {
       position: absolute !important; left: 10px; top: calc(env(safe-area-inset-top) + 12px);
-      width: 34px !important; height: 34px !important; padding: 0 !important;
-      justify-content: center; border-radius: 9px; z-index: 2;
+      width: 36px !important; height: 36px !important; padding: 0 !important;
+      justify-content: center; border-radius: 10px; z-index: 2;
     }
     .topbar-cloud-btn .cloud-ico { display: block; }
     .topbar-cloud-btn #topbarCloudLabel { display: none !important; }
     .topbar-cloud-btn .cloud-dot { position: absolute; top: 4px; right: 4px; width: 7.5px; height: 7.5px; border: 1.5px solid var(--card); box-shadow: none !important; }
     .bottom-nav { display: grid; }
-    .main { padding: 11px 10px calc(78px + env(safe-area-inset-bottom)); }
-    .toast-wrap { left: 12px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); }
+    .main { padding: 12px 10px calc(82px + env(safe-area-inset-bottom)); }
+    .toast-wrap { left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); }
     .form-grid { grid-template-columns: 1fr; }
+    .emp-cards-grid { grid-template-columns: 1fr; }
+    .card { padding: 14px 13px; }
   }
-
-  /* =====================================================================
-     v6 MANDATORY LOGIN GATE & ROLE-BASED PERMISSIONS
-     ===================================================================== */
-  body.auth-locked { overflow: hidden !important; }
-  .auth-gate {
-    position: fixed; inset: 0; z-index: 2000; display: none;
-    align-items: center; justify-content: center; padding: 18px;
-    background: linear-gradient(145deg, #0b3b36 0%, #0f766e 48%, #0f172a 100%);
-    overflow-y: auto;
-  }
-  .auth-gate.open { display: flex; }
-  .auth-card {
-    width: 100%; max-width: 410px; background: var(--card); color: var(--text);
-    border-radius: 18px; padding: 26px 24px 22px; text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.12);
-  }
-  .auth-logo-mark {
-    width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 12px;
-    background: linear-gradient(135deg, #0f766e, #0d9488);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
-  }
-  .auth-pill {
-    display: inline-flex; padding: 5px 14px; border-radius: 10px;
-    background: var(--primary-light); color: var(--primary-dark);
-    font-weight: 800; font-size: 13px; margin-bottom: 8px;
-  }
-  .auth-owner { font-size: 18.5px; font-weight: 800; letter-spacing: 0.5px; }
-  .auth-sub { font-size: 12.5px; color: var(--muted); margin: 6px 0 16px; line-height: 1.45; }
-  .auth-card .fgroup { text-align: left; }
-  .auth-foot {
-    margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--border);
-    font-size: 11.5px; color: var(--muted); line-height: 1.45;
-  }
-
-  .perm-role-banner {
-    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    padding: 8px 13px; margin-bottom: 11px; border-radius: 10px;
-    background: var(--blue-light); border: 1px solid rgba(26, 115, 232, 0.3);
-    color: var(--blue); font-size: 12.5px; font-weight: 600;
-  }
-  .perm-role-banner.show { display: flex; }
-
-  .perm-user-card {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px 13px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 9px;
-  }
-  .perm-user-card.is-locked { opacity: 0.72; border-color: rgba(220, 38, 38, 0.4); }
-  .perm-user-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .perm-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .perm-chk-pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 15px;
-    border: 1px solid var(--border); background: var(--card); color: var(--text);
-    font-size: 12px; font-weight: 600; cursor: pointer; user-select: none;
-  }
-  .perm-chk-pill input { width: 14px; height: 14px; accent-color: var(--primary); cursor: pointer; margin: 0; }
-  .unassigned-box {
-    margin-top: 11px; padding: 11px 12px; border-radius: 11px;
-    background: var(--primary-light); border: 1px dashed rgba(15, 118, 110, 0.45);
-  }
-  .unassigned-row {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    padding: 7px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--border);
-    margin-top: 6px; font-size: 12.5px;
-  }
-  .my-pw-box {
-    margin-top: 12px; padding: 12px 13px; border-radius: 10px;
-    background: var(--bg); border: 1px solid var(--border); display: none;
-  }
-  .my-pw-box.open { display: block; }
-
-  /* Permission-Based UI Enforcement */
-  body.perm-no-upload .perm-upload-only { display: none !important; }
-  body.perm-no-edit .perm-edit-only { display: none !important; }
-  body.perm-no-export .perm-export-only { display: none !important; }
-  body.perm-no-admin .perm-admin-only { display: none !important; }
-  body.perm-no-upload .hero-upload .dual-drop-grid { display: none !important; }
-
 </style>
 </head>
 <body class="auth-locked">
 
-<!-- MANDATORY LOGIN GATE (v6 — Per-App RBAC via xrh_permissions) -->
+<!-- MANDATORY LOGIN GATE -->
 <div id="authGate" class="auth-gate open" role="dialog" aria-modal="true" aria-labelledby="authOwnerTitle">
   <div class="auth-card">
     <div class="auth-logo-mark" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="36" height="36"><rect x="14" y="10" width="32" height="44" rx="5" fill="#f8fafc"/><circle cx="44" cy="44" r="13" fill="#10b981" stroke="#0f766e" stroke-width="3"/><polyline points="38,44 42,48 50,39" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64" width="36" height="36"><rect x="14" y="10" width="32" height="44" rx="5" fill="#ffffff"/><circle cx="44" cy="44" r="13" fill="#10b981" stroke="#2563eb" stroke-width="3"/><polyline points="38,44 42,48 50,39" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div class="auth-pill">Kiểm Toán Bảng Lương XINRONGHUI</div>
+    <div class="auth-pill">Kiểm Tra Bảng Lương XINRONGHUI</div>
     <div id="authOwnerTitle" class="auth-owner">NGUYỄN VĂN DUY NHẤT</div>
-    <div class="auth-sub">Đăng nhập tài khoản được cấp quyền để xem &amp; kiểm toán bảng lương (chỉ đăng nhập <b>1 lần duy nhất</b> trên thiết bị).</div>
+    <div class="auth-sub">Đăng nhập tài khoản đã được cấp để xem và kiểm tra bảng lương (chỉ cần đăng nhập <b>1 lần duy nhất</b> trên máy này).</div>
 
-    <div style="display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; flex-direction:column; gap:11px;">
       <div class="fgroup">
-        <label for="gate_email">Email tài khoản</label>
+        <label for="gate_email">Email đăng nhập</label>
         <input id="gate_email" type="email" class="input" placeholder="Nhập email được cấp..." autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('gate_password').focus()">
       </div>
       <div class="fgroup">
@@ -531,39 +623,43 @@
         </div>
       </div>
       <div id="gateLoginError" class="cloud-err-box" style="margin-top:2px; text-align:left;"></div>
-      <button id="btnGateLoginSubmit" type="button" class="btn btn-primary" style="width:100%; min-height:44px; font-size:14.5px; margin-top:4px;" onclick="loginFromAuthGate()">Đăng nhập &amp; Vào ứng dụng</button>
+      <button id="btnGateLoginSubmit" type="button" class="btn btn-primary" style="width:100%; min-height:46px; font-size:15px; margin-top:4px;" onclick="loginFromAuthGate()">Đăng nhập &amp; Mở bảng lương</button>
     </div>
 
     <div class="auth-foot">
-      Phân quyền tách biệt hoàn toàn với ứng dụng Quản lý vườn cây • Sau lần đầu đăng nhập, dữ liệu đã đồng bộ vẫn xem được khi Offline.
+      Dữ liệu lương được bảo mật riêng theo từng tài khoản • Sau khi đăng nhập lần đầu vẫn có thể xem lại khi mất mạng.
     </div>
   </div>
 </div>
 
+<!-- TOPBAR -->
 <header class="topbar">
   <div class="topbar-left">
     <div class="app-logo" onclick="switchView('audit')">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Kiểm Lương XRH v6</span>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Kiểm Lương XRH</span>
     </div>
     <nav class="desktop-tabs">
-      <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm toán lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
-      <button class="dtab-btn" data-view="summary" onclick="switchView('summary')">Bảng Tổng &amp; CKTT <span id="tabSysCnt" class="dtab-badge">0</span></button>
-      <button class="dtab-btn" data-view="master" onclick="switchView('master')">DATA_NV tháng &amp; Các kỳ <span id="tabMasterCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm tra lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn" data-view="summary" onclick="switchView('summary')">Bảng tổng &amp; Chuyển khoản <span id="tabSysCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn" data-view="master" onclick="switchView('master')">Nhân viên &amp; Cài đặt <span id="tabMasterCnt" class="dtab-badge">0</span></button>
     </nav>
   </div>
   <div class="topbar-center" onclick="switchView('audit')">
-    <div class="topbar-sub">Kiểm Toán Bảng Lương v6</div>
+    <div class="topbar-sub">Kiểm Tra Bảng Lương</div>
     <div class="topbar-owner">NGUYỄN VĂN DUY NHẤT</div>
   </div>
   <div class="topbar-right">
-    <button id="topbarCloudBtn" class="topbar-cloud-btn" onclick="openCloudModal()" title="Đồng bộ Online (Supabase) từng tháng riêng biệt">
-      <svg class="cloud-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+    <button id="topbarCloudBtn" class="topbar-cloud-btn" onclick="openCloudModal()" title="Tài khoản & Lưu trữ Online">
+      <svg class="cloud-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span class="cloud-dot"></span>
-      <span id="topbarCloudLabel">Cloud</span>
+      <span id="topbarCloudLabel">Tài khoản</span>
     </button>
-    <button id="btnTopExport" class="btn btn-green btn-sm topbar-export-btn perm-export-only" style="display:none;" onclick="exportAuditExcel()">Xuất Báo Cáo Excel</button>
-    <button class="icon-btn" onclick="toggleDarkMode()" title="Chế độ Sáng / Tối AMOLED">
+    <button type="button" class="guide-btn" onclick="openGuideModal()" title="Xem hướng dẫn cách dùng nhanh 3 bước">
+      ? <span>Hướng dẫn</span>
+    </button>
+    <button id="btnTopExport" class="btn btn-green btn-sm topbar-export-btn perm-export-only" style="display:none;" onclick="exportAuditExcel()">⬇ Tải Excel báo lỗi</button>
+    <button class="icon-btn" onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối">
       <svg id="icoSun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg id="icoMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
@@ -572,85 +668,111 @@
 
 <main class="main">
   <div id="permRoleBanner" class="perm-role-banner"></div>
-  <!-- GLOBAL MONTHLY WORKSPACE BAR (Every Month Completely Isolated!) -->
+
+  <!-- THANH CHỌN THÁNG -->
   <div class="month-bar">
     <div class="month-bar-left">
-      <div class="month-cur-badge">📅 <span id="activePeriodLabel">Chưa chọn kỳ</span></div>
+      <div class="month-cur-badge">📅 <span id="activePeriodLabel">Chưa chọn tháng</span></div>
       <div id="periodPillsWrap" class="month-pills"></div>
     </div>
     <div class="month-bar-right">
-      <select id="periodSelect" class="input" style="width:auto; min-width:150px; padding:5px 9px; font-size:12.5px; font-weight:700;" onchange="if(this.value) selectPeriod(this.value)"></select>
-      <button type="button" class="btn btn-primary btn-sm perm-upload-only" onclick="openNewPeriodModal()">+ Tạo kỳ tháng mới</button>
+      <select id="periodSelect" class="input" style="width:auto; min-width:155px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="if(this.value) selectPeriod(this.value)"></select>
+      <button type="button" class="btn btn-primary btn-sm perm-upload-only" onclick="openNewPeriodModal()">+ Thêm tháng mới</button>
     </div>
   </div>
 
-  <!-- ===============================================================
-       VIEW 1: KIỂM TOÁN BẢNG LƯƠNG THEO THÁNG
-       =============================================================== -->
+  <!-- VIEW 1: KIỂM TRA LƯƠNG -->
   <section id="view-audit" class="view active">
-    <div class="upload-grid">
-      <div class="hero-upload">
-        <div>
-          <h1>Kiểm toán bảng lương <span id="heroMonthPill" class="tag" style="background:rgba(255,255,255,0.2); color:#fff; font-size:12px;">Tự tách từng tháng</span></h1>
-          <p>Mỗi tháng lưu <b>độc lập 100%</b> (DATA_NV riêng + Bảng lương riêng + Tham số riêng) — không bao giờ lẫn hay phải lọc lại ai nghỉ, ai làm của tháng cũ.</p>
+
+    <!-- COMPACT LOADED BAR -->
+    <div id="uploadCompactBar" class="upload-compact-bar">
+      <div class="ucb-left">
+        <div class="ucb-ico">📄</div>
+        <div class="ucb-info">
+          <b id="compactFileName">—</b>
+          <span id="compactFileMeta">—</span>
         </div>
+      </div>
+      <div style="display:flex; gap:7px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm perm-upload-only" onclick="toggleUploadPanel()">📂 Đổi / Nạp thêm file</button>
+        <button type="button" class="btn btn-primary btn-sm perm-export-only" onclick="copyZaloReport()">📋 Copy gửi Zalo</button>
+        <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel</button>
+      </div>
+    </div>
+
+    <!-- FULL GUIDED UPLOAD SECTION -->
+    <div id="uploadFullSection">
+      <div class="hero-upload">
+        <div class="hero-top">
+          <div>
+            <h1>Kiểm tra bảng lương <span id="heroMonthPill" class="tag" style="background:rgba(255,255,255,0.22); color:#fff; font-size:12.5px;">Tự tách từng tháng</span></h1>
+            <p>Chỉ cần bấm chọn file Excel kế toán gửi — ứng dụng tự động tính lại toàn bộ công thức, tô đỏ đúng chỗ sai và chỉ cách sửa trong 2 giây.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35);" onclick="openGuideModal()">? Xem hướng dẫn nhanh</button>
+        </div>
+
         <div class="dual-drop-grid">
           <div id="accDropzone" class="dropzone-main" onclick="document.getElementById('accFileInput').click()">
-            <div class="dz-title">📂 1. File Kế toán (SALARY)</div>
-            <div class="dz-sub">Thả <b>SALARY XIN RONG HUI YYYYMM.xlsx</b> — tự nhận đúng tháng</div>
+            <span class="step-num">BƯỚC 1 • BẮT BUỘC</span>
+            <div class="dz-title">📂 Chọn file Lương kế toán gửi</div>
+            <div class="dz-sub">Chọn file <b>SALARY XIN RONG HUI...</b> (app tự nhận đúng tháng)</div>
           </div>
           <div id="quickMasterDrop" class="dropzone-main is-secondary" onclick="document.getElementById('masterFileInput').click()">
-            <div class="dz-title">👤 2. File DATA_NV tháng này</div>
-            <div id="quickMasterSub" class="dz-sub">Tùy chọn (bắt sót sinh nhật, STK, LCB của riêng tháng này)</div>
+            <span class="step-num">BƯỚC 2 • TÙY CHỌN</span>
+            <div class="dz-title">👤 Chọn file Danh sách NV tháng này</div>
+            <div id="quickMasterSub" class="dz-sub">Để bắt thêm lỗi sót sinh nhật &amp; sai số tài khoản</div>
           </div>
         </div>
+
         <input id="accFileInput" type="file" accept=".xlsx,.xls" style="display:none" onchange="handleAccountantFile(event)">
         <div id="fileLoadedBar" class="file-loaded-bar">
           <div>
             <b id="loadedFileName">—</b>
-            <span id="loadedFileMeta" style="opacity:0.88; margin-left:6px;"></span>
+            <span id="loadedFileMeta" style="opacity:0.9; margin-left:6px;"></span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button id="btnRecalcLive" type="button" class="btn btn-sm perm-upload-only" style="background:#fff; color:#0f766e; border:none;" onclick="reRunAudit(true)">Tính lại</button>
-            <button type="button" class="btn btn-sm perm-export-only" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.35);" onclick="copyZaloReport()">📋 Copy Zalo</button>
-            <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Xuất Excel</button>
+            <button id="btnRecalcLive" type="button" class="btn btn-sm perm-upload-only" style="background:#fff; color:#1d4ed8; border:none;" onclick="reRunAudit(true)">Tính lại</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.35);" onclick="toggleUploadPanel()">Thu gọn ▴</button>
           </div>
-        </div>
-      </div>
-
-      <div class="params-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-          <b style="font-size:14px;">Tham số riêng của kỳ <span id="paramsMonthLbl">—</span></b>
-          <span id="periodTag" class="tag tag-blue">Tự nhận diện</span>
-        </div>
-        <div class="params-grid">
-          <div class="pfield"><label>Số công chuẩn/tháng</label><input id="cfgStdDays" type="number" class="input" value="26" min="20" max="31" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Ngày chốt BHXH</label><input id="cfgCutoffDay" type="number" class="input" value="16" min="1" max="28" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Trần BHXH / BHYT (đ)</label><input id="cfgCapBhxh" type="number" class="input" value="46800000" step="100000" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Trần BHTN NLĐ (đ)</label><input id="cfgCapBhtn" type="number" class="input" value="99200000" step="100000" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Giảm trừ bản thân (đ)</label><input id="cfgSelfDed" type="number" class="input" value="15500000" step="100000" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Giảm trừ 1 NPT (đ)</label><input id="cfgDepDed" type="number" class="input" value="6200000" step="100000" onchange="onParamChange()"></div>
-        </div>
-        <div class="master-mini-bar">
-          <div>
-            <b>DATA_NV riêng kỳ này:</b>
-            <span id="masterMiniStatus" style="color:var(--muted);">Chưa nạp</span>
-          </div>
-          <button type="button" class="btn btn-xs btn-primary" onclick="switchView('master')">Xem / Sửa</button>
         </div>
       </div>
     </div>
 
-    <!-- EMPTY STATE FOR SELECTED MONTH -->
-    <div id="auditEmptyState" class="card" style="text-align:center; padding:32px 18px;">
-      <div style="font-size:34px; margin-bottom:7px;">🧾</div>
-      <h3 id="emptyMonthHeading" style="font-size:16px; margin-bottom:6px;">Kỳ này chưa nạp file bảng lương kế toán</h3>
-      <p style="color:var(--muted); max-width:650px; margin:0 auto 14px; font-size:13.5px;">
-        Kéo thả file <b>SALARY XIN RONG HUI YYYYMM.xlsx</b> vào <b>Ô 1</b> (và tùy chọn file <b>Bang luong có sheet DATA_NV</b> của riêng tháng đó vào <b>Ô 2</b>). Toàn bộ dữ liệu sẽ được đóng gói riêng theo đúng tháng đó và đồng bộ lên Supabase.
+    <!-- COLLAPSIBLE FORMULA SETTINGS BAR -->
+    <div class="params-strip-card">
+      <div class="params-strip-head" onclick="toggleParamsDrawer()">
+        <div class="params-strip-info">
+          <span>⚙️ Quy định tính kỳ <b id="paramsMonthLbl">—</b>:</span>
+          <span id="paramsSummaryText"><b>26 ngày công</b> • Chốt BH ngày <b>16</b> • Giảm trừ <b>15,5 tr</b></span>
+          <span id="periodTag" class="tag tag-blue">Tự nhận</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12px; color:var(--muted);">DS nhân viên: <b id="masterMiniStatus" style="color:var(--text);">Chưa nạp</b></span>
+          <button id="btnToggleParams" type="button" class="btn btn-xs" onclick="event.stopPropagation(); toggleParamsDrawer()">Chỉnh sửa ▾</button>
+        </div>
+      </div>
+      <div id="paramsDrawerBody" class="params-drawer-body">
+        <div class="params-grid">
+          <div class="pfield"><label>Số ngày công chuẩn/tháng</label><input id="cfgStdDays" type="number" class="input" value="26" min="20" max="31" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Ngày chốt đóng BHXH</label><input id="cfgCutoffDay" type="number" class="input" value="16" min="1" max="28" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Mức trần BHXH / BHYT (đ)</label><input id="cfgCapBhxh" type="number" class="input" value="46800000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Mức trần BHTN (đ)</label><input id="cfgCapBhtn" type="number" class="input" value="99200000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Giảm trừ bản thân (đ)</label><input id="cfgSelfDed" type="number" class="input" value="15500000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Giảm trừ mỗi người phụ thuộc (đ)</label><input id="cfgDepDed" type="number" class="input" value="6200000" step="100000" onchange="onParamChange()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="auditEmptyState" class="card" style="text-align:center; padding:34px 18px;">
+      <div style="font-size:38px; margin-bottom:8px;">📋</div>
+      <h3 id="emptyMonthHeading" style="font-size:16.5px; margin-bottom:6px;">Tháng này chưa có file bảng lương</h3>
+      <p style="color:var(--muted); max-width:600px; margin:0 auto 16px; font-size:13.5px;">
+        Hãy bấm nút màu xanh bên dưới để chọn file Excel kế toán gửi. Toàn bộ dữ liệu của tháng này sẽ được lưu riêng biệt và không làm ảnh hưởng đến các tháng khác.
       </p>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary perm-upload-only" onclick="document.getElementById('accFileInput').click()">📂 1. Chọn file SALARY kế toán</button>
-        <button type="button" class="btn perm-upload-only" onclick="document.getElementById('masterFileInput').click()">👤 2. Chọn file DATA_NV tháng này</button>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary perm-upload-only" onclick="document.getElementById('accFileInput').click()">📂 Chọn file Lương kế toán gửi</button>
+        <button type="button" class="btn perm-upload-only" onclick="document.getElementById('masterFileInput').click()">👤 Chọn thêm file Danh sách NV</button>
       </div>
     </div>
 
@@ -659,19 +781,22 @@
       <div id="archiveModeBanner" class="archive-mode-banner">
         <span id="archiveModeText">—</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-xs perm-upload-only" onclick="document.getElementById('accFileInput').click()">📂 Nạp lại file SALARY tháng này</button>
-          <button type="button" class="btn btn-xs btn-green perm-export-only" onclick="exportAuditExcel()">⬇ Xuất Excel kỳ này</button>
+          <button type="button" class="btn btn-xs perm-upload-only" onclick="document.getElementById('accFileInput').click()">📂 Nạp file mới thay thế</button>
+          <button type="button" class="btn btn-xs btn-green perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel</button>
         </div>
       </div>
 
+      <!-- PLAIN-VIETNAMESE VERDICT BANNER -->
+      <div id="verdictBanner" class="verdict-banner is-ok"></div>
+
       <div class="kpi-grid">
         <div class="kpi-card green">
-          <div class="kpi-lbl">Tổng NV &amp; Tỷ lệ khớp</div>
+          <div class="kpi-lbl">Nhân viên khớp đúng</div>
           <div id="kpiMatched" class="kpi-val">0 / 0</div>
           <div id="kpiMatchSub" class="kpi-sub">—</div>
         </div>
         <div class="kpi-card blue">
-          <div class="kpi-lbl">Tổng Thực Nhận (Kế toán)</div>
+          <div class="kpi-lbl">Tổng lương thực nhận (KT)</div>
           <div id="kpiAccNet" class="kpi-val">0 đ</div>
           <div id="kpiCalcNetSub" class="kpi-sub">Công thức: 0 đ</div>
         </div>
@@ -681,38 +806,41 @@
           <div id="kpiAbsDiffSub" class="kpi-sub">Tổng lệch gộp: 0 đ</div>
         </div>
         <div class="kpi-card amber">
-          <div class="kpi-lbl">Cảnh báo cần xử lý</div>
+          <div class="kpi-lbl">Mục cần kiểm tra</div>
           <div id="kpiIssuesCnt" class="kpi-val">0 mục</div>
           <div id="kpiIssuesSub" class="kpi-sub">—</div>
         </div>
       </div>
 
-      <!-- OPTIONAL INFO-ONLY MOM OVERVIEW STRIP (No forced syncing!) -->
       <div id="momOverviewCard" style="display:none;"></div>
 
-      <!-- ACTIONABLE FINDINGS PANEL -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>🎯 CẦN ĐIỀU CHỈNH &amp; XÁC NHẬN VỚI KẾ TOÁN</span>
-            <span id="findingsBadge" class="tag tag-red">0 vấn đề</span>
+            <span>📌 Danh sách mục cần chỉnh &amp; xác nhận với kế toán</span>
+            <span id="findingsBadge" class="tag tag-red">0 mục</span>
           </div>
           <div style="display:flex; gap:7px; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm perm-export-only" onclick="copyZaloReport()">📋 Copy gửi Zalo</button>
-            <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Xuất Excel đối chiếu</button>
+            <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel báo lỗi</button>
           </div>
         </div>
         <div id="findingsContainer"></div>
       </div>
 
-      <!-- DETAILED EMPLOYEE TABLE -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>Bảng đối chiếu chi tiết từng nhân viên</span>
+            <span>Chi tiết từng nhân viên</span>
             <span id="empTableBadge" class="tag tag-blue">0 NV</span>
           </div>
-          <input id="empSearch" type="text" class="input" style="width:230px;" placeholder="Tìm mã NV, họ tên, bộ phận..." oninput="renderEmpTable()">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="view-switch">
+              <button id="swEmpCard" type="button" onclick="setEmpViewMode('card')">Dạng Thẻ</button>
+              <button id="swEmpTable" type="button" onclick="setEmpViewMode('table')">Dạng Bảng</button>
+            </div>
+            <input id="empSearch" type="text" class="input" style="width:220px;" placeholder="Tìm tên, mã NV, bộ phận..." oninput="renderEmpTable()">
+          </div>
         </div>
 
         <div class="filter-row">
@@ -722,20 +850,21 @@
             <button type="button" class="fpill" data-ef="net" onclick="setEmpFilter('net')">Lệch Thực nhận</button>
             <button type="button" class="fpill" data-ef="bh" onclick="setEmpFilter('bh')">Lệch Bảo hiểm</button>
             <button type="button" class="fpill" data-ef="cc" onclick="setEmpFilter('cc')">Lệch Chuyên cần</button>
-            <button type="button" class="fpill" data-ef="sub" onclick="setEmpFilter('sub')">Lệch Sheet con / Sinh nhật</button>
+            <button type="button" class="fpill" data-ef="sub" onclick="setEmpFilter('sub')">Lệch Sinh nhật / Phụ lục</button>
             <button type="button" class="fpill" data-ef="pit" onclick="setEmpFilter('pit')">Lệch Thuế TNCN</button>
           </div>
         </div>
 
-        <div class="table-wrap" style="max-height:62vh;">
+        <div id="empCardsWrap" class="emp-cards-grid"></div>
+        <div id="empTableWrap" class="table-wrap" style="max-height:62vh;">
           <table>
             <thead>
               <tr>
                 <th>STT</th><th>Mã NV</th><th>Họ và tên</th><th>Bộ phận</th>
-                <th class="num">Công</th><th class="num">Gross (KT)</th>
-                <th class="num">BH NLĐ (KT / CT)</th><th class="num">Thuế (KT / CT)</th>
+                <th class="num">Công</th><th class="num">Tổng lương (KT)</th>
+                <th class="num">Bảo hiểm (KT / CT)</th><th class="num">Thuế (KT / CT)</th>
                 <th class="num">Thực nhận KT</th><th class="num">Thực nhận CT</th>
-                <th class="num">Chênh lệch</th><th>Nguyên nhân / Ô sai</th><th>Soi</th>
+                <th class="num">Chênh lệch</th><th>Ghi chú sai lệch</th><th>Xem</th>
               </tr>
             </thead>
             <tbody id="empTableBody"></tbody>
@@ -745,18 +874,16 @@
     </div>
   </section>
 
-  <!-- ===============================================================
-       VIEW 2: BẢNG TỔNG (BANG TONG) & CHUYỂN KHOẢN (CKTT)
-       =============================================================== -->
+  <!-- VIEW 2: BẢNG TỔNG & CHUYỂN KHOẢN -->
   <section id="view-summary" class="view">
-    <div id="summaryEmpty" class="card" style="text-align:center; padding:30px; color:var(--muted);">
-      Kỳ này chưa có dữ liệu kiểm toán. Hãy nạp file <b>SALARY XIN RONG HUI</b> hoặc chọn 1 kỳ đã lưu trên thanh tháng phía trên.
+    <div id="summaryEmpty" class="card" style="text-align:center; padding:32px; color:var(--muted);">
+      Tháng này chưa có dữ liệu bảng lương. Hãy nạp file Excel kế toán ở tab <b>Kiểm tra lương</b> hoặc chọn 1 tháng đã lưu ở thanh trên cùng.
     </div>
 
     <div id="summaryContent" style="display:none;">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">1. Đối chiếu Bảng Tổng bộ phận (BANG TONG) vs Bảng lương chi tiết</div>
+          <div class="card-title">1. Kiểm tra Bảng Tổng theo bộ phận</div>
           <span id="btStatusBadge" class="tag tag-gray">—</span>
         </div>
         <div id="btAlertsBox" style="margin-bottom:12px;"></div>
@@ -764,10 +891,10 @@
           <table>
             <thead>
               <tr>
-                <th>Bộ phận</th><th class="num">Số NV (BT / Thực)</th>
-                <th class="num">Tổng lương (BT)</th><th class="num">Tổng lương (Thực CR)</th><th class="num">Lệch Tổng lương</th>
-                <th class="num">BH NLĐ (BT / Thực)</th>
-                <th class="num">Thực lãnh (BT)</th><th class="num">Thực lãnh (Thực DK)</th><th class="num">Lệch Thực lãnh</th>
+                <th>Bộ phận</th><th class="num">Số NV (Bảng tổng / Thực)</th>
+                <th class="num">Tổng lương (Bảng tổng)</th><th class="num">Tổng lương (Thực tế)</th><th class="num">Lệch Tổng lương</th>
+                <th class="num">Bảo hiểm (BT / Thực)</th>
+                <th class="num">Thực lãnh (Bảng tổng)</th><th class="num">Thực lãnh (Thực tế)</th><th class="num">Lệch Thực lãnh</th>
               </tr>
             </thead>
             <tbody id="btTableBody"></tbody>
@@ -777,16 +904,16 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">2. Đối chiếu Danh sách Chuyển khoản (CKTT) vs Bảng lương &amp; STK tháng này</div>
+          <div class="card-title">2. Kiểm tra Danh sách Chuyển khoản ngân hàng (CKTT)</div>
           <span id="ckStatusBadge" class="tag tag-gray">—</span>
         </div>
-        <div id="ckSummaryInfo" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
-        <div class="table-wrap" style="max-height:52vh;">
+        <div id="ckSummaryInfo" style="font-size:13.5px; color:var(--muted); margin-bottom:10px;"></div>
+        <div class="table-wrap" style="max-height:54vh;">
           <table>
             <thead>
               <tr>
-                <th>STT</th><th>Họ tên (CKTT)</th><th>Số tài khoản (CKTT)</th><th>Ngân hàng</th>
-                <th class="num">Tiền CKTT</th><th class="num">Thực nhận (KT)</th><th class="num">Thực nhận (CT đúng)</th><th>Trạng thái đối chiếu</th>
+                <th>STT</th><th>Họ tên chuyển khoản</th><th>Số tài khoản</th><th>Ngân hàng</th>
+                <th class="num">Tiền chuyển khoản</th><th class="num">Thực nhận (KT)</th><th class="num">Thực nhận (CT đúng)</th><th>Tình trạng</th>
               </tr>
             </thead>
             <tbody id="ckTableBody"></tbody>
@@ -796,77 +923,71 @@
     </div>
   </section>
 
-  <!-- ===============================================================
-       VIEW 3: DATA_NV RIÊNG CỦA THÁNG NÀY & DANH SÁCH TẤT CẢ CÁC KỲ
-       =============================================================== -->
+  <!-- VIEW 3: NHÂN VIÊN & CÀI ĐẶT -->
   <section id="view-master" class="view">
     <div class="card">
       <div class="card-header">
-        <div class="card-title">0. Đồng bộ Online (Supabase — DATA_VUON_CAY)</div>
-        <span id="cloudSyncBadge" class="tag tag-gray">Chế độ cục bộ</span>
+        <div class="card-title">☁ Trạng thái lưu trữ Online &amp; Tài khoản</div>
+        <span id="cloudSyncBadge" class="tag tag-gray">Chưa đăng nhập</span>
       </div>
       <div class="cloud-stat-grid">
-        <div class="cloud-stat-box"><span>Tài khoản Admin</span><b id="cloudUserSummary">Chưa đăng nhập</b></div>
-        <div class="cloud-stat-box"><span>Trạng thái đồng bộ</span><b id="cloudStateSummary">Lưu cục bộ trên máy</b></div>
-        <div class="cloud-stat-box"><span>Đồng bộ gần nhất</span><b id="cloudLastSyncSummary">Chưa đồng bộ</b></div>
-        <div class="cloud-stat-box"><span>Bảng dữ liệu Cloud</span><b>xrh_audit_history (gói theo từng tháng)</b></div>
+        <div class="cloud-stat-box"><span>Tài khoản đang dùng</span><b id="cloudUserSummary">Chưa đăng nhập</b></div>
+        <div class="cloud-stat-box"><span>Trạng thái đồng bộ</span><b id="cloudStateSummary">Lưu trên máy</b></div>
+        <div class="cloud-stat-box"><span>Cập nhật gần nhất</span><b id="cloudLastSyncSummary">Chưa đồng bộ</b></div>
       </div>
-      <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openCloudModal()">Đăng nhập / Quản lý Cloud</button>
-        <button id="btnCloudSyncTab" type="button" class="btn btn-green btn-sm" style="display:none;" onclick="syncCloudNow({ manual: true })">Đồng bộ 2 chiều ngay</button>
-        <button id="btnCloudPushTab" type="button" class="btn btn-purple btn-sm perm-admin-only" style="display:none;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ các kỳ lên Cloud</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCloudModal()">Tài khoản / Đổi mật khẩu</button>
+        <button id="btnCloudSyncTab" type="button" class="btn btn-green btn-sm" style="display:none;" onclick="syncCloudNow({ manual: true })">🔄 Đồng bộ ngay</button>
+        <button id="btnCloudPushTab" type="button" class="btn btn-purple btn-sm perm-admin-only" style="display:none;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ lên máy chủ</button>
         <button id="btnCloudLogoutTab" type="button" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="logoutCloud()">Đăng xuất</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-top:9px; line-height:1.5;">
-        Mỗi tháng được lưu gọn trong <b>1 dòng riêng biệt</b> của bảng <code>xrh_audit_history</code> (gồm trọn bộ <code>DATA_NV</code> của tháng đó + bảng lương đối chiếu + tham số) — khóa bảo mật RLS chỉ Admin đọc/ghi.
-      </p>
     </div>
 
-    <!-- ADMIN-ONLY: QUẢN LÝ PHÂN QUYỀN THÀNH VIÊN (xrh_permissions) -->
+    <!-- ADMIN-ONLY PERMISSIONS MANAGER -->
     <div id="adminPermCard" class="card perm-admin-only" style="display:none;">
       <div class="card-header">
         <div class="card-title">
-          <span>🔐 Quản lý Phân quyền thành viên (Chỉ Admin)</span>
+          <span>🔐 Phân quyền người dùng (Chỉ Admin)</span>
           <span id="adminPermCountBadge" class="tag tag-purple">0 thành viên</span>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="https://supabase.com/dashboard/project/cnhxtehzqqcdcidsaqwa/auth/users" target="_blank" rel="noopener">+ Tạo tài khoản mới (Supabase)</a>
-          <button type="button" class="btn btn-green btn-sm" onclick="scanUnassignedAuthUsers()">🔄 Quét &amp; Cấp quyền tài khoản mới</button>
-          <button type="button" class="btn btn-sm" onclick="loadAdminPermissionsList()">Tải lại danh sách</button>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://supabase.com/dashboard/project/cnhxtehzqqcdcidsaqwa/auth/users" target="_blank" rel="noopener">+ Tạo tài khoản mới</a>
+          <button type="button" class="btn btn-green btn-sm" onclick="scanUnassignedAuthUsers()">🔄 Quét &amp; Cấp quyền</button>
+          <button type="button" class="btn btn-sm" onclick="loadAdminPermissionsList()">Tải lại</button>
         </div>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
-        Bảng phân quyền riêng <code>xrh_permissions</code> tách biệt hoàn toàn với <b>Quản lý vườn cây</b>. Để thêm người mới (VD: Kế toán hoặc Giám đốc): bấm <b>+ Tạo tài khoản mới (Supabase)</b> (chọn <i>Add user → Create new user</i>, tick <i>Auto Confirm User</i>) → quay lại đây bấm <b>🔄 Quét &amp; Cấp quyền</b>.
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+        Để cấp tài khoản cho Kế toán hoặc Giám đốc: bấm <b>+ Tạo tài khoản mới</b> (nhập email + mật khẩu, nhớ tick <i>Auto Confirm User</i>) → quay lại đây bấm <b>🔄 Quét &amp; Cấp quyền</b> là xong.
       </p>
       <div id="unassignedUsersArea" style="display:none; margin-bottom:12px;"></div>
-      <div id="adminPermListWrap" style="font-size:12.5px; color:var(--muted);">Đang tải danh sách phân quyền...</div>
+      <div id="adminPermListWrap" style="font-size:13px; color:var(--muted);">Đang tải danh sách thành viên...</div>
     </div>
 
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>1. DATA_NV riêng của kỳ <span id="masterPeriodTitle">—</span></span>
+          <span>👤 Danh sách nhân viên (DATA_NV) riêng kỳ <span id="masterPeriodTitle">—</span></span>
           <span id="masterCountBadge" class="tag tag-gray">0 NV</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary btn-sm perm-edit-only" onclick="openMasterEmpModal(null)">+ Thêm NV</button>
-          <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportMasterExcel()">⬇ Xuất DATA_NV kỳ này</button>
-          <button type="button" class="btn btn-danger-outline btn-sm perm-edit-only" onclick="clearCurrentMonthMaster()">Xóa DATA_NV kỳ này</button>
+          <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportMasterExcel()">⬇ Tải Excel</button>
+          <button type="button" class="btn btn-danger-outline btn-sm perm-edit-only" onclick="clearCurrentMonthMaster()">Xóa DS kỳ này</button>
         </div>
       </div>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        Danh sách này <b>chỉ gắn riêng với kỳ <span id="masterPeriodDesc">—</span></b> (không làm thay đổi DATA_NV của các tháng khác). Nếu bạn nạp file <code>Bang luong Txx.xxxx.xlsx</code>, hệ thống tự thay thế sạch DATA_NV cho đúng tháng đó.
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        Danh sách này chỉ dùng riêng cho kỳ <b id="masterPeriodDesc">—</b> để kiểm tra sinh nhật, số tài khoản ngân hàng và lương cơ bản (không ảnh hưởng các tháng khác).
       </p>
 
       <div id="masterDropzone" class="dropzone-light perm-upload-only" onclick="document.getElementById('masterFileInput').click()">
-        <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:2px;">📂 Nạp file Excel có sheet DATA_NV cho kỳ này (.xlsx / .json)</div>
-        <div id="masterFileNameHint" style="font-size:12px; color:var(--muted);">Tự động nhận diện tháng từ tên file (VD: Bang luong T11.2026.xlsx) hoặc nạp vào kỳ đang mở</div>
+        <div style="font-weight:800; color:var(--primary); font-size:14.5px; margin-bottom:3px;">📂 Chọn file Excel chứa sheet DATA_NV của tháng này</div>
+        <div id="masterFileNameHint" style="font-size:12.5px; color:var(--muted);">Bấm để chọn file Bang luong Txx.xxxx.xlsx</div>
       </div>
       <input id="masterFileInput" type="file" accept=".xlsx,.xls,.json" style="display:none" onchange="handleMasterFile(event)">
 
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; align-items:center; justify-content:space-between;">
-        <input id="masterSearch" type="text" class="input" style="max-width:260px;" placeholder="Tìm mã NV, tên, STK trong kỳ này..." oninput="renderMasterTable()">
-        <button type="button" class="btn btn-sm perm-export-only" onclick="exportMasterJson()">Sao lưu JSON kỳ này</button>
+        <input id="masterSearch" type="text" class="input" style="max-width:260px;" placeholder="Tìm tên, mã NV, số tài khoản..." oninput="renderMasterTable()">
+        <button type="button" class="btn btn-sm perm-export-only" onclick="exportMasterJson()">Sao lưu dự phòng</button>
       </div>
 
       <div id="masterTableWrap" class="table-wrap" style="max-height:44vh; margin-top:10px; display:none;">
@@ -884,27 +1005,26 @@
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">2. Danh sách tất cả các kỳ lương độc lập đã lưu</div>
-        <div style="display:flex; gap:7px; align-items:center;">
-          <span id="historyCountBadge" class="tag tag-blue">0 kỳ</span>
-          <button type="button" class="btn btn-primary btn-xs perm-upload-only" onclick="openNewPeriodModal()">+ Tạo kỳ mới</button>
+        <div class="card-title">
+          <span>📅 Danh sách tất cả các tháng đã lưu</span>
+          <span id="historyCountBadge" class="tag tag-blue">0 tháng</span>
         </div>
+        <button type="button" class="btn btn-primary btn-xs perm-upload-only" onclick="openNewPeriodModal()">+ Thêm tháng mới</button>
       </div>
       <div id="historyTableContainer"></div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">3. Chế độ Offline PWA &amp; Tóm tắt công thức đối chiếu</div>
+        <div class="card-title">📡 Dùng khi không có mạng &amp; Cài đặt gốc</div>
         <span id="pwaBadge" class="tag tag-gray">Đang kiểm tra...</span>
       </div>
-      <div style="font-size:12.5px; line-height:1.6; color:var(--text);">
-        <p>• <b>Tách biệt hoàn toàn từng tháng:</b> Tháng nào có <code>DATA_NV</code>, bảng lương <code>SALARY</code> và tham số (công chuẩn, trần BH, giảm trừ) riêng của tháng đó. Xem lại tháng cũ không bao giờ bị sai lệch khi tháng mới thay đổi nhân sự.</p>
-        <p>• <b>Công thức áp dụng:</b> Bảo hiểm chốt ngày <code>16</code> (công CT+SL <code>&lt; 14</code> ngày: BHXH/BHTN/BH Cty = <code>0</code>, BHYT NLĐ = <code>4,5%</code> nếu ký HĐ trước tháng lương &amp; tổng công <code>&lt; 15</code>); Trần BHXH/BHYT <code>46,8 triệu</code>; Thuế TNCN biểu 2026 (bản thân <code>15,5 triệu</code>, NPT <code>6,2 triệu</code>); tự soi chéo đủ 12 sheet con + <code>BANG TONG</code> + <code>CKTT</code>.</p>
-      </div>
-      <div style="margin-top:11px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button id="btnCacheNow" type="button" class="btn btn-primary btn-sm" onclick="refreshPwaCache()">Lưu đệm Offline (PWA)</button>
-        <button type="button" class="btn btn-sm perm-edit-only" onclick="resetDefaultParams()">Đặt lại tham số mặc định</button>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        Bấm nút bên dưới 1 lần khi có mạng để điện thoại/máy tính lưu sẵn giao diện — sau này kể cả khi mất Wi-Fi vẫn mở xem lại được các tháng đã kiểm tra.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnCacheNow" type="button" class="btn btn-primary btn-sm" onclick="refreshPwaCache()">Lưu sẵn dùng Offline</button>
+        <button type="button" class="btn btn-sm perm-edit-only" onclick="resetDefaultParams()">Đặt lại công thức mặc định</button>
       </div>
     </div>
   </section>
@@ -913,20 +1033,63 @@
 <!-- BOTTOM NAV (Mobile) -->
 <nav class="bottom-nav">
   <button class="bnav-item active" data-view="audit" onclick="switchView('audit')">
-    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-    <span>Kiểm toán</span>
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <span>Kiểm tra</span>
   </button>
   <button class="bnav-item" data-view="summary" onclick="switchView('summary')">
-    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
     <span>Tổng &amp; CK</span>
   </button>
   <button class="bnav-item" data-view="master" onclick="switchView('master')">
-    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-    <span>DATA &amp; Kỳ</span>
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <span>Cài đặt</span>
   </button>
 </nav>
 
-<!-- MODAL 1: SOI CHI TIẾT 1 NHÂN VIÊN -->
+<!-- MODAL: HƯỚNG DẪN SỬ DỤNG NHANH -->
+<div id="modalGuide" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalGuide')">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3>? Hướng dẫn kiểm tra lương trong 3 bước đơn giản</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalGuide')">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div class="guide-step">
+        <div class="guide-step-num">1</div>
+        <div>
+          <b>Chọn file Excel kế toán gửi (Bước 1)</b>
+          <p>Bấm vào khung màu xanh <b>"Chọn file Lương kế toán gửi"</b> rồi chọn file <code>SALARY XIN RONG HUI...</code> trên máy tính hoặc điện thoại. Ứng dụng sẽ tự biết đó là lương tháng mấy.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">2</div>
+        <div>
+          <b>Xem ngay các mục báo Đỏ và Vàng</b>
+          <p>Nếu hiện khung <b>màu Xanh lá</b> nghĩa là toàn bộ bảng lương đã đúng 100%. Nếu hiện khung <b>màu Đỏ / Vàng</b>, bạn chỉ cần đọc các dòng báo lỗi — app đã ghi sẵn <b>tên nhân viên, đúng ô Excel sai</b> và <b>cách sửa cụ thể</b>.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">3</div>
+        <div>
+          <b>Gửi phản hồi lại cho kế toán bằng 1 nút bấm</b>
+          <p>Bấm <b>📋 Copy gửi Zalo</b> để dán thẳng tin nhắn tổng hợp lỗi sang Zalo, hoặc bấm <b>⬇ Tải Excel báo lỗi</b> để gửi file đối chiếu chi tiết. Khi kế toán gửi bản đã sửa, bạn chỉ cần chọn lại file mới để kiểm tra lại lần cuối.</p>
+        </div>
+      </div>
+      <div class="guide-step" style="margin-bottom:0; background:var(--primary-light); border-color:#bfdbfe;">
+        <div class="guide-step-num" style="background:#059669;">★</div>
+        <div>
+          <b>Cách xem lại lương các tháng cũ</b>
+          <p>Mỗi tháng được lưu tách riêng hoàn toàn. Muốn xem lại tháng nào, chỉ cần bấm trực tiếp vào nút tháng (ví dụ <b>T11/2026</b>, <b>T12/2026</b>) trên thanh chọn tháng ngay đầu màn hình.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('modalGuide')">Đã hiểu, đóng lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 1: XEM CHI TIẾT 1 NHÂN VIÊN -->
 <div id="modalEmpDetail" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalEmpDetail')">
   <div class="modal">
     <div class="modal-header">
@@ -940,7 +1103,7 @@
   </div>
 </div>
 
-<!-- MODAL 2: THÊM / SỬA NHÂN VIÊN TRONG DATA_NV CỦA KỲ HIỆN TẠI -->
+<!-- MODAL 2: THÊM / SỬA NHÂN VIÊN -->
 <div id="modalMasterEmp" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalMasterEmp')">
   <div class="modal modal-md">
     <div class="modal-header">
@@ -950,13 +1113,13 @@
     <div class="modal-body">
       <input type="hidden" id="me_orig_id">
       <div class="form-grid">
-        <div class="fgroup"><label for="me_id">Mã NV *</label><input id="me_id" type="text" class="input" placeholder="VD: 20260128"></div>
+        <div class="fgroup"><label for="me_id">Mã nhân viên *</label><input id="me_id" type="text" class="input" placeholder="VD: 20260128"></div>
         <div class="fgroup"><label for="me_note">Ghi chú / Thai sản</label><input id="me_note" type="text" class="input" placeholder="VD: Đang làm hoặc Thai sản"></div>
         <div class="fgroup full"><label for="me_name">Họ và tên *</label><input id="me_name" type="text" class="input" placeholder="VD: Nguyễn Văn A"></div>
         <div class="fgroup"><label for="me_dept">Bộ phận</label><input id="me_dept" type="text" class="input"></div>
-        <div class="fgroup"><label for="me_dob">Ngày sinh (bắt sót sinh nhật)</label><input id="me_dob" type="date" class="input"></div>
+        <div class="fgroup"><label for="me_dob">Ngày sinh (để kiểm tra sinh nhật)</label><input id="me_dob" type="date" class="input"></div>
         <div class="fgroup"><label for="me_cdate">Ngày ký HĐLĐ Lần 1</label><input id="me_cdate" type="date" class="input"></div>
-        <div class="fgroup"><label for="me_npt">Số NPT</label><input id="me_npt" type="number" min="0" class="input"></div>
+        <div class="fgroup"><label for="me_npt">Số người phụ thuộc</label><input id="me_npt" type="number" min="0" class="input"></div>
         <div class="fgroup"><label for="me_lcb_tv">LCB Thử việc (đ)</label><input id="me_lcb_tv" type="number" step="100000" class="input"></div>
         <div class="fgroup"><label for="me_lcb_ct">LCB Chính thức (đ)</label><input id="me_lcb_ct" type="number" step="100000" class="input"></div>
         <div class="fgroup"><label for="me_bank_acc">Số tài khoản</label><input id="me_bank_acc" type="text" class="input"></div>
@@ -967,21 +1130,21 @@
       <button id="btnDeleteMasterEmp" type="button" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="deleteCurrentMasterEmp()">Xóa NV</button>
       <div style="display:flex; gap:8px; margin-left:auto;">
         <button type="button" class="btn btn-sm" onclick="closeModal('modalMasterEmp')">Hủy</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveMasterEmpForm()">Lưu vào kỳ này</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveMasterEmpForm()">Lưu vào tháng này</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL 3: TẠO KỲ THÁNG MỚI -->
+<!-- MODAL 3: THÊM THÁNG MỚI -->
 <div id="modalNewPeriod" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalNewPeriod')">
   <div class="modal modal-sm">
     <div class="modal-header">
-      <h3>+ Tạo kỳ lương tháng mới</h3>
+      <h3>+ Thêm tháng kiểm tra lương mới</h3>
       <button type="button" class="btn btn-sm" onclick="closeModal('modalNewPeriod')">Đóng</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Chọn tháng &amp; năm để tạo một không gian làm việc hoàn toàn độc lập (DATA_NV riêng và bảng lương riêng):</p>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Chọn tháng &amp; năm mới để tạo khu vực làm việc tách biệt hoàn toàn với các tháng trước:</p>
       <div class="fgroup">
         <label for="np_month_input">Chọn tháng / năm *</label>
         <input id="np_month_input" type="month" class="input">
@@ -989,26 +1152,26 @@
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-sm" onclick="closeModal('modalNewPeriod')">Hủy</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="createNewPeriodConfirm()">Tạo &amp; Mở kỳ này</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="createNewPeriodConfirm()">Tạo &amp; Mở tháng này</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL 4: ĐỒNG BỘ SUPABASE -->
+<!-- MODAL 4: TÀI KHOẢN & ĐỒNG BỘ -->
 <div id="modalCloud" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalCloud')">
   <div class="modal modal-md">
     <div class="modal-header">
-      <h3>☁ Đồng bộ Online (Supabase)</h3>
+      <h3>👤 Tài khoản &amp; Lưu trữ Online</h3>
       <button type="button" class="btn btn-sm" onclick="closeModal('modalCloud')">Đóng</button>
     </div>
     <div class="modal-body">
       <div id="cloudLoginPanel">
-        <p style="font-size:12.5px; color:var(--muted); margin-bottom:11px; line-height:1.5;">
-          Đăng nhập <b>1 lần duy nhất</b> bằng tài khoản <b>Admin</b> của app <b>Quản lý vườn cây</b> để đồng bộ trọn bộ các kỳ lương (mỗi tháng riêng biệt gồm <code>DATA_NV</code> + Bảng lương đối chiếu + Tham số) trên mọi thiết bị.
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+          Đăng nhập <b>1 lần duy nhất</b> bằng tài khoản được cấp để xem và đồng bộ dữ liệu các tháng trên mọi thiết bị.
         </p>
         <div class="form-grid">
           <div class="fgroup full">
-            <label for="sb_email">Email tài khoản Admin *</label>
+            <label for="sb_email">Email đăng nhập *</label>
             <input id="sb_email" type="email" class="input" placeholder="Nhập email..." autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('sb_password').focus()">
           </div>
           <div class="fgroup full">
@@ -1023,7 +1186,7 @@
         </div>
         <div id="cloudLoginError" class="cloud-err-box"></div>
         <div style="margin-top:12px;">
-          <button id="btnCloudLoginSubmit" type="button" class="btn btn-green" style="width:100%; min-height:42px; font-size:14px;" onclick="loginCloud()">Đăng nhập &amp; Đồng bộ ngay</button>
+          <button id="btnCloudLoginSubmit" type="button" class="btn btn-primary" style="width:100%; min-height:44px; font-size:14.5px;" onclick="loginCloud()">Đăng nhập &amp; Đồng bộ ngay</button>
         </div>
       </div>
 
@@ -1031,30 +1194,30 @@
         <div class="cloud-stat-grid">
           <div class="cloud-stat-box"><span>Tài khoản đang dùng</span><b id="mCloudEmail">—</b></div>
           <div class="cloud-stat-box"><span>Vai trò &amp; Quyền hạn</span><b id="mCloudRole">—</b></div>
-          <div class="cloud-stat-box"><span>Trạng thái đồng bộ</span><b id="mCloudState">—</b></div>
-          <div class="cloud-stat-box"><span>Đồng bộ gần nhất</span><b id="mCloudLastSync">—</b></div>
+          <div class="cloud-stat-box"><span>Trạng thái lưu trữ</span><b id="mCloudState">—</b></div>
+          <div class="cloud-stat-box"><span>Cập nhật gần nhất</span><b id="mCloudLastSync">—</b></div>
         </div>
         <div id="cloudAccountError" class="cloud-err-box" style="margin-bottom:10px;"></div>
         <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="syncCloudNow({ manual: true })">Đồng bộ ngay</button>
-          <button type="button" class="btn btn-primary btn-sm perm-admin-only" style="flex:1;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ lên Cloud</button>
+          <button type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="syncCloudNow({ manual: true })">🔄 Đồng bộ ngay</button>
+          <button type="button" class="btn btn-primary btn-sm perm-admin-only" style="flex:1;" onclick="syncCloudNow({ manual: true, pushAll: true })">Đẩy toàn bộ lên máy chủ</button>
           <button type="button" class="btn btn-sm" onclick="toggleMyPwBox()">Đổi mật khẩu</button>
-          <button type="button" class="btn btn-sm perm-admin-only" onclick="closeModal('modalCloud'); switchView('master'); loadAdminPermissionsList();">Quản lý phân quyền</button>
+          <button type="button" class="btn btn-sm perm-admin-only" onclick="closeModal('modalCloud'); switchView('master'); loadAdminPermissionsList();">Phân quyền</button>
         </div>
         <div id="myPwBox" class="my-pw-box">
-          <div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Đổi mật khẩu tài khoản của bạn</div>
+          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Đổi mật khẩu tài khoản của bạn</div>
           <div class="form-grid">
-            <div class="fgroup"><label for="my_pw_1">Mật khẩu mới (≥ 6 ký tự)</label><input id="my_pw_1" type="password" class="input" autocomplete="new-password"></div>
+            <div class="fgroup"><label for="my_pw_1">Mật khẩu mới (ít nhất 6 ký tự)</label><input id="my_pw_1" type="password" class="input" autocomplete="new-password"></div>
             <div class="fgroup"><label for="my_pw_2">Nhập lại mật khẩu mới</label><input id="my_pw_2" type="password" class="input" autocomplete="new-password" onkeydown="if(event.key==='Enter') submitChangeMyPassword()"></div>
           </div>
-          <div id="myPwMsg" style="display:none; margin-top:7px; font-size:12px; font-weight:700;"></div>
-          <div style="display:flex; gap:7px; margin-top:9px;">
+          <div id="myPwMsg" style="display:none; margin-top:7px; font-size:12.5px; font-weight:700;"></div>
+          <div style="display:flex; gap:7px; margin-top:10px;">
             <button id="btnMyPwSave" type="button" class="btn btn-primary btn-sm" onclick="submitChangeMyPassword()">Lưu mật khẩu mới</button>
             <button type="button" class="btn btn-sm" onclick="toggleMyPwBox(false)">Hủy</button>
           </div>
         </div>
-        <div style="margin-top:11px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="mCloudPending" style="font-size:11.5px; color:var(--muted);">—</span>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="mCloudPending" style="font-size:12px; color:var(--muted);">—</span>
           <button type="button" class="btn btn-danger-outline btn-sm" onclick="logoutCloud()">Đăng xuất</button>
         </div>
       </div>
@@ -1085,7 +1248,10 @@ const app = {
   activePeriodKey: '',
   liveWbs: {},     // { [periodKey]: { wb, fileName } } — live Excel workbooks kept in RAM for instant re-calc
   audit: null,     // hydrated audit currently shown for activePeriodKey
-  empFilter: 'issues'
+  empFilter: 'issues',
+  empViewMode: window.innerWidth <= 820 ? 'card' : 'table',
+  paramsOpen: false,
+  uploadExpanded: false
 };
 
 function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -1726,6 +1892,7 @@ function selectPeriod(pKey) {
   if (!pKey) return;
   const p = getOrCreatePeriod(pKey);
   app.activePeriodKey = pKey;
+  app.uploadExpanded = false;
   syncParamsInputs();
 
   const live = app.liveWbs[pKey];
@@ -1837,6 +2004,7 @@ function renderAuditUI() {
     : `Tùy chọn — nạp DATA_NV riêng của ${fmtPeriodLbl(p.periodKey)} (bắt sinh nhật & STK)`;
 
   if (!res) {
+    updateUploadPanelCollapse(false);
     document.getElementById('auditEmptyState').style.display = 'block';
     document.getElementById('auditResultsArea').style.display = 'none';
     document.getElementById('summaryEmpty').style.display = 'block';
@@ -1856,6 +2024,8 @@ function renderAuditUI() {
   document.getElementById('summaryEmpty').style.display = 'none';
   document.getElementById('summaryContent').style.display = 'block';
   document.getElementById('btnTopExport').style.display = 'inline-flex';
+  updateUploadPanelCollapse(true);
+  renderVerdictBanner(res);
 
   document.getElementById('periodTag').textContent = `${fmtPeriodLbl(res.periodKey)} • ${res.stdDays} công`;
   document.getElementById('fileLoadedBar').classList.add('show');
@@ -1937,7 +2107,7 @@ function renderFindingsPanel(res) {
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             ${diffTxt}
-            ${canInspect ? `<button type="button" class="btn btn-xs" onclick="openEmpDetail('${escHtml(f.eid)}')">Soi chi tiết</button>` : ''}
+            ${canInspect ? `<button type="button" class="btn btn-xs" onclick="openEmpDetail('${escHtml(f.eid)}')">Xem chi tiết</button>` : ''}
           </div>
         </div>
         <div class="ic-detail">${escHtml(f.detail)}</div>
@@ -1997,6 +2167,47 @@ function renderEmpTable() {
   if (q) list = list.filter(e => normTxt(`${e.eid} ${e.name} ${e.dept} ${e.reasons.join(' ')}`).includes(q));
 
   document.getElementById('empTableBadge').textContent = `${list.length} / ${app.audit.employees.length} NV`;
+  const isCard = app.empViewMode === 'card';
+  const cardsEl = document.getElementById('empCardsWrap');
+  const tblWrap = document.getElementById('empTableWrap');
+  document.getElementById('swEmpCard')?.classList.toggle('active', isCard);
+  document.getElementById('swEmpTable')?.classList.toggle('active', !isCard);
+  if (cardsEl && tblWrap) {
+    cardsEl.style.display = isCard ? 'grid' : 'none';
+    tblWrap.style.display = isCard ? 'none' : 'block';
+  }
+  if (isCard && cardsEl) {
+    if (!list.length) {
+      cardsEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted); background:var(--bg); border-radius:12px;">Không có nhân viên nào thuộc bộ lọc này.</div>';
+      return;
+    }
+    cardsEl.innerHTML = list.map(e => {
+      const cardCls = Math.abs(e.net_diff) >= 1000 ? 'is-err' : (e.hasIssue ? 'is-warn' : 'is-ok');
+      const dCls = e.net_diff > 0 ? 'val-pos' : (e.net_diff < 0 ? 'val-neg' : 'val-zero');
+      return `<div class="emp-card ${cardCls}" onclick="openEmpDetail('${escHtml(e.eid)}')">
+        <div class="ec-head">
+          <div>
+            <div class="ec-name">${escHtml(e.name)}</div>
+            <div class="ec-sub">Mã NV: <b>${escHtml(e.eid)}</b> • ${escHtml(stripChinese(e.dept))} • ${e.tot_days.toFixed(2).replace(/\.00$/, '')} công</div>
+          </div>
+          <span class="tag ${Math.abs(e.net_diff)>=1000 ? 'tag-red' : (e.hasIssue ? 'tag-amber' : 'tag-green')}">
+            ${Math.abs(e.net_diff)>=1000 ? 'Lệch ' + fmtVnd(e.net_diff, true) + ' đ' : (e.hasIssue ? 'Cần xem' : '✓ Khớp')}
+          </span>
+        </div>
+        <div class="ec-nums">
+          <div class="ec-num-box"><span>Kế toán tính</span><b>${fmtVnd(e.acc_net)} đ</b></div>
+          <div class="ec-num-box"><span>Công thức chuẩn</span><b>${fmtVnd(e.calc_net)} đ</b></div>
+          <div class="ec-num-box"><span>Chênh lệch</span><b class="${dCls}">${e.net_diff === 0 ? '0 đ' : fmtVnd(e.net_diff, true) + ' đ'}</b></div>
+        </div>
+        ${e.reasons.length ? `<div class="ec-tags">${e.reasons.map(r => `<span class="tag ${Math.abs(e.net_diff)>=1000?'tag-red':'tag-amber'}">${escHtml(r)}</span>`).join('')}</div>` : ''}
+        <div class="ec-foot">
+          <span style="font-size:11.5px; color:var(--muted);">BH: ${fmtVnd(e.acc_bh_nld)} đ • Thuế: ${fmtVnd(e.acc_pit)} đ</span>
+          <button type="button" class="btn btn-xs btn-primary" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Xem chi tiết</button>
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
   const tbody = document.getElementById('empTableBody');
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:24px; color:var(--muted);">Không có nhân viên nào thuộc bộ lọc này.</td></tr>`;
@@ -2020,7 +2231,7 @@ function renderEmpTable() {
       <td class="num"><b>${fmtVnd(e.calc_net)}</b></td>
       <td class="num ${diffCls}">${e.net_diff === 0 ? '0' : fmtVnd(e.net_diff, true)}</td>
       <td style="max-width:250px;">${e.reasons.length ? e.reasons.map(r => `<span class="tag ${Math.abs(e.net_diff)>=1000?'tag-red':'tag-amber'}" style="margin:1px 2px;">${escHtml(r)}</span>`).join('') : '<span class="tag tag-green">Khớp</span>'}</td>
-      <td><button type="button" class="btn btn-xs" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Soi</button></td>
+      <td><button type="button" class="btn btn-xs" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Chi tiết</button></td>
     </tr>`;
   }).join('');
 }
@@ -2310,6 +2521,7 @@ async function loadAccountantFile(file) {
 
     const res = runFullAudit(wb, pKey, file.name, true);
     app.audit = res;
+    app.uploadExpanded = false;
     saveAuditIntoPeriod(p, res, file.name);
     await persistPeriods(true);
     renderAllViews();
@@ -2436,6 +2648,10 @@ function syncParamsInputs() {
   document.getElementById('cfgCapBhtn').value = c.capBhtnNld;
   document.getElementById('cfgSelfDed').value = c.selfDed;
   document.getElementById('cfgDepDed').value = c.depDed;
+  const sumEl = document.getElementById('paramsSummaryText');
+  if (sumEl) {
+    sumEl.innerHTML = `<b>${c.stdDays} ngày công</b> • Chốt BH ngày <b>${c.cutoffDay}</b> • Giảm trừ bản thân <b>${(c.selfDed/1e6).toFixed(1).replace('.',',')} tr</b> • NPT <b>${(c.depDed/1e6).toFixed(1).replace('.',',')} tr</b>`;
+  }
 }
 
 async function onParamChange() {
@@ -3297,7 +3513,7 @@ function updateCloudUI() {
     if (cloud.syncing) { topBtn.classList.add('is-syncing'); if (topLbl) topLbl.textContent = 'Đang đồng bộ...'; }
     else if (cloud.lastError) { topBtn.classList.add('is-error'); if (topLbl) topLbl.textContent = 'Lỗi Cloud'; }
     else if (loggedIn && cloud.dirty) { topBtn.classList.add('is-pending'); if (topLbl) topLbl.textContent = `${roleShort} • Chờ đẩy`; }
-    else if (loggedIn) { topBtn.classList.add('is-synced'); if (topLbl) topLbl.textContent = `${roleShort} • Online`; }
+    else if (loggedIn) { topBtn.classList.add('is-synced'); if (topLbl) topLbl.textContent = `${roleShort} • Đã lưu`; }
     else { if (topLbl) topLbl.textContent = 'Đăng nhập'; }
   }
   document.getElementById('cloudLoginPanel').style.display = loggedIn ? 'none' : 'block';
@@ -3442,7 +3658,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm Offline (v6) đầy đủ!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v7) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }
@@ -3452,6 +3668,87 @@ function wireDrop(id, handler) {
   ['dragleave', 'drop'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove('dragover'); }));
   el.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) handler(f); });
 }
+
+
+/* =========================================================================
+   10B. V7 FRIENDLY UX HELPERS (VERDICT BANNER, COLLAPSIBLE UPLOAD/PARAMS, GUIDE)
+   ========================================================================= */
+function setEmpViewMode(mode) {
+  app.empViewMode = mode === 'card' ? 'card' : 'table';
+  renderEmpTable();
+}
+
+function toggleParamsDrawer() {
+  app.paramsOpen = !app.paramsOpen;
+  const body = document.getElementById('paramsDrawerBody');
+  const btn = document.getElementById('btnToggleParams');
+  if (body) body.classList.toggle('open', app.paramsOpen);
+  if (btn) btn.textContent = app.paramsOpen ? 'Thu gọn ▴' : 'Chỉnh sửa ▾';
+}
+
+function toggleUploadPanel() {
+  app.uploadExpanded = !app.uploadExpanded;
+  updateUploadPanelCollapse(!!app.audit);
+}
+
+function updateUploadPanelCollapse(hasAudit) {
+  const fullBox = document.getElementById('uploadFullSection');
+  const compactBar = document.getElementById('uploadCompactBar');
+  const p = curPeriod();
+  if (!fullBox || !compactBar) return;
+
+  if (!hasAudit || app.uploadExpanded) {
+    fullBox.style.display = 'block';
+    compactBar.classList.remove('show');
+  } else {
+    fullBox.style.display = 'none';
+    compactBar.classList.add('show');
+    const isLive = !!(app.liveWbs[p.periodKey] && app.liveWbs[p.periodKey].wb);
+    const mCnt = Object.keys(p.masterData || {}).length;
+    document.getElementById('compactFileName').textContent = p.fileName || `Kỳ ${fmtPeriodLbl(p.periodKey)}`;
+    document.getElementById('compactFileMeta').textContent = `${p.empCount || 0} nhân viên • ${mCnt ? `Đã kèm ${mCnt} hồ sơ NV` : 'Chưa kèm file DATA_NV'} • ${isLive ? 'Vừa kiểm tra' : 'Bản đã lưu'}`;
+  }
+}
+
+function renderVerdictBanner(res) {
+  const el = document.getElementById('verdictBanner');
+  if (!el || !res) return;
+  const totalIssues = res.empFindings.length + res.btAlerts.length + res.ckAlerts.length;
+  const t = res.totals;
+
+  if (totalIssues === 0) {
+    el.className = 'verdict-banner is-ok';
+    el.innerHTML = `
+      <div class="vb-left">
+        <div class="vb-icon">✅</div>
+        <div>
+          <div class="vb-title">Tuyệt vời! Bảng lương ${fmtPeriodLbl(res.periodKey)} khớp hoàn toàn (${t.empCount}/${t.empCount} nhân viên)</div>
+          <div class="vb-desc">Không phát hiện sai lệch công thức, bảo hiểm, thuế hay lỗi bảng chuyển khoản. Tổng thực nhận: <b>${fmtVnd(t.totAccNet)} đ</b> — sẵn sàng trình duyệt chi.</div>
+        </div>
+      </div>
+      <div class="vb-actions">
+        <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel xác nhận</button>
+      </div>
+    `;
+  } else {
+    el.className = 'verdict-banner is-alert';
+    el.innerHTML = `
+      <div class="vb-left">
+        <div class="vb-icon">⚠️</div>
+        <div>
+          <div class="vb-title">Cần kiểm tra ${totalIssues} mục trước khi duyệt chi kỳ ${fmtPeriodLbl(res.periodKey)}</div>
+          <div class="vb-desc">Có <b>${t.issueEmpCnt} nhân viên</b> cần xem lại${res.btAlerts.length + res.ckAlerts.length ? ` và <b>${res.btAlerts.length + res.ckAlerts.length} lỗi ở Bảng tổng / Chuyển khoản</b>` : ''}. Tổng thực nhận lệch ròng <b>${fmtVnd(t.netDiff, true)} đ</b> (tổng lệch gộp <b>${fmtVnd(t.totAbsNetDiff)} đ</b>). Bạn chỉ cần xem các thẻ đỏ bên dưới rồi gửi kế toán.</div>
+        </div>
+      </div>
+      <div class="vb-actions">
+        <button type="button" class="btn btn-primary btn-sm perm-export-only" onclick="copyZaloReport()">📋 Copy gửi Zalo ngay</button>
+        <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel báo lỗi</button>
+      </div>
+    `;
+  }
+}
+
+function openGuideModal() { openModal('modalGuide'); }
 
 (async function boot() {
   applyTheme(localStorage.getItem('xrh_theme') === 'dark');
