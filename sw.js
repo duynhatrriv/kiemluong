@@ -1,5 +1,5 @@
-/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v10 Mobile-Lock Zero-Overflow Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
-const CACHE_NAME = 'kiemluong-pwa-v10';
+/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v11 Law-Compliant Payroll Audit + Mobile-Lock Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
+const CACHE_NAME = 'kiemluong-pwa-v11';
 const CORE_LOCAL = [
   './',
   './index.html',

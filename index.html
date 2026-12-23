@@ -1087,7 +1087,7 @@
   <div class="topbar-left">
     <div class="app-logo" onclick="switchView('audit')">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Kiểm Lương XRH v10</span>
+      <span>Kiểm Lương XRH v11</span>
     </div>
     <nav class="desktop-tabs">
       <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm tra lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
@@ -1097,7 +1097,7 @@
     </nav>
   </div>
   <div class="topbar-center" onclick="switchView('audit')">
-    <div class="topbar-sub">Kiểm Tra Bảng Lương • v10</div>
+    <div class="topbar-sub">Kiểm Tra Bảng Lương • v11</div>
     <div class="topbar-owner">NGUYỄN VĂN DUY NHẤT</div>
   </div>
   <div class="topbar-right">
@@ -1207,10 +1207,16 @@
         <div class="params-grid">
           <div class="pfield"><label>Số ngày công chuẩn/tháng</label><input id="cfgStdDays" type="number" class="input" value="26" min="20" max="31" onchange="onParamChange()"></div>
           <div class="pfield"><label>Ngày chốt đóng BHXH</label><input id="cfgCutoffDay" type="number" class="input" value="16" min="1" max="28" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Nghỉ không lương miễn BH (ngày)</label><input id="cfgBhUnpaid" type="number" class="input" value="14" min="1" max="26" onchange="onParamChange()"></div>
           <div class="pfield"><label>Mức trần BHXH / BHYT (đ)</label><input id="cfgCapBhxh" type="number" class="input" value="46800000" step="100000" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Mức trần BHTN (đ)</label><input id="cfgCapBhtn" type="number" class="input" value="99200000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Mức trần BHTN (NLĐ &amp; Cty)</label><input id="cfgCapBhtn" type="number" class="input" value="99200000" step="100000" onchange="onParamChange()"></div>
           <div class="pfield"><label>Giảm trừ bản thân (đ)</label><input id="cfgSelfDed" type="number" class="input" value="15500000" step="100000" onchange="onParamChange()"></div>
-          <div class="pfield"><label>Giảm trừ mỗi người phụ thuộc (đ)</label><input id="cfgDepDed" type="number" class="input" value="6200000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Giảm trừ 1 người phụ thuộc (đ)</label><input id="cfgDepDed" type="number" class="input" value="6200000" step="100000" onchange="onParamChange()"></div>
+          <div class="pfield"><label>Mốc thuế thử việc 10% (đ)</label><input id="cfgProbPit" type="number" class="input" value="2000000" step="500000" onchange="onParamChange()"></div>
+        </div>
+        <div style="margin-top:9px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <label class="perm-chk-pill"><input id="cfgExemptNight30" type="checkbox" checked onchange="onParamChange()"> Miễn thuế TNCN phần phụ cấp ca đêm 30% (theo Thông tư 111)</label>
+          <span style="font-size:11.5px; color:var(--muted);">Chuẩn luật v11: Nghỉ KL ≥ 14 ngày miễn BH • Trần BHTN đồng nhất • Thuế TV 10% từ 2 tr</span>
         </div>
       </div>
     </div>
@@ -1818,9 +1824,27 @@ let db = null;
 
 function makeDefaultCfg() {
   return {
-    stdDays: 26, cutoffDay: 16, capBhxh: 46800000, capBhtnNld: 99200000,
-    capBhtnCty: 88200000, selfDed: 15500000, depDed: 6200000, probPitThreshold: 5000000
+    stdDays: 26, cutoffDay: 16, bhUnpaidThreshold: 14,
+    capBhxh: 46800000, capBhtnNld: 99200000, capBhtnCty: 99200000,
+    selfDed: 15500000, depDed: 6200000, probPitThreshold: 2000000,
+    exemptNight30: true, ruleVersion: 11
   };
+}
+
+function normalizeCfgV11(raw) {
+  const def = makeDefaultCfg();
+  if (!raw || typeof raw !== 'object') return def;
+  const c = { ...def, ...raw };
+  // Tự động nâng cấp tham số mặc định cũ (v1-v10) lên chuẩn luật v11
+  if (!raw.ruleVersion || Number(raw.ruleVersion) < 11) {
+    if (Number(c.probPitThreshold) === 5000000) c.probPitThreshold = 2000000;
+    if (Number(c.capBhtnCty) === 88200000) c.capBhtnCty = c.capBhtnNld || 99200000;
+    if (c.bhUnpaidThreshold === undefined || c.bhUnpaidThreshold === null) c.bhUnpaidThreshold = 14;
+    if (c.exemptNight30 === undefined) c.exemptNight30 = true;
+    c.ruleVersion = 11;
+  }
+  c.capBhtnCty = c.capBhtnNld;
+  return c;
 }
 
 const app = {
@@ -1905,7 +1929,7 @@ function getOrCreatePeriod(pKey) {
     };
   }
   const p = app.periods[pKey];
-  if (!p.cfgData || typeof p.cfgData !== 'object') p.cfgData = makeDefaultCfg();
+  p.cfgData = normalizeCfgV11(p.cfgData);
   if (!p.masterData || typeof p.masterData !== 'object') p.masterData = {};
   return p;
 }
@@ -2100,10 +2124,15 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
     const cong_ct_sum = x_tt + y_le + z_pn + aa_bu + ab_dem_ct + ac_tn + ad_kh + ae_pt;
     const tot_days = cong_tv_sum + w_sl + cong_ct_sum;
     const ag_kl_tv = cellNum(wsMain, r, 'AG'), ah_kp_tv = cellNum(wsMain, r, 'AH');
+    const ai_om = cellNum(wsMain, r, 'AI'), aj_co = cellNum(wsMain, r, 'AJ'), ak_kt = cellNum(wsMain, r, 'AK');
+    const al_ts = cellNum(wsMain, r, 'AL'), am_vs = cellNum(wsMain, r, 'AM'), an_ds = cellNum(wsMain, r, 'AN');
+    const ao_st = cellNum(wsMain, r, 'AO'), ap_hh = cellNum(wsMain, r, 'AP');
     const aq_kl_ct = cellNum(wsMain, r, 'AQ'), ar_kp_ct = cellNum(wsMain, r, 'AR');
+    const unpaid_ct_days = ai_om + aj_co + ak_kt + al_ts + am_vs + an_ds + ao_st + ap_hh + aq_kl_ct + ar_kp_ct;
 
-    const calc_af = (lcb_tv / stdDays * (o + p + q + r_bu + t_tn + u_kh + v_pt) + lcb_tv / stdDays * s_dem_tv * 1.3)
-                  + (lcb_ct / stdDays * (x_tt + y_le + z_pn + aa_bu + ac_tn + ad_kh + ae_pt) + lcb_ct / stdDays * ab_dem_ct * 1.3);
+    // Tách rõ phần phụ cấp ca đêm 30% (được miễn thuế TNCN theo Điểm i Khoản 1 Điều 3 TT 111/2013/TT-BTC)
+    const calc_night_30 = (lcb_tv / stdDays * s_dem_tv * 0.3) + (lcb_ct / stdDays * ab_dem_ct * 0.3);
+    const calc_af = (lcb_tv / stdDays * cong_tv_sum) + (lcb_ct / stdDays * cong_ct_sum) + calc_night_30;
     const acc_af = cellNum(wsMain, r, 'AF');
 
     const otTv = ['AS','AT','AU','AV','AW','AX','AY','AZ'].map(c => cellNum(wsMain, r, c));
@@ -2160,26 +2189,36 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
     const masterEmp = monthMaster[eid] || null;
     const hxEmp = hxMap[eid] || null;
     const isMat = (hxEmp && ['TS','THAI SAN','THAI SẢN'].includes(hxEmp.note.toUpperCase()))
-               || (masterEmp && normTxt(masterEmp.note).includes('thai san'));
+               || (masterEmp && normTxt(masterEmp.note).includes('thai san'))
+               || (al_ts >= 14);
     if (cellFormula(wsMain, r, 'CS').includes('29800000')) oldCapFormulaCount++;
 
+    // CHUẨN LUẬT BHXH (v11): Không đóng BHXH khi nghỉ không hưởng lương từ 14 ngày làm việc trở lên trong tháng
+    // Đồng nhất 1 ngưỡng duy nhất (loại bỏ lỗi đóng trùng 7,5% BHYT ở mốc 14 công) và đồng nhất trần BHTN NLĐ = Công ty
     const ctPlusSl = cong_ct_sum + w_sl;
+    const bhUnpaidLimit = cfg.bhUnpaidThreshold || 14;
+    const monthStart = new Date(period.year, period.month - 1, 1);
+    let effectiveUnpaid = isResignedInFile ? Math.max(unpaid_ct_days, Math.max(0, stdDays - ctPlusSl)) : unpaid_ct_days;
+    if (!isResignedInFile && cdate && cdate < monthStart && ctPlusSl === 0 && unpaid_ct_days === 0) {
+      effectiveUnpaid = stdDays;
+    }
+    const isExemptBh14 = effectiveUnpaid >= bhUnpaidLimit;
+
     let calc_cs = 0, calc_ct = 0, calc_cu = 0, calc_cw = 0, calc_cx = 0, calc_cy = 0, calc_cz = 0;
     if (cdate && cdate < cutoffDate && !isMat) {
       const capBh = Math.min(lcb_ct, cfg.capBhxh);
-      const capTnNld = Math.min(lcb_ct, cfg.capBhtnNld);
-      const capTnCty = Math.min(lcb_ct, cfg.capBhtnCty || 88200000);
-      if (ctPlusSl < 14) {
+      const capTn = Math.min(lcb_ct, cfg.capBhtnNld);
+      if (isExemptBh14) {
         const signedThisMonth = (cdate.getFullYear() === period.year && (cdate.getMonth() + 1) === period.month);
-        if (!signedThisMonth) calc_ct = excelRound(capBh * (tot_days < 15 ? 0.045 : 0.015), 0);
+        if (!signedThisMonth) calc_ct = excelRound(capBh * 0.045, 0);
       } else {
         calc_cs = excelRound(capBh * 0.08, 0);
-        calc_ct = excelRound(capBh * (tot_days < 15 ? 0.045 : 0.015), 0);
-        calc_cu = excelRound(capTnNld * 0.01, 0);
+        calc_ct = excelRound(capBh * 0.015, 0);
+        calc_cu = excelRound(capTn * 0.01, 0);
         calc_cw = excelRound(capBh * 0.17, 0);
         calc_cx = excelRound(capBh * 0.005, 0);
         calc_cy = excelRound(capBh * 0.03, 0);
-        calc_cz = excelRound(capTnCty * 0.01, 0);
+        calc_cz = excelRound(capTn * 0.01, 0);
       }
     }
     const calc_bh_nld = calc_cs + calc_ct + calc_cu;
@@ -2187,10 +2226,14 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
     const acc_bh_nld = cellNum(wsMain, r, 'CV');
     const acc_bh_cty = cellNum(wsMain, r, 'DA');
 
-    const calc_taxable = Math.max(0, calc_gross - calc_bh_nld - cfg.selfDed - calc_de * cfg.depDed - calc_ot_exempt - calc_cg);
+    // CHUẨN THUẾ TNCN (v11): Trừ đủ phần miễn thuế tăng ca + phụ cấp ca đêm 30% (TT 111) + bù tiền ăn; thử việc 10% từ mốc 2.000.000 đ
+    const nightExemptUsed = (cfg.exemptNight30 !== false) ? calc_night_30 : 0;
+    const calc_taxable = Math.max(0, calc_gross - calc_bh_nld - cfg.selfDed - calc_de * cfg.depDed - calc_ot_exempt - nightExemptUsed - calc_cg);
+    const isProbationTax = (!cdate || cdate > eomonth);
+    const probThresh = cfg.probPitThreshold || 2000000;
     let calc_pit = 0;
-    if (!cdate || cdate > eomonth) {
-      calc_pit = calc_gross >= (cfg.probPitThreshold || 5000000) ? excelRound(calc_gross * 0.10, 0) : 0;
+    if (isProbationTax) {
+      calc_pit = calc_gross >= probThresh ? excelRound(calc_gross * 0.10, 0) : 0;
     } else {
       const bks = [[0.05,0],[0.10,500000],[0.20,3500000],[0.30,9500000],[0.35,14500000]];
       calc_pit = excelRound(Math.max(0, ...bks.map(([rt, sub]) => calc_taxable * rt - sub)), 0);
@@ -2223,13 +2266,34 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
     if (Math.abs(calc_cp - acc_cp) > 10) pushEmpIssue('high', 'sub', `CP${r}`, 'Lệch Khấu trừ đồng phục/thẻ', `Sheet "${sKt}" = ${fmtVnd(calc_cp)} đ nhưng CP${r} = ${fmtVnd(acc_cp)} đ.`, `Kiểm tra cột CP${r}.`, -(calc_cp - acc_cp));
     if (Math.abs(calc_de - acc_de) > 0.01) pushEmpIssue('med', 'sub', `DE${r}`, 'Lệch Số NPT', `Sheet "${sNpt}" = ${calc_de} NPT nhưng DE${r} = ${acc_de} NPT.`, `Cập nhật lại ô DE${r}.`, 0);
     if (Math.abs(calc_bh_nld - acc_bh_nld) > 50 || Math.abs(calc_bh_cty - acc_bh_cty) > 50) {
-      const noteLow = ctPlusSl < 14 ? ` (Công CT+SL = ${ctPlusSl.toFixed(2)} < 14 ngày!)` : '';
-      pushEmpIssue('high', 'bh', `CS${r}:DA${r}`, `Lệch Bảo hiểm bắt buộc${noteLow}`,
-        `NLĐ: KT = ${fmtVnd(acc_bh_nld)} đ vs CT = ${fmtVnd(calc_bh_nld)} đ (${fmtVnd(calc_bh_nld - acc_bh_nld, true)} đ) • Cty: KT = ${fmtVnd(acc_bh_cty)} đ vs CT = ${fmtVnd(calc_bh_cty)} đ (${fmtVnd(calc_bh_cty - acc_bh_cty, true)} đ).`,
-        ctPlusSl < 14 ? `Công < 14 ngày: xác nhận không đóng BHXH/BHTN/BH Cty, chỉ thu 4,5% BHYT (${fmtVnd(calc_ct)} đ) ở CT${r}.` : `Kiểm tra ngày ký HĐLĐ (G${r}), thai sản & mức trần BHXH.`,
+      const bhReasonNote = isExemptBh14
+        ? ` (Nghỉ KL/vắng ${effectiveUnpaid.toFixed(1).replace(/\.0$/, '')} ≥ ${bhUnpaidLimit} ngày)`
+        : (effectiveUnpaid > 0 ? ` (Chỉ nghỉ KL ${effectiveUnpaid.toFixed(1).replace(/\.0$/, '')} < ${bhUnpaidLimit} ngày — vẫn phải đóng BH)` : '');
+      pushEmpIssue('high', 'bh', `CS${r}:DA${r}`, `Lệch Bảo hiểm bắt buộc${bhReasonNote}`,
+        `NLĐ: KT = ${fmtVnd(acc_bh_nld)} đ vs Luật = ${fmtVnd(calc_bh_nld)} đ (${fmtVnd(calc_bh_nld - acc_bh_nld, true)} đ) • Cty: KT = ${fmtVnd(acc_bh_cty)} đ vs Luật = ${fmtVnd(calc_bh_cty)} đ (${fmtVnd(calc_bh_cty - acc_bh_cty, true)} đ).`,
+        isExemptBh14
+          ? `Nghỉ không lương từ ${bhUnpaidLimit} ngày trở lên: miễn BHXH/BHTN/BH Cty, chỉ xem xét thu 4,5% BHYT (${fmtVnd(calc_ct)} đ) ở CT${r}.`
+          : `Chưa đủ ${bhUnpaidLimit} ngày nghỉ không lương nên vẫn đóng BHXH đủ 10,5% NLĐ & 21,5% Cty; kiểm tra lại ngày ký HĐ (G${r}), thai sản & trần BHXH.`,
         -(calc_bh_nld - acc_bh_nld));
     }
-    if (Math.abs(calc_pit - acc_pit) > 200) pushEmpIssue('med', 'pit', `DH${r}`, 'Lệch Thuế TNCN', `KT = ${fmtVnd(acc_pit)} đ | CT = ${fmtVnd(calc_pit)} đ (lệch ${fmtVnd(calc_pit - acc_pit, true)} đ).`, `Kiểm tra ô DH${r} sau khi chỉnh Gross/Chuyên cần/BHXH.`, -(calc_pit - acc_pit));
+    if (Math.abs(calc_pit - acc_pit) > 200) {
+      if (isProbationTax && calc_pit > 0 && acc_pit === 0) {
+        pushEmpIssue('high', 'pit', `DH${r}`, 'Thuế TNCN thử việc 10% (mốc ≥ 2 triệu)',
+          `NV chưa ký HĐLĐ chính thức trong kỳ, thu nhập Gross = ${fmtVnd(calc_gross)} đ (≥ ${fmtVnd(probThresh)} đ). Kế toán tính 0 đ vs luật khấu trừ 10% = ${fmtVnd(calc_pit)} đ.`,
+          `Hỏi kế toán xem NV đã ký Bản cam kết 08/CK-TNCN chưa; nếu CHƯA có cam kết thì phải khấu trừ 10% (${fmtVnd(calc_pit)} đ) ở ô DH${r} để tránh bị truy thu.`,
+          -(calc_pit - acc_pit));
+      } else if (!isProbationTax && nightExemptUsed > 0 && Math.abs(calc_cb - acc_cb) <= 50 && Math.abs(calc_bh_nld - acc_bh_nld) <= 50) {
+        pushEmpIssue('med', 'pit', `DC${r}/DH${r}`, 'Thuế TNCN chưa trừ miễn thuế ca đêm 30%',
+          `Kế toán = ${fmtVnd(acc_pit)} đ | Chuẩn luật = ${fmtVnd(calc_pit)} đ (thu thừa ${fmtVnd(acc_pit - calc_pit)} đ do chưa đưa phụ cấp ca đêm 30% = ${fmtVnd(nightExemptUsed)} đ vào thu nhập miễn thuế ở cột DC${r}).`,
+          `Cộng thêm phần phụ cấp ca đêm 30% (${fmtVnd(nightExemptUsed)} đ) vào cột miễn thuế DC${r} theo Thông tư 111/2013/TT-BTC để giảm thuế cho NLĐ.`,
+          -(calc_pit - acc_pit));
+      } else {
+        pushEmpIssue('med', 'pit', `DH${r}`, 'Lệch Thuế TNCN',
+          `KT = ${fmtVnd(acc_pit)} đ | Chuẩn luật = ${fmtVnd(calc_pit)} đ (lệch ${fmtVnd(calc_pit - acc_pit, true)} đ).`,
+          `Kiểm tra lại ô DH${r} sau khi chỉnh Gross / Chuyên cần / BHXH / Miễn thuế ca đêm.`,
+          -(calc_pit - acc_pit));
+      }
+    }
     if (Math.abs(net_diff) >= 1000 && reasons.length === 0) pushEmpIssue('high', 'net', `DK${r}`, 'Lệch Lương thực nhận', `KT = ${fmtVnd(acc_net)} đ | CT = ${fmtVnd(calc_net)} đ (lệch ${fmtVnd(net_diff, true)} đ).`, `Kiểm tra công thức ô DK${r}.`, net_diff);
 
     // Per-month DATA_NV cross-checks (ONLY against THIS month's DATA_NV!)
@@ -2261,7 +2325,7 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
 
     employees.push({
       row: r, eid, name: viName, rawName: nameRaw, dept, status, isResignedInFile, cdate,
-      tot_days, cong_tv_sum, cong_ct_sum, w_sl, s_dem_tv, ab_dem_ct, missCc,
+      tot_days, cong_tv_sum, cong_ct_sum, w_sl, s_dem_tv, ab_dem_ct, missCc, effectiveUnpaid, calc_night_30: Math.round(calc_night_30),
       lcb_tv, lcb_ct,
       acc_af, calc_af, acc_bk, calc_bk, acc_ce, calc_ce,
       acc_by, calc_by, acc_bz, calc_bz, acc_ca, calc_ca, acc_cb, calc_cb, cbHardcoded, acc_cc, calc_cc, acc_cd, calc_cd,
@@ -2623,7 +2687,8 @@ function renderAuditUI() {
   const btnRecalc = document.getElementById('btnRecalcLive');
   if (!isLive) {
     const tsStr = p.savedAt ? ` (lưu lúc ${fmtSyncTs(p.savedAt)})` : '';
-    document.getElementById('archiveModeText').textContent = `📂 Đang xem bản lưu trữ độc lập kỳ ${fmtPeriodLbl(res.periodKey)}${tsStr} • ${res.stdDays} công chuẩn • giảm trừ ${fmtVnd(p.cfgData.selfDed)} đ`;
+    const isOldRuleArchive = !res.employees.some(x => x.effectiveUnpaid !== undefined);
+    document.getElementById('archiveModeText').textContent = `📂 Đang xem bản lưu trữ kỳ ${fmtPeriodLbl(res.periodKey)}${tsStr} • ${res.stdDays} công chuẩn${isOldRuleArchive ? ' • (Nạp lại file SALARY 1 lần để tính lại theo luật chuẩn v11)' : ' • Chuẩn luật v11'}`;
     archBanner.classList.add('show');
     btnRecalc.style.display = 'none';
   } else {
@@ -2859,6 +2924,7 @@ function openEmpDetail(eid) {
       <div class="em-box"><span>Ngày ký HĐLĐ</span><b>${e.cdate ? fmtDateVN(e.cdate) : 'Chưa ký HĐ'}</b></div>
       <div class="em-box"><span>LCB TV / CT</span><b>${fmtVnd(e.lcb_tv)} / ${fmtVnd(e.lcb_ct)}</b></div>
       <div class="em-box"><span>Công (TV / CT / SL / Tổng)</span><b>${e.cong_tv_sum} / ${e.cong_ct_sum} / ${e.w_sl} = ${e.tot_days.toFixed(2)}</b></div>
+      <div class="em-box"><span>Nghỉ KL / chế độ (xét BH ≥ 14)</span><b>${(e.effectiveUnpaid ?? e.missCc ?? 0).toFixed(2).replace(/\.00$/, '')} ngày${e.calc_night_30 ? ` • Ca đêm 30%: ${fmtVnd(e.calc_night_30)} đ` : ''}</b></div>
     </div>
     ${myFindings.length ? `<div style="margin-bottom:12px;">${myFindings.map(f => `<div class="issue-card sev-${f.sev}" style="margin-bottom:6px;"><div class="ic-title"><span class="tag tag-red">${escHtml(f.cellRef)}</span> ${escHtml(f.title)}</div><div class="ic-detail">${escHtml(f.detail)}</div><div class="ic-fix">👉 ${escHtml(f.fix)}</div></div>`).join('')}</div>` : ''}
     <div class="table-wrap"><table>
@@ -3230,16 +3296,20 @@ async function loadMasterFile(file) {
 }
 
 function syncParamsInputs() {
-  const c = curCfg();
+  const c = normalizeCfgV11(curCfg());
   document.getElementById('cfgStdDays').value = c.stdDays;
   document.getElementById('cfgCutoffDay').value = c.cutoffDay;
+  document.getElementById('cfgBhUnpaid').value = c.bhUnpaidThreshold;
   document.getElementById('cfgCapBhxh').value = c.capBhxh;
   document.getElementById('cfgCapBhtn').value = c.capBhtnNld;
   document.getElementById('cfgSelfDed').value = c.selfDed;
   document.getElementById('cfgDepDed').value = c.depDed;
+  document.getElementById('cfgProbPit').value = c.probPitThreshold;
+  document.getElementById('cfgExemptNight30').checked = c.exemptNight30 !== false;
   const sumEl = document.getElementById('paramsSummaryText');
   if (sumEl) {
-    sumEl.innerHTML = `<b>${c.stdDays} ngày công</b> • Chốt BH ngày <b>${c.cutoffDay}</b> • Giảm trừ bản thân <b>${(c.selfDed/1e6).toFixed(1).replace('.',',')} tr</b> • NPT <b>${(c.depDed/1e6).toFixed(1).replace('.',',')} tr</b>`;
+    const probTxt = (c.probPitThreshold / 1e6).toFixed(1).replace(/\.0$/, '').replace('.', ',');
+    sumEl.innerHTML = `<b>${c.stdDays} công</b> • Nghỉ KL ≥ <b>${c.bhUnpaidThreshold}</b> ngày miễn BH • Giảm trừ <b>${(c.selfDed/1e6).toFixed(1).replace('.',',')} tr</b> • Thuế TV ≥ <b>${probTxt} tr</b>${c.exemptNight30 !== false ? ' • Miễn thuế ca đêm 30%' : ''}`;
   }
 }
 
@@ -3248,10 +3318,17 @@ async function onParamChange() {
   const p = curPeriod();
   p.cfgData.stdDays = Number(document.getElementById('cfgStdDays').value) || 26;
   p.cfgData.cutoffDay = Number(document.getElementById('cfgCutoffDay').value) || 16;
+  p.cfgData.bhUnpaidThreshold = Number(document.getElementById('cfgBhUnpaid').value) || 14;
   p.cfgData.capBhxh = Number(document.getElementById('cfgCapBhxh').value) || 46800000;
-  p.cfgData.capBhtnNld = Number(document.getElementById('cfgCapBhtn').value) || 99200000;
+  const bhtnCap = Number(document.getElementById('cfgCapBhtn').value) || 99200000;
+  p.cfgData.capBhtnNld = bhtnCap;
+  p.cfgData.capBhtnCty = bhtnCap;
   p.cfgData.selfDed = Number(document.getElementById('cfgSelfDed').value) || 15500000;
   p.cfgData.depDed = Number(document.getElementById('cfgDepDed').value) || 6200000;
+  p.cfgData.probPitThreshold = Number(document.getElementById('cfgProbPit').value) || 2000000;
+  p.cfgData.exemptNight30 = !!document.getElementById('cfgExemptNight30').checked;
+  p.cfgData.ruleVersion = 11;
+  syncParamsInputs();
   if (app.liveWbs[p.periodKey]) {
     await reRunAudit(true);
   } else {
@@ -3447,7 +3524,7 @@ function applyPermissionsToUI() {
   document.body.classList.toggle('perm-no-export', !isExp);
 
   // Enable/disable parameter inputs for read-only users
-  ['cfgStdDays','cfgCutoffDay','cfgCapBhxh','cfgCapBhtn','cfgSelfDed','cfgDepDed'].forEach(id => {
+  ['cfgStdDays','cfgCutoffDay','cfgBhUnpaid','cfgCapBhxh','cfgCapBhtn','cfgSelfDed','cfgDepDed','cfgProbPit','cfgExemptNight30'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !isEd;
   });
@@ -3971,7 +4048,7 @@ function cloudRowToPeriod(r) {
     totBhCty: Number(r.tot_bh_cty || 0), issueCount: Number(r.issue_count || 0),
     empIds: Array.isArray(r.emp_ids) ? r.emp_ids : [],
     empNames: (r.emp_names && typeof r.emp_names === 'object') ? r.emp_names : {},
-    cfgData: { ...makeDefaultCfg(), ...rawCfg },
+    cfgData: normalizeCfgV11(rawCfg),
     masterData,
     auditData: (r.audit_data && typeof r.audit_data === 'object') ? r.audit_data : null
   };
@@ -4250,7 +4327,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v10) thành công!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v11) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }
@@ -4937,7 +5014,7 @@ function downloadSingleModalPng() { if (app.singleSlipEid) downloadPayslipPng(ap
       Object.keys(savedPeriods).forEach(k => {
         const p = savedPeriods[k];
         if (p && typeof p === 'object') {
-          p.cfgData = { ...makeDefaultCfg(), ...(p.cfgData || {}) };
+          p.cfgData = normalizeCfgV11(p.cfgData);
           if (!p.masterData || typeof p.masterData !== 'object') p.masterData = {};
           app.periods[k] = p;
         }
