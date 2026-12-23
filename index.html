@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" id="metaThemeColor" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -896,6 +896,115 @@
     .auth-card { padding: 22px 18px 18px; border-radius: 18px; }
   }
 
+
+  /* =====================================================================
+     v10 BULLETPROOF MOBILE VIEWPORT LOCK + PAYSLIP ALIGNMENT FIX
+     ===================================================================== */
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-x: none;
+  }
+
+  /* Fix Payslip section header alignment (was right-aligned & nowrap due to td:last-child!) */
+  .slip-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+  }
+  .slip-table tr td:first-child {
+    width: 63%;
+    text-align: left;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .slip-table tr td:last-child {
+    width: 37%;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .slip-table tr.slip-sec-row td {
+    width: 100% !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  /* Block layout for preview shell so .slip-paper never shifts off the left edge */
+  .ps-preview-card { padding: 14px; }
+  .ps-preview-shell {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+  .slip-paper {
+    width: 100% !important;
+    max-width: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  /* Prevent <select> and .fgroup from EVER pushing grid/flex tracks wider than viewport */
+  .fgroup, .pfield {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  select.input, input.input {
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-overflow: ellipsis;
+  }
+  .card, .view, .main, .ps-workspace, .ps-list-card, .ps-preview-card,
+  .ps-controls-grid, .ps-toggles-row, .ps-actions-bar, .ps-emp-item {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  @media (max-width: 960px) {
+    .topbar, .bottom-nav {
+      width: 100% !important;
+      max-width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      overflow: hidden !important;
+    }
+    .main {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+    }
+    .view, .card, .hero-upload, .month-bar, .upload-compact-bar,
+    .params-strip-card, .verdict-banner, .ps-preview-card {
+      overflow-x: hidden;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .main { padding: 10px 8px calc(80px + env(safe-area-inset-bottom)) !important; }
+    .card { padding: 12px 10px !important; }
+    .ps-preview-card { padding: 10px 8px !important; }
+    .ps-preview-shell { padding: 6px !important; border-radius: 11px; }
+    .slip-paper { border-radius: 10px; }
+    .slip-head { padding: 9px 10px !important; }
+    .slip-co { font-size: 10.5px; }
+    .slip-title { font-size: 14px !important; }
+    .slip-emp-box { padding: 7px 10px !important; font-size: 11.5px !important; gap: 4px 6px !important; }
+    .slip-table { font-size: 11.5px !important; }
+    .slip-table tr td { padding: 5px 8px !important; }
+    .slip-table tr td:first-child { width: 62%; }
+    .slip-table tr td:last-child { width: 38%; font-size: 11.5px; }
+    .slip-table tr.slip-sec-row td { padding: 4.5px 8px !important; font-size: 10.5px !important; }
+    .slip-net-bar { padding: 9px 10px !important; gap: 6px; }
+    .slip-net-bar span { font-size: 11.5px !important; }
+    .slip-net-bar b { font-size: clamp(14.5px, 4.4vw, 17px) !important; }
+    .slip-foot-bank { padding: 6px 10px !important; font-size: 10.5px !important; }
+    .bottom-nav { padding: 5px 2px calc(5px + env(safe-area-inset-bottom)) !important; gap: 0 !important; }
+    .bnav-item { font-size: 10px !important; padding: 3px 1px !important; }
+    .bnav-pill { width: 40px !important; height: 26px !important; }
+  }
+
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
@@ -978,7 +1087,7 @@
   <div class="topbar-left">
     <div class="app-logo" onclick="switchView('audit')">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Kiểm Lương XRH</span>
+      <span>Kiểm Lương XRH v10</span>
     </div>
     <nav class="desktop-tabs">
       <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm tra lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
@@ -988,7 +1097,7 @@
     </nav>
   </div>
   <div class="topbar-center" onclick="switchView('audit')">
-    <div class="topbar-sub">Kiểm Tra Bảng Lương</div>
+    <div class="topbar-sub">Kiểm Tra Bảng Lương • v10</div>
     <div class="topbar-owner">NGUYỄN VĂN DUY NHẤT</div>
   </div>
   <div class="topbar-right">
@@ -1289,7 +1398,7 @@
           <div class="fgroup">
             <label for="psLayoutSel">1. Kiểu giấy khi In / Lưu PDF</label>
             <select id="psLayoutSel" class="input" onchange="onPayslipOptionChange()">
-              <option value="a4_2up">2 phiếu A5 / 1 tờ A4 ngang (Cắt đôi — Khuyên dùng)</option>
+              <option value="a4_2up">2 phiếu A5 / tờ A4 ngang (Cắt đôi)</option>
               <option value="a5_1up">1 phiếu / 1 trang A5 dọc</option>
             </select>
           </div>
@@ -1338,7 +1447,7 @@
         </div>
 
         <!-- Right: Live Slip Preview -->
-        <div class="card" style="padding:14px;">
+        <div class="card ps-preview-card">
           <div class="card-header" style="margin-bottom:10px;">
             <div class="card-title" style="font-size:14.5px;">👁 Xem trước phiếu lương (đúng như bản in &amp; ảnh)</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -4100,7 +4209,7 @@ function switchView(v) {
   document.querySelectorAll('.dtab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   document.querySelectorAll('.bnav-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   document.getElementById(`view-${v}`)?.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0); document.documentElement.scrollLeft = 0; document.body.scrollLeft = 0;
 }
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -4141,7 +4250,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v9) thành công!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v10) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }

@@ -1,5 +1,5 @@
-/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v9 Mobile-Optimized Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
-const CACHE_NAME = 'kiemluong-pwa-v9';
+/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v10 Mobile-Lock Zero-Overflow Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
+const CACHE_NAME = 'kiemluong-pwa-v10';
 const CORE_LOCAL = [
   './',
   './index.html',
@@ -93,7 +93,7 @@ self.addEventListener('fetch', ev => {
         try {
           const ctrl = new AbortController();
           const t = setTimeout(() => ctrl.abort(), 2500);
-          const net = await fetch(req, { signal: ctrl.signal });
+          const net = await fetch(new Request(req.url, { cache: 'no-cache' }), { signal: ctrl.signal });
           clearTimeout(t);
           if (net && net.ok) {
             cache.put('./index.html', net.clone());
