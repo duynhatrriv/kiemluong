@@ -700,6 +700,202 @@
     .ps-preview-shell { padding: 10px; }
   }
 
+
+  /* =====================================================================
+     v9 MOBILE ZERO-OVERFLOW & TOUCH OPTIMIZATION
+     ===================================================================== */
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .main, .view, .card, .hero-upload, .month-bar, .upload-compact-bar,
+  .params-strip-card, .verdict-banner, .issue-card, .emp-card, .perm-user-card,
+  .ps-preview-shell, .ps-list-card, .modal, .modal-body {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .month-bar-left, .month-bar-right, .month-pills, .pills-scroll, .filter-row,
+  .card-header, .card-title, .ucb-left, .ucb-info, .vb-left, .vb-actions,
+  .ic-top, .ic-title, .ps-actions-bar, .ps-emp-info, .ec-head, .ec-head > div,
+  .params-strip-head, .params-strip-info {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .month-pills, .pills-scroll {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .btn {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .ic-detail, .ic-fix, .ic-title, .vb-title, .vb-desc, .archive-mode-banner,
+  .perm-role-banner, .cloud-err-box, .slip-table td, .slip-emp-box div {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .tag {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .period-select-ctl {
+    width: auto;
+    min-width: 155px;
+    max-width: 280px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .emp-search-ctl { width: 220px; max-width: 100%; }
+  .master-search-ctl { max-width: 260px; width: 100%; }
+  .sp-source-ctl { width: auto; max-width: 100%; padding: 5px 9px; font-size: 12.5px; font-weight: 700; }
+
+  /* Ensure all CSS grids use minmax(0, 1fr) so tracks never expand past viewport */
+  .dual-drop-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .ps-workspace { grid-template-columns: minmax(0, 350px) minmax(0, 1fr); }
+  .ps-controls-grid { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+  .params-grid { grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); }
+  .mom-strip { grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); }
+  .emp-meta-grid, .cloud-stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
+  .slip-emp-box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .slip-sign-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  @media (max-width: 960px) {
+    .topbar {
+      width: 100%;
+      max-width: 100%;
+      grid-template-columns: 44px minmax(0, 1fr) 82px !important;
+      gap: 6px !important;
+      padding: env(safe-area-inset-top) 10px 0 !important;
+      overflow: hidden;
+    }
+    .topbar-center { width: 100%; padding: 0 2px; }
+    .topbar-sub { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .topbar-owner {
+      font-size: clamp(10.5px, 3vw, 12.5px);
+      letter-spacing: 0.15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .dual-drop-grid { grid-template-columns: minmax(0, 1fr); }
+    .ps-workspace { grid-template-columns: minmax(0, 1fr); }
+    .emp-cards-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .bnav-item { min-width: 0; overflow: hidden; padding: 4px 2px; font-size: clamp(10px, 2.7vw, 11px); }
+    .bnav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .main { padding: 10px 10px calc(80px + env(safe-area-inset-bottom)); }
+    .card { padding: 13px 12px; border-radius: 14px; margin-bottom: 11px; }
+
+    /* Month Switcher Bar — Stack cleanly, zero overflow */
+    .month-bar { padding: 10px 11px; gap: 8px; }
+    .month-bar-left { width: 100%; flex-basis: 100%; gap: 7px; }
+    .month-pills { width: 100%; }
+    .month-bar-right {
+      width: 100%; flex-basis: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px;
+    }
+    .period-select-ctl { width: 100% !important; min-width: 0 !important; max-width: 100% !important; font-size: 13.5px; }
+
+    /* Hero Upload & Compact Bar */
+    .hero-upload { padding: 15px 13px; border-radius: 15px; }
+    .hero-upload h1 { font-size: 17px; }
+    .hero-upload p { font-size: 12.5px; }
+    .dropzone-main { padding: 15px 12px; }
+    .dropzone-main .dz-title { font-size: 14px; }
+    .upload-compact-bar { padding: 11px 12px; gap: 9px; }
+    .upload-compact-bar > div:last-child { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .upload-compact-bar > div:last-child .btn { width: 100%; padding: 8px 8px; font-size: 12px; }
+
+    /* Verdict Banner */
+    .verdict-banner { padding: 13px 12px; gap: 10px; }
+    .vb-left { min-width: 0; width: 100%; gap: 9px; }
+    .vb-icon { font-size: 24px; }
+    .vb-title { font-size: 14.5px; }
+    .vb-desc { font-size: 12.5px; }
+    .vb-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .vb-actions .btn { width: 100%; padding: 8px 8px; font-size: 12.5px; }
+
+    /* KPI Cards — Fit big VND numbers nicely in 2 columns */
+    .kpi-card { padding: 11px 11px; border-radius: 12px; }
+    .kpi-lbl { font-size: 10.5px; }
+    .kpi-val { font-size: clamp(14.5px, 4.3vw, 18.5px); line-height: 1.25; }
+    .kpi-sub { font-size: 11px; }
+
+    /* Parameters Strip */
+    .params-strip-card { padding: 10px 12px; }
+    .params-strip-head > div:last-child { width: 100%; justify-content: space-between; }
+    .params-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+    /* Buttons & Inputs on narrow phones — Never push width */
+    .btn { white-space: normal; text-align: center; line-height: 1.25; padding: 8px 11px; font-size: 13px; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .btn-xs { padding: 5px 8px; font-size: 11.5px; }
+    .input, select.input { font-size: 15px; }
+    .emp-search-ctl, .master-search-ctl { width: 100% !important; max-width: 100% !important; }
+    .card-header > div { width: 100%; }
+
+    /* Employee Cards — Crisp 3-column money readout */
+    .emp-card { padding: 11px 12px; }
+    .ec-nums { gap: 5px; padding: 7px 8px; }
+    .ec-num-box span { font-size: 10px; }
+    .ec-num-box b { font-size: clamp(11px, 3.1vw, 12.5px); }
+    .ec-foot { flex-wrap: wrap; gap: 6px; }
+
+    /* Payslip Tab & Paper Preview on Mobile */
+    .ps-controls-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .ps-actions-bar > div { width: 100%; }
+    .ps-actions-bar > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .ps-actions-bar > div:last-child .btn { width: 100%; }
+    .ps-toggles-row { padding: 8px 10px; gap: 6px; }
+    .perm-chk-pill { font-size: 12px; padding: 5px 9px; max-width: 100%; white-space: normal; }
+    .slip-head { padding: 10px 12px; }
+    .slip-title { font-size: 14.5px; }
+    .slip-emp-box { padding: 8px 11px; font-size: 12px; gap: 4px 8px; }
+    .slip-table { font-size: 12px; }
+    .slip-table tr td { padding: 5.5px 11px; }
+    .slip-table tr.slip-sec-row td { padding: 4.5px 11px; font-size: 10.5px; }
+    .slip-net-bar { padding: 10px 11px; }
+    .slip-net-bar span { font-size: 12px; }
+    .slip-net-bar b { font-size: clamp(15px, 4.5vw, 18px); }
+    .slip-foot-bank { padding: 6px 11px; font-size: 11px; }
+
+    /* Issue Cards */
+    .issue-card { padding: 11px 12px; }
+    .ic-title { font-size: 13.5px; }
+    .ic-detail { font-size: 12.5px; }
+    .ic-fix { font-size: 12px; padding: 7px 9px; }
+
+    /* Bottom-Sheet Modals on Phone */
+    .modal-backdrop { padding: 0; align-items: flex-end; }
+    .modal, .modal.modal-md, .modal.modal-sm {
+      max-width: 100%; width: 100%;
+      border-radius: 20px 20px 0 0; max-height: 92dvh;
+    }
+    .modal-header { padding: 13px 15px; }
+    .modal-body { padding: 13px 15px; }
+    .modal-footer { padding: 10px 15px calc(10px + env(safe-area-inset-bottom)); }
+    .modal-footer .btn { flex: 1 1 auto; }
+    .auth-card { padding: 22px 18px 18px; border-radius: 18px; }
+  }
+
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
@@ -822,7 +1018,7 @@
       <div id="periodPillsWrap" class="month-pills"></div>
     </div>
     <div class="month-bar-right">
-      <select id="periodSelect" class="input" style="width:auto; min-width:155px; padding:6px 10px; font-size:13px; font-weight:700;" onchange="if(this.value) selectPeriod(this.value)"></select>
+      <select id="periodSelect" class="input period-select-ctl" onchange="if(this.value) selectPeriod(this.value)"></select>
       <button type="button" class="btn btn-primary btn-sm perm-upload-only" onclick="openNewPeriodModal()">+ Thêm tháng mới</button>
     </div>
   </div>
@@ -986,7 +1182,7 @@
               <button id="swEmpCard" type="button" onclick="setEmpViewMode('card')">Dạng Thẻ</button>
               <button id="swEmpTable" type="button" onclick="setEmpViewMode('table')">Dạng Bảng</button>
             </div>
-            <input id="empSearch" type="text" class="input" style="width:220px;" placeholder="Tìm tên, mã NV, bộ phận..." oninput="renderEmpTable()">
+            <input id="empSearch" type="text" class="input emp-search-ctl" placeholder="Tìm tên, mã NV, bộ phận..." oninput="renderEmpTable()">
           </div>
         </div>
 
@@ -1219,7 +1415,7 @@
       <input id="masterFileInput" type="file" accept=".xlsx,.xls,.json" style="display:none" onchange="handleMasterFile(event)">
 
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; align-items:center; justify-content:space-between;">
-        <input id="masterSearch" type="text" class="input" style="max-width:260px;" placeholder="Tìm tên, mã NV, số tài khoản..." oninput="renderMasterTable()">
+        <input id="masterSearch" type="text" class="input master-search-ctl" placeholder="Tìm tên, mã NV, số tài khoản..." oninput="renderMasterTable()">
         <button type="button" class="btn btn-sm perm-export-only" onclick="exportMasterJson()">Sao lưu dự phòng</button>
       </div>
 
@@ -1480,7 +1676,7 @@
     <div class="modal-body">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px;">
         <label class="perm-chk-pill"><input id="spOnlyNonZero" type="checkbox" checked onchange="renderSinglePayslipModal()"> Chỉ hiện mục có dữ liệu (&gt; 0)</label>
-        <select id="spSourceSel" class="input" style="width:auto; padding:5px 9px; font-size:12.5px; font-weight:700;" onchange="renderSinglePayslipModal()">
+        <select id="spSourceSel" class="input sp-source-ctl" onchange="renderSinglePayslipModal()">
           <option value="acc">Theo số Kế toán</option>
           <option value="calc">Theo Công thức đối chiếu</option>
         </select>
@@ -2259,7 +2455,7 @@ function renderPeriodBar() {
   sel.innerHTML = keys.map(k => {
     const rec = app.periods[k];
     const netStr = rec.totAccNet ? ` — ${fmtVnd(rec.totAccNet)} đ` : ' (chưa nạp SALARY)';
-    return `<option value="${escHtml(k)}" ${k === app.activePeriodKey ? 'selected' : ''}>${fmtPeriodLbl(k)} (${rec.empCount || 0} NV${netStr})</option>`;
+    return `<option value="${escHtml(k)}" ${k === app.activePeriodKey ? 'selected' : ''}>${fmtPeriodLbl(k)} • ${rec.empCount || 0} NV${rec.totAccNet ? ' (' + Math.round(rec.totAccNet / 1e6) + ' tr)' : ''}</option>`;
   }).join('');
 }
 
@@ -3945,7 +4141,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v8) thành công!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v9) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }
