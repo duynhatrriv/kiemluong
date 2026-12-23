@@ -594,7 +594,152 @@
     .emp-cards-grid { grid-template-columns: 1fr; }
     .card { padding: 14px 13px; }
   }
+
+  /* =====================================================================
+     v8 PAYSLIP BUILDER, PREVIEW & PRINT ENGINE (A5 / 2-UP A4 LANDSCAPE)
+     ===================================================================== */
+  .ps-controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 11px; margin-bottom: 12px;
+  }
+  .ps-toggles-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .ps-actions-bar {
+    display: flex; flex-wrap: wrap; gap: 9px; align-items: center; justify-content: space-between;
+  }
+  .ps-workspace {
+    display: grid; grid-template-columns: minmax(290px, 370px) 1fr; gap: 14px; align-items: start;
+  }
+  .ps-list-card { padding: 14px; }
+  .ps-emp-scroll {
+    max-height: 58vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    padding-right: 2px;
+  }
+  .ps-emp-item {
+    display: flex; align-items: center; gap: 9px; padding: 9px 10px;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: all 0.13s;
+  }
+  .ps-emp-item:hover { border-color: #93c5fd; background: var(--primary-light); }
+  .ps-emp-item.is-preview { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+  .ps-emp-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+  .ps-emp-info { min-width: 0; flex: 1; }
+  .ps-emp-info b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-emp-info span { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-emp-net { font-size: 12.5px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Rendered Payslip Card (Used in Live Preview, Single Modal & Print) */
+  .ps-preview-shell {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .slip-paper {
+    width: 100%; max-width: 520px; background: #ffffff; color: #0f172a;
+    border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+  }
+  .slip-head {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    color: #ffffff; padding: 13px 16px; text-align: center;
+  }
+  .slip-co { font-size: 11.5px; font-weight: 700; opacity: 0.92; letter-spacing: 0.3px; }
+  .slip-title { font-size: 16.5px; font-weight: 800; margin-top: 2px; letter-spacing: 0.4px; }
+  .slip-emp-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
+    padding: 10px 15px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+    font-size: 12.5px;
+  }
+  .slip-emp-box div span { color: #64748b; font-weight: 600; }
+  .slip-emp-box div b { color: #0f172a; font-weight: 800; }
+  .slip-emp-full { grid-column: 1 / -1; }
+
+  .slip-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .slip-table tr td { padding: 6.5px 15px; border-bottom: 1px solid #eef2f7; color: #0f172a; }
+  .slip-table tr:nth-child(even) td { background: #fbfdff; }
+  .slip-table tr td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .slip-table tr.slip-sec-row td {
+    background: #eff6ff !important; color: #1d4ed8; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.35px; padding: 5px 15px; border-bottom: 1px solid #dbeafe;
+  }
+  .slip-table tr.slip-sub-row td {
+    background: #f1f5f9 !important; font-weight: 800; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
+  }
+  .slip-table tr.slip-ded-row td:last-child { color: #e11d48; }
+  .slip-table tr.slip-info-row td { color: #64748b; font-style: italic; }
+
+  .slip-net-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 15px; background: #ecfdf5; border-top: 2px solid #10b981;
+  }
+  .slip-net-bar span { font-size: 13px; font-weight: 800; color: #065f46; text-transform: uppercase; }
+  .slip-net-bar b { font-size: 19px; font-weight: 900; color: #047857; font-variant-numeric: tabular-nums; }
+
+  .slip-foot-bank {
+    padding: 7px 15px; background: #f8fafc; border-top: 1px dashed #cbd5e1;
+    font-size: 11.5px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px;
+  }
+  .slip-sign-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 10px 15px 28px; background: #ffffff; border-top: 1px dashed #e2e8f0;
+    text-align: center; font-size: 11.5px; color: #475569; font-weight: 700;
+  }
+
+  /* 4-column Bottom Nav on Mobile */
+  .bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .bnav-pill { width: 44px; }
+
+  /* Hidden Print Root (Only visible during window.print()) */
+  #printArea { display: none; }
+
+  @media (max-width: 960px) {
+    .ps-workspace { grid-template-columns: 1fr; }
+    .ps-emp-scroll { max-height: 36vh; }
+    .ps-preview-shell { padding: 10px; }
+  }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; width: 100% !important; }
+    .print-sheet-2up {
+      display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm;
+      align-items: start; width: 100%; position: relative;
+      page-break-after: always; break-after: page;
+    }
+    .print-sheet-2up:last-child { page-break-after: auto; break-after: auto; }
+    .print-sheet-2up::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+      border-left: 1px dashed #94a3b8;
+    }
+    .print-sheet-1up {
+      width: 100%; page-break-after: always; break-after: page;
+    }
+    .print-sheet-1up:last-child { page-break-after: auto; break-after: auto; }
+    #printArea .slip-paper {
+      max-width: none !important; width: 100% !important;
+      box-shadow: none !important; border: 1px solid #94a3b8 !important; border-radius: 6px !important;
+      page-break-inside: avoid; break-inside: avoid;
+    }
+    #printArea .slip-head { padding: 7px 10px !important; }
+    #printArea .slip-co { font-size: 9.5px !important; }
+    #printArea .slip-title { font-size: 13px !important; }
+    #printArea .slip-emp-box { padding: 6px 10px !important; font-size: 10.5px !important; gap: 3px 8px !important; }
+    #printArea .slip-table { font-size: 10.5px !important; }
+    #printArea .slip-table tr td { padding: 3.5px 10px !important; }
+    #printArea .slip-table tr.slip-sec-row td { padding: 3px 10px !important; font-size: 9.5px !important; }
+    #printArea .slip-net-bar { padding: 7px 10px !important; }
+    #printArea .slip-net-bar span { font-size: 11px !important; }
+    #printArea .slip-net-bar b { font-size: 14.5px !important; }
+    #printArea .slip-foot-bank { padding: 4px 10px !important; font-size: 9.5px !important; }
+    #printArea .slip-sign-row { padding: 6px 10px 22px !important; font-size: 10px !important; }
+  }
+
 </style>
+<style id="dynamicPrintPageStyle">@page { size: A4 landscape; margin: 7mm; }</style>
 </head>
 <body class="auth-locked">
 
@@ -642,6 +787,7 @@
     <nav class="desktop-tabs">
       <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm tra lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
       <button class="dtab-btn" data-view="summary" onclick="switchView('summary')">Bảng tổng &amp; Chuyển khoản <span id="tabSysCnt" class="dtab-badge">0</span></button>
+      <button class="dtab-btn perm-export-only" data-view="payslips" onclick="switchView('payslips')">Phiếu lương <span id="tabPsCnt" class="dtab-badge">0</span></button>
       <button class="dtab-btn" data-view="master" onclick="switchView('master')">Nhân viên &amp; Cài đặt <span id="tabMasterCnt" class="dtab-badge">0</span></button>
     </nav>
   </div>
@@ -696,6 +842,7 @@
       <div style="display:flex; gap:7px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm perm-upload-only" onclick="toggleUploadPanel()">📂 Đổi / Nạp thêm file</button>
         <button type="button" class="btn btn-primary btn-sm perm-export-only" onclick="copyZaloReport()">📋 Copy gửi Zalo</button>
+        <button type="button" class="btn btn-sm perm-export-only" onclick="switchView('payslips')">🧾 Phiếu lương</button>
         <button type="button" class="btn btn-green btn-sm perm-export-only" onclick="exportAuditExcel()">⬇ Tải Excel</button>
       </div>
     </div>
@@ -923,6 +1070,92 @@
     </div>
   </section>
 
+  <!-- VIEW 2B: XUẤT & IN PHIẾU LƯƠNG TỪNG NGƯỜI (v8) -->
+  <section id="view-payslips" class="view">
+    <div id="psEmpty" class="card" style="text-align:center; padding:34px 18px; color:var(--muted);">
+      <div style="font-size:36px; margin-bottom:8px;">🧾</div>
+      <h3 style="color:var(--text); margin-bottom:6px;">Tháng này chưa có bảng lương để xuất phiếu</h3>
+      <p style="max-width:520px; margin:0 auto 14px; font-size:13.5px;">Hãy chọn 1 tháng đã lưu trên thanh trên cùng hoặc nạp file Excel lương kế toán ở tab <b>Kiểm tra lương</b>.</p>
+      <button type="button" class="btn btn-primary btn-sm" onclick="switchView('audit')">Về tab Kiểm tra lương</button>
+    </div>
+
+    <div id="psContent" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🖨️ Xuất &amp; In Phiếu lương kỳ <span id="psMonthTitle">—</span></span>
+            <span id="psSelectedBadge" class="tag tag-blue">Đã chọn 0 / 0 người</span>
+          </div>
+          <span style="font-size:12.5px; color:var(--muted);">Tự động ẩn sạch các khoản bằng 0 cho phiếu gọn đẹp</span>
+        </div>
+
+        <div class="ps-controls-grid">
+          <div class="fgroup">
+            <label for="psLayoutSel">1. Kiểu giấy khi In / Lưu PDF</label>
+            <select id="psLayoutSel" class="input" onchange="onPayslipOptionChange()">
+              <option value="a4_2up">2 phiếu A5 / 1 tờ A4 ngang (Cắt đôi — Khuyên dùng)</option>
+              <option value="a5_1up">1 phiếu / 1 trang A5 dọc</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label for="psSourceSel">2. Nguồn số liệu in trên phiếu</label>
+            <select id="psSourceSel" class="input" onchange="onPayslipOptionChange()">
+              <option value="acc">Theo số Kế toán (Bản đã chốt)</option>
+              <option value="calc">Theo Công thức đối chiếu</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label for="psDeptSel">3. Lọc theo bộ phận</label>
+            <select id="psDeptSel" class="input" onchange="renderPayslipEmpList()">
+              <option value="">Tất cả bộ phận</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ps-toggles-row">
+          <label class="perm-chk-pill"><input id="psOnlyNonZero" type="checkbox" checked onchange="onPayslipOptionChange()"> Chỉ hiện các mục có dữ liệu (&gt; 0)</label>
+          <label class="perm-chk-pill"><input id="psShowBhCty" type="checkbox" checked onchange="onPayslipOptionChange()"> Hiện dòng BH Công ty đóng</label>
+          <label class="perm-chk-pill"><input id="psShowBank" type="checkbox" checked onchange="onPayslipOptionChange()"> Hiện STK ngân hàng</label>
+          <label class="perm-chk-pill"><input id="psShowSign" type="checkbox" onchange="onPayslipOptionChange()"> Kèm dòng chữ ký xác nhận</label>
+        </div>
+
+        <div class="ps-actions-bar">
+          <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-sm" onclick="selectAllFilteredPayslips(true)">☑ Chọn tất cả đang lọc</button>
+            <button type="button" class="btn btn-sm" onclick="selectAllFilteredPayslips(false)">☐ Bỏ chọn</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnPrintBatchSlips" type="button" class="btn btn-primary" onclick="printBatchPayslips()">🖨️ In / Lưu PDF hàng loạt (0 phiếu)</button>
+            <button type="button" class="btn btn-green" onclick="downloadCurrentPreviewPng()">🖼️ Tải ảnh PNG phiếu đang xem</button>
+            <button type="button" class="btn" onclick="copyCurrentPreviewZalo()">📋 Copy gửi Zalo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-workspace">
+        <!-- Left: Employee Picker List -->
+        <div class="card ps-list-card">
+          <div style="margin-bottom:9px;">
+            <input id="psSearch" type="text" class="input" placeholder="Tìm nhanh tên hoặc mã NV..." oninput="renderPayslipEmpList()">
+          </div>
+          <div id="psEmpListWrap" class="ps-emp-scroll"></div>
+        </div>
+
+        <!-- Right: Live Slip Preview -->
+        <div class="card" style="padding:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title" style="font-size:14.5px;">👁 Xem trước phiếu lương (đúng như bản in &amp; ảnh)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-xs btn-green" onclick="downloadCurrentPreviewPng()">🖼️ Tải ảnh PNG</button>
+              <button type="button" class="btn btn-xs btn-primary" onclick="printSingleCurrentPreview()">🖨️ In riêng người này</button>
+            </div>
+          </div>
+          <div id="psPreviewArea" class="ps-preview-shell"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VIEW 3: NHÂN VIÊN & CÀI ĐẶT -->
   <section id="view-master" class="view">
     <div class="card">
@@ -1040,6 +1273,10 @@
     <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
     <span>Tổng &amp; CK</span>
   </button>
+  <button class="bnav-item perm-export-only" data-view="payslips" onclick="switchView('payslips')">
+    <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+    <span>Phiếu lương</span>
+  </button>
   <button class="bnav-item" data-view="master" onclick="switchView('master')">
     <div class="bnav-pill"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
     <span>Cài đặt</span>
@@ -1075,6 +1312,13 @@
           <p>Bấm <b>📋 Copy gửi Zalo</b> để dán thẳng tin nhắn tổng hợp lỗi sang Zalo, hoặc bấm <b>⬇ Tải Excel báo lỗi</b> để gửi file đối chiếu chi tiết. Khi kế toán gửi bản đã sửa, bạn chỉ cần chọn lại file mới để kiểm tra lại lần cuối.</p>
         </div>
       </div>
+      <div class="guide-step">
+        <div class="guide-step-num">4</div>
+        <div>
+          <b>Xuất &amp; in phiếu lương từng người (tự ẩn mục = 0)</b>
+          <p>Sau khi kiểm tra xong, mở tab <b>Phiếu lương</b> để in hàng loạt chuẩn <b>2 phiếu A5 / 1 tờ A4 ngang</b>, hoặc bấm nút <b>🧾 Phiếu</b> ở từng nhân viên để tải riêng <b>ảnh PNG</b> gửi thẳng qua Zalo cho nhân viên đó.</p>
+        </div>
+      </div>
       <div class="guide-step" style="margin-bottom:0; background:var(--primary-light); border-color:#bfdbfe;">
         <div class="guide-step-num" style="background:#059669;">★</div>
         <div>
@@ -1097,7 +1341,8 @@
       <button type="button" class="btn btn-sm" onclick="closeModal('modalEmpDetail')">Đóng</button>
     </div>
     <div class="modal-body" id="modalEmpBody"></div>
-    <div class="modal-footer">
+    <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
+      <button id="btnModalDetailSlip" type="button" class="btn btn-primary btn-sm perm-export-only" onclick="openSinglePayslipFromDetail()">🧾 Xuất phiếu lương người này</button>
       <button type="button" class="btn btn-sm" onclick="closeModal('modalEmpDetail')">Đóng</button>
     </div>
   </div>
@@ -1225,6 +1470,37 @@
   </div>
 </div>
 
+<!-- MODAL: PHIẾU LƯƠNG NHANH 1 NHÂN VIÊN (GỬI ZALO / IN A5) -->
+<div id="modalSinglePayslip" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalSinglePayslip')">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3 id="modalSingleSlipTitle">🧾 Phiếu lương nhân viên</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalSinglePayslip')">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <label class="perm-chk-pill"><input id="spOnlyNonZero" type="checkbox" checked onchange="renderSinglePayslipModal()"> Chỉ hiện mục có dữ liệu (&gt; 0)</label>
+        <select id="spSourceSel" class="input" style="width:auto; padding:5px 9px; font-size:12.5px; font-weight:700;" onchange="renderSinglePayslipModal()">
+          <option value="acc">Theo số Kế toán</option>
+          <option value="calc">Theo Công thức đối chiếu</option>
+        </select>
+      </div>
+      <div id="singleSlipPreviewWrap" class="ps-preview-shell" style="padding:12px;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
+      <div style="display:flex; gap:7px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-green btn-sm" onclick="downloadSingleModalPng()">🖼️ Tải ảnh PNG (Gửi Zalo)</button>
+        <button type="button" class="btn btn-sm" onclick="copySingleModalZalo()">📋 Copy Zalo</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="printSingleModalSlip()">🖨️ In / PDF người này</button>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalSinglePayslip')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT ROOT (ONLY VISIBLE DURING PRINT / SAVE PDF) -->
+<div id="printArea"></div>
+
 <div id="toastWrap" class="toast-wrap"></div>
 
 <script>
@@ -1251,7 +1527,12 @@ const app = {
   empFilter: 'issues',
   empViewMode: window.innerWidth <= 820 ? 'card' : 'table',
   paramsOpen: false,
-  uploadExpanded: false
+  uploadExpanded: false,
+  detailEid: null,
+  singleSlipEid: null,
+  psSelectedIds: new Set(),
+  psPreviewEid: null,
+  psLastPeriodKey: ''
 };
 
 function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -2016,6 +2297,7 @@ function renderAuditUI() {
     document.getElementById('tabErrCnt').classList.remove('alert');
     document.getElementById('tabSysCnt').textContent = '0';
     document.getElementById('tabSysCnt').classList.remove('alert');
+    renderPayslipsTab();
     return;
   }
 
@@ -2088,6 +2370,7 @@ function renderAuditUI() {
   renderFindingsPanel(res);
   renderEmpTable();
   renderSummaryTab(res);
+  renderPayslipsTab();
 }
 
 function renderFindingsPanel(res) {
@@ -2202,7 +2485,7 @@ function renderEmpTable() {
         ${e.reasons.length ? `<div class="ec-tags">${e.reasons.map(r => `<span class="tag ${Math.abs(e.net_diff)>=1000?'tag-red':'tag-amber'}">${escHtml(r)}</span>`).join('')}</div>` : ''}
         <div class="ec-foot">
           <span style="font-size:11.5px; color:var(--muted);">BH: ${fmtVnd(e.acc_bh_nld)} đ • Thuế: ${fmtVnd(e.acc_pit)} đ</span>
-          <button type="button" class="btn btn-xs btn-primary" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Xem chi tiết</button>
+          <div style="display:flex; gap:5px;"><button type="button" class="btn btn-xs perm-export-only" onclick="event.stopPropagation(); openSinglePayslip('${escHtml(e.eid)}')">🧾 Phiếu</button><button type="button" class="btn btn-xs btn-primary" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Xem chi tiết</button></div>
         </div>
       </div>`;
     }).join('');
@@ -2231,7 +2514,7 @@ function renderEmpTable() {
       <td class="num"><b>${fmtVnd(e.calc_net)}</b></td>
       <td class="num ${diffCls}">${e.net_diff === 0 ? '0' : fmtVnd(e.net_diff, true)}</td>
       <td style="max-width:250px;">${e.reasons.length ? e.reasons.map(r => `<span class="tag ${Math.abs(e.net_diff)>=1000?'tag-red':'tag-amber'}" style="margin:1px 2px;">${escHtml(r)}</span>`).join('') : '<span class="tag tag-green">Khớp</span>'}</td>
-      <td><button type="button" class="btn btn-xs" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Chi tiết</button></td>
+      <td style="white-space:nowrap;"><button type="button" class="btn btn-xs perm-export-only" style="margin-right:4px;" onclick="event.stopPropagation(); openSinglePayslip('${escHtml(e.eid)}')" title="Xuất phiếu lương người này">🧾 Phiếu</button><button type="button" class="btn btn-xs" onclick="event.stopPropagation(); openEmpDetail('${escHtml(e.eid)}')">Chi tiết</button></td>
     </tr>`;
   }).join('');
 }
@@ -2239,6 +2522,7 @@ function renderEmpTable() {
 function openEmpDetail(eid) {
   const e = app.audit?.employees.find(x => x.eid === eid);
   if (!e) return;
+  app.detailEid = eid;
   document.getElementById('modalEmpTitle').textContent = `[${e.eid}] ${e.name} — Dòng ${e.row} (${fmtPeriodLbl(app.audit.periodKey)})`;
   const rows = [
     ['Lương ngày công + Ca đêm 30% (AF)', e.acc_af, e.calc_af],
@@ -2811,7 +3095,10 @@ function getAllowedViews() {
   if (!cloud.perm || !Array.isArray(cloud.perm.allowed_views) || !cloud.perm.allowed_views.length) return ['audit', 'summary'];
   return cloud.perm.allowed_views;
 }
-function canAccessView(v) { return getAllowedViews().includes(v); }
+function canAccessView(v) {
+  if (v === 'payslips') return canExport() && getAllowedViews().includes('audit');
+  return getAllowedViews().includes(v);
+}
 function isPeriodAllowed(pKey) {
   if (canAdmin()) return true;
   const ap = cloud.perm && Array.isArray(cloud.perm.allowed_periods) ? cloud.perm.allowed_periods : ['*'];
@@ -2863,7 +3150,7 @@ function applyPermissionsToUI() {
   // Hide disallowed tabs in desktop & mobile nav
   const allowedViews = getAllowedViews();
   document.querySelectorAll('.dtab-btn[data-view], .bnav-item[data-view]').forEach(btn => {
-    btn.style.display = allowedViews.includes(btn.dataset.view) ? '' : 'none';
+    btn.style.display = canAccessView(btn.dataset.view) ? '' : 'none';
   });
 
   // Show Admin Permissions Card only for Admin
@@ -3658,7 +3945,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v7) thành công!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v8) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }
@@ -3749,6 +4036,588 @@ function renderVerdictBanner(res) {
 }
 
 function openGuideModal() { openModal('modalGuide'); }
+
+
+/* =========================================================================
+   10C. V8 XUẤT & IN PHIẾU LƯƠNG TỪNG NGƯỜI (CHỈ HIỆN MỤC CÓ DỮ LIỆU)
+   ========================================================================= */
+function getPayslipOptions(fromSingleModal = false) {
+  if (fromSingleModal) {
+    return {
+      onlyNonZero: !!document.getElementById('spOnlyNonZero')?.checked,
+      source: document.getElementById('spSourceSel')?.value === 'calc' ? 'calc' : 'acc',
+      showBhCty: !!document.getElementById('psShowBhCty')?.checked,
+      showBank: !!document.getElementById('psShowBank')?.checked,
+      showSign: !!document.getElementById('psShowSign')?.checked,
+      layout: 'a5_1up'
+    };
+  }
+  return {
+    onlyNonZero: !!document.getElementById('psOnlyNonZero')?.checked,
+    source: document.getElementById('psSourceSel')?.value === 'calc' ? 'calc' : 'acc',
+    showBhCty: !!document.getElementById('psShowBhCty')?.checked,
+    showBank: !!document.getElementById('psShowBank')?.checked,
+    showSign: !!document.getElementById('psShowSign')?.checked,
+    layout: document.getElementById('psLayoutSel')?.value === 'a5_1up' ? 'a5_1up' : 'a4_2up'
+  };
+}
+
+function fmtDaysVal(d) {
+  const n = Number(d || 0);
+  if (!Number.isFinite(n) || Math.abs(n) < 1e-6) return '0 ngày';
+  const s = Number(n.toFixed(3)).toString().replace('.', ',');
+  return `${s} ngày`;
+}
+
+function buildPayslipModel(e, opts) {
+  const isCalc = opts.source === 'calc';
+  const pick = (accVal, calcVal) => isCalc ? n0(calcVal) : n0(accVal);
+  const onlyNZ = opts.onlyNonZero !== false;
+
+  const af = pick(e.acc_af, e.calc_af);
+  const bk = pick(e.acc_bk, e.calc_bk);
+  const by = pick(e.acc_by, e.calc_by);
+  const bz = pick(e.acc_bz, e.calc_bz);
+  const ca = pick(e.acc_ca, e.calc_ca);
+  const cb = pick(e.acc_cb, e.calc_cb);
+  const cc = pick(e.acc_cc, e.calc_cc);
+  const cd = pick(e.acc_cd, e.calc_cd);
+  const sl = pick(e.acc_sl, e.calc_sl);
+  const cg = pick(e.acc_cg, e.calc_cg);
+  const ch = pick(e.acc_ch, e.calc_ch);
+  const ci = pick(e.acc_ci, e.calc_ci);
+  const cj = pick(e.acc_cj, e.calc_cj);
+  const cn = pick(e.acc_cn, e.calc_cn);
+  const cp = pick(e.acc_cp, e.calc_cp);
+  const cq = pick(e.acc_cq, e.calc_cq);
+  const gross = pick(e.acc_gross, e.calc_gross);
+  const bhNld = pick(e.acc_bh_nld, e.calc_bh_nld);
+  const bhCty = pick(e.acc_bh_cty, e.calc_bh_cty);
+  const di = pick(e.acc_di, e.calc_di);
+  const pit = pick(e.acc_pit, e.calc_pit);
+  const dj = n0(e.acc_dj);
+  const net = pick(e.acc_net, e.calc_net);
+
+  const congTv = n0(e.cong_tv_sum);
+  const congCt = n0(e.cong_ct_sum);
+  const congSl = n0(e.w_sl);
+  const demTot = n0(e.s_dem_tv) + n0(e.ab_dem_ct);
+
+  const sections = [];
+
+  // Section 1: Lương cơ bản & Ngày công
+  const baseRows = [];
+  const showLcbTv = !onlyNZ || (e.lcb_tv > 0 && (congTv > 0 || (congCt === 0 && congSl === 0)));
+  const showLcbCt = !onlyNZ || (e.lcb_ct > 0 && (congCt > 0 || congSl > 0 || congTv === 0));
+  if (showLcbTv && (e.lcb_tv > 0 || !onlyNZ)) baseRows.push({ label: 'LCB Thử việc', text: `${fmtVnd(e.lcb_tv)} đ` });
+  if (showLcbCt && (e.lcb_ct > 0 || !onlyNZ)) baseRows.push({ label: 'LCB Chính thức', text: `${fmtVnd(e.lcb_ct)} đ` });
+  if (!onlyNZ || congTv > 0) baseRows.push({ label: 'Số ngày công thử việc', text: fmtDaysVal(congTv) });
+  if (!onlyNZ || congCt > 0) baseRows.push({ label: 'Số ngày công chính thức', text: fmtDaysVal(congCt) });
+  if (!onlyNZ || congSl > 0) baseRows.push({ label: 'Số ngày công sản lượng', text: fmtDaysVal(congSl) });
+  if (demTot > 0) baseRows.push({ label: 'Trong đó: số ngày làm ca đêm', text: fmtDaysVal(demTot) });
+  if (baseRows.length) sections.push({ title: 'I. Lương cơ bản & Ngày công', rows: baseRows });
+
+  // Section 2: Thu nhập, Phụ cấp & Thưởng
+  const incDefs = [
+    ['Lương ngày công & ca đêm', af],
+    ['Tiền sản lượng', sl],
+    ['Tổng tiền tăng ca', bk],
+    ['Hỗ trợ nhà ở', by],
+    ['Trợ cấp đi lại', bz],
+    ['Trợ cấp điện thoại', ca],
+    ['Trợ cấp chuyên cần', cb],
+    ['Trợ cấp 6S', cc],
+    ['Hỗ trợ khác', cd],
+    ['Tiền thưởng hiệu suất', ch],
+    ['Tiền bổ sung (bù tiền ăn / khác)', cg],
+    ['Tiền sinh nhật', ci],
+    ['Giới thiệu lao động', cj],
+    ['Thưởng tháng 13', cn]
+  ];
+  const incRows = [];
+  incDefs.forEach(([label, val]) => {
+    if (!onlyNZ || Math.abs(val) >= 1) {
+      incRows.push({ label, text: `${fmtVnd(val)} đ` });
+    }
+  });
+  incRows.push({ label: 'Tổng lương trước thuế & bảo hiểm', text: `${fmtVnd(gross)} đ`, kind: 'sub' });
+  sections.push({ title: 'II. Thu nhập, Phụ cấp & Thưởng', rows: incRows });
+
+  // Section 3: Khấu trừ, Bảo hiểm & Thuế
+  const dedRows = [];
+  if (!onlyNZ || bhNld >= 1) dedRows.push({ label: 'BHXH - BHYT - BHTN (NLĐ đóng 10,5%)', text: `-${fmtVnd(bhNld)} đ`, kind: 'ded' });
+  if (!onlyNZ || di >= 1) dedRows.push({ label: 'Phí công đoàn', text: `-${fmtVnd(di)} đ`, kind: 'ded' });
+  if (!onlyNZ || pit >= 1) dedRows.push({ label: 'Thuế thu nhập cá nhân (TNCN)', text: `-${fmtVnd(pit)} đ`, kind: 'ded' });
+  if (!onlyNZ || cp >= 1) dedRows.push({ label: 'Khấu trừ đồng phục / thẻ / khác', text: `-${fmtVnd(cp)} đ`, kind: 'ded' });
+  if (cq >= 1) dedRows.push({ label: 'Khấu trừ 4,5% BHYT tháng sau', text: `-${fmtVnd(cq)} đ`, kind: 'ded' });
+  if (dj >= 1) dedRows.push({ label: 'Tiền đã tạm ứng / thanh toán trước', text: `-${fmtVnd(dj)} đ`, kind: 'ded' });
+  if (opts.showBhCty && (!onlyNZ || bhCty >= 1)) {
+    dedRows.push({ label: 'BH Công ty đóng cho NLĐ (21,5% — tham khảo)', text: `${fmtVnd(bhCty)} đ`, kind: 'info' });
+  }
+  if (dedRows.length) sections.push({ title: 'III. Bảo hiểm, Thuế & Các khoản trừ', rows: dedRows });
+
+  const p = app.audit ? app.audit.period : curPeriod();
+  return {
+    periodTitle: `PHIẾU LƯƠNG THÁNG ${String(p.month).padStart(2,'0')}/${p.year}`,
+    sourceNote: isCalc ? 'Nguồn: Công thức đối chiếu' : '',
+    eid: e.eid,
+    name: e.name,
+    dept: stripChinese(e.dept),
+    bankAcc: e.bankAcc || '',
+    bankName: e.bankName || '',
+    sections,
+    net,
+    showBank: opts.showBank !== false,
+    showSign: !!opts.showSign
+  };
+}
+
+function renderPayslipCardHtml(e, opts) {
+  const m = buildPayslipModel(e, opts);
+  const trs = [];
+  m.sections.forEach(sec => {
+    trs.push(`<tr class="slip-sec-row"><td colspan="2">${escHtml(sec.title)}</td></tr>`);
+    sec.rows.forEach(r => {
+      const cls = r.kind === 'sub' ? 'slip-sub-row' : (r.kind === 'ded' ? 'slip-ded-row' : (r.kind === 'info' ? 'slip-info-row' : ''));
+      trs.push(`<tr class="${cls}"><td>${escHtml(r.label)}</td><td>${escHtml(r.text)}</td></tr>`);
+    });
+  });
+
+  const bankHtml = (m.showBank && (m.bankAcc || m.bankName))
+    ? `<div class="slip-foot-bank"><span>TK nhận lương: <b>${escHtml(m.bankAcc || '—')}</b></span><span>${escHtml(m.bankName || '')}</span></div>`
+    : '';
+  const signHtml = m.showSign
+    ? `<div class="slip-sign-row"><div>Người lập biểu</div><div>Người nhận lương (Ký tên)</div></div>`
+    : '';
+
+  return `<div class="slip-paper">
+    <div class="slip-head">
+      <div class="slip-co">CÔNG TY TNHH XINRONGHUI VIỆT NAM</div>
+      <div class="slip-title">${escHtml(m.periodTitle)}</div>
+      ${m.sourceNote ? `<div style="font-size:10.5px; opacity:0.86; margin-top:2px;">(${escHtml(m.sourceNote)})</div>` : ''}
+    </div>
+    <div class="slip-emp-box">
+      <div><span>Mã NV:</span> <b>${escHtml(m.eid)}</b></div>
+      <div><span>Bộ phận:</span> <b>${escHtml(m.dept || '—')}</b></div>
+      <div class="slip-emp-full"><span>Họ và tên:</span> <b style="font-size:13.5px;">${escHtml(m.name)}</b></div>
+    </div>
+    <table class="slip-table"><tbody>${trs.join('')}</tbody></table>
+    <div class="slip-net-bar">
+      <span>Lương thực nhận (VND)</span>
+      <b>${fmtVnd(m.net)} đ</b>
+    </div>
+    ${bankHtml}
+    ${signHtml}
+  </div>`;
+}
+
+function renderPayslipsTab() {
+  const res = app.audit;
+  const emptyEl = document.getElementById('psEmpty');
+  const contentEl = document.getElementById('psContent');
+  const tabBadge = document.getElementById('tabPsCnt');
+  if (!emptyEl || !contentEl) return;
+
+  if (!res || !res.employees || !res.employees.length) {
+    emptyEl.style.display = 'block';
+    contentEl.style.display = 'none';
+    if (tabBadge) tabBadge.textContent = '0';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  contentEl.style.display = 'block';
+  if (tabBadge) tabBadge.textContent = res.employees.length;
+  document.getElementById('psMonthTitle').textContent = fmtPeriodLbl(res.periodKey);
+
+  // Initialize selection when switching to a new period
+  if (app.psLastPeriodKey !== res.periodKey) {
+    app.psLastPeriodKey = res.periodKey;
+    app.psSelectedIds = new Set(res.employees.map(e => e.eid));
+    app.psPreviewEid = res.employees[0].eid;
+  } else {
+    // Keep only valid IDs in current period
+    const valid = new Set(res.employees.map(e => e.eid));
+    app.psSelectedIds = new Set(Array.from(app.psSelectedIds).filter(id => valid.has(id)));
+    if (!app.psPreviewEid || !valid.has(app.psPreviewEid)) app.psPreviewEid = res.employees[0].eid;
+  }
+
+  // Populate department dropdown
+  const deptSel = document.getElementById('psDeptSel');
+  if (deptSel) {
+    const prevDept = deptSel.value;
+    const depts = [...new Set(res.employees.map(e => stripChinese(e.dept)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+    deptSel.innerHTML = `<option value="">Tất cả bộ phận (${res.employees.length} NV)</option>` +
+      depts.map(d => `<option value="${escHtml(d)}" ${d === prevDept ? 'selected' : ''}>${escHtml(d)}</option>`).join('');
+  }
+
+  renderPayslipEmpList();
+  renderPayslipPreviewPane();
+}
+
+function getFilteredPayslipEmployees() {
+  if (!app.audit) return [];
+  const dept = document.getElementById('psDeptSel')?.value || '';
+  const q = normTxt(document.getElementById('psSearch')?.value || '');
+  return app.audit.employees.filter(e => {
+    if (dept && stripChinese(e.dept) !== dept) return false;
+    if (q && !normTxt(`${e.eid} ${e.name} ${e.dept}`).includes(q)) return false;
+    return true;
+  });
+}
+
+function renderPayslipEmpList() {
+  if (!app.audit) return;
+  const list = getFilteredPayslipEmployees();
+  const opts = getPayslipOptions(false);
+  const wrap = document.getElementById('psEmpListWrap');
+  if (!wrap) return;
+
+  const selCnt = app.psSelectedIds.size;
+  const totCnt = app.audit.employees.length;
+  document.getElementById('psSelectedBadge').textContent = `Đã chọn ${selCnt} / ${totCnt} người`;
+  document.getElementById('btnPrintBatchSlips').textContent = `🖨️ In / Lưu PDF hàng loạt (${selCnt} phiếu)`;
+
+  if (!list.length) {
+    wrap.innerHTML = '<div style="text-align:center; padding:22px; color:var(--muted); font-size:13px;">Không có nhân viên khớp bộ lọc.</div>';
+    return;
+  }
+
+  wrap.innerHTML = list.map(e => {
+    const checked = app.psSelectedIds.has(e.eid);
+    const isPrev = e.eid === app.psPreviewEid;
+    const netVal = opts.source === 'calc' ? e.calc_net : e.acc_net;
+    return `<div class="ps-emp-item ${isPrev ? 'is-preview' : ''}" onclick="setPayslipPreview('${escHtml(e.eid)}')">
+      <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); togglePayslipSelect('${escHtml(e.eid)}', this.checked)">
+      <div class="ps-emp-info">
+        <b>${escHtml(e.name)}</b>
+        <span>${escHtml(e.eid)} • ${escHtml(stripChinese(e.dept))}</span>
+      </div>
+      <div class="ps-emp-net">${fmtVnd(netVal)}</div>
+      <button type="button" class="btn btn-xs" title="Tải ảnh PNG gửi Zalo" onclick="event.stopPropagation(); downloadPayslipPng('${escHtml(e.eid)}', false)">🖼️</button>
+    </div>`;
+  }).join('');
+}
+
+function togglePayslipSelect(eid, checked) {
+  if (checked) app.psSelectedIds.add(eid);
+  else app.psSelectedIds.delete(eid);
+  renderPayslipEmpList();
+}
+
+function selectAllFilteredPayslips(selectAll) {
+  const list = getFilteredPayslipEmployees();
+  list.forEach(e => {
+    if (selectAll) app.psSelectedIds.add(e.eid);
+    else app.psSelectedIds.delete(e.eid);
+  });
+  renderPayslipEmpList();
+}
+
+function setPayslipPreview(eid) {
+  app.psPreviewEid = eid;
+  renderPayslipEmpList();
+  renderPayslipPreviewPane();
+}
+
+function onPayslipOptionChange() {
+  renderPayslipEmpList();
+  renderPayslipPreviewPane();
+}
+
+function renderPayslipPreviewPane() {
+  const area = document.getElementById('psPreviewArea');
+  if (!area || !app.audit) return;
+  const e = app.audit.employees.find(x => x.eid === app.psPreviewEid) || app.audit.employees[0];
+  if (!e) { area.innerHTML = ''; return; }
+  app.psPreviewEid = e.eid;
+  area.innerHTML = renderPayslipCardHtml(e, getPayslipOptions(false));
+}
+
+/* ---------- SINGLE PAYSLIP QUICK MODAL ---------- */
+function openSinglePayslip(eid) {
+  if (!canExport()) { showToast('Tài khoản của bạn chưa được cấp quyền Xuất phiếu lương.', 'error'); return; }
+  const e = app.audit?.employees.find(x => x.eid === eid);
+  if (!e) return;
+  app.singleSlipEid = eid;
+  document.getElementById('modalSingleSlipTitle').textContent = `🧾 Phiếu lương — ${e.name} (${e.eid})`;
+  renderSinglePayslipModal();
+  openModal('modalSinglePayslip');
+}
+
+function openSinglePayslipFromDetail() {
+  const eid = app.detailEid;
+  closeModal('modalEmpDetail');
+  if (eid) openSinglePayslip(eid);
+}
+
+function renderSinglePayslipModal() {
+  const wrap = document.getElementById('singleSlipPreviewWrap');
+  const e = app.audit?.employees.find(x => x.eid === app.singleSlipEid);
+  if (!wrap || !e) return;
+  wrap.innerHTML = renderPayslipCardHtml(e, getPayslipOptions(true));
+}
+
+/* ---------- PRINT ENGINE (2-UP A4 LANDSCAPE OR 1-UP A5 PORTRAIT) ---------- */
+function triggerPrintPayslips(empList, opts) {
+  if (!canExport()) { showToast('Tài khoản của bạn chưa được cấp quyền In phiếu lương.', 'error'); return; }
+  if (!empList || !empList.length) { showToast('Chưa chọn nhân viên nào để in!', 'error'); return; }
+
+  const printArea = document.getElementById('printArea');
+  const styleEl = document.getElementById('dynamicPrintPageStyle');
+  const is2Up = opts.layout === 'a4_2up' && empList.length > 1;
+
+  if (styleEl) {
+    styleEl.textContent = is2Up
+      ? '@page { size: A4 landscape; margin: 6mm; }'
+      : '@page { size: A5 portrait; margin: 7mm; }';
+  }
+
+  let htmlOut = '';
+  if (is2Up) {
+    for (let i = 0; i < empList.length; i += 2) {
+      const left = renderPayslipCardHtml(empList[i], opts);
+      const right = empList[i + 1] ? renderPayslipCardHtml(empList[i + 1], opts) : '<div></div>';
+      htmlOut += `<div class="print-sheet-2up">${left}${right}</div>`;
+    }
+  } else {
+    htmlOut = empList.map(e => `<div class="print-sheet-1up">${renderPayslipCardHtml(e, opts)}</div>`).join('');
+  }
+
+  printArea.innerHTML = htmlOut;
+  setTimeout(() => { window.print(); }, 80);
+}
+
+function printBatchPayslips() {
+  if (!app.audit) return;
+  const selected = app.audit.employees.filter(e => app.psSelectedIds.has(e.eid));
+  if (!selected.length) { showToast('Hãy tick chọn ít nhất 1 nhân viên để in!', 'error'); return; }
+  triggerPrintPayslips(selected, getPayslipOptions(false));
+}
+
+function printSingleCurrentPreview() {
+  const e = app.audit?.employees.find(x => x.eid === app.psPreviewEid);
+  if (!e) return;
+  triggerPrintPayslips([e], { ...getPayslipOptions(false), layout: 'a5_1up' });
+}
+
+function printSingleModalSlip() {
+  const e = app.audit?.employees.find(x => x.eid === app.singleSlipEid);
+  if (!e) return;
+  triggerPrintPayslips([e], { ...getPayslipOptions(true), layout: 'a5_1up' });
+}
+
+/* ---------- COPY ZALO TEXT FOR 1 EMPLOYEE ---------- */
+function copyPayslipZaloText(eid, fromSingleModal = false) {
+  if (!canExport()) { showToast('Bạn chưa có quyền Copy báo cáo.', 'error'); return; }
+  const e = app.audit?.employees.find(x => x.eid === eid);
+  if (!e) return;
+  const m = buildPayslipModel(e, getPayslipOptions(fromSingleModal));
+  const lines = [
+    `🧾 ${m.periodTitle}`,
+    `CÔNG TY TNHH XINRONGHUI VIỆT NAM`,
+    `• Họ tên: ${m.name} (Mã NV: ${m.eid})`,
+    `• Bộ phận: ${m.dept || '—'}`,
+    ''
+  ];
+  m.sections.forEach(sec => {
+    lines.push(`▸ ${sec.title}`);
+    sec.rows.forEach(r => lines.push(`  - ${r.label}: ${r.text}`));
+  });
+  lines.push('');
+  lines.push(`✅ LƯƠNG THỰC NHẬN: ${fmtVnd(m.net)} đ`);
+  if (m.showBank && m.bankAcc) lines.push(`🏦 TK nhận lương: ${m.bankAcc}${m.bankName ? ` (${m.bankName})` : ''}`);
+
+  const txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`Đã copy phiếu lương ${m.name} — dán gửi Zalo ngay!`, 'success'));
+  } else {
+    prompt('Copy phiếu lương:', txt);
+  }
+}
+
+function copyCurrentPreviewZalo() { if (app.psPreviewEid) copyPayslipZaloText(app.psPreviewEid, false); }
+function copySingleModalZalo() { if (app.singleSlipEid) copyPayslipZaloText(app.singleSlipEid, true); }
+
+/* ---------- HIGH-RES OFFLINE CANVAS PNG DOWNLOAD (2X RETINA FOR ZALO) ---------- */
+function downloadPayslipPng(eid, fromSingleModal = false) {
+  if (!canExport()) { showToast('Bạn chưa có quyền tải phiếu lương.', 'error'); return; }
+  const e = app.audit?.employees.find(x => x.eid === eid);
+  if (!e) return;
+  const m = buildPayslipModel(e, getPayslipOptions(fromSingleModal));
+
+  const W = 760;
+  const padX = 28;
+  const headH = m.sourceNote ? 92 : 76;
+  const empBoxH = 74;
+  const secH = 32;
+  const rowH = 34;
+  const netH = 62;
+  const bankH = (m.showBank && (m.bankAcc || m.bankName)) ? 36 : 0;
+  const signH = m.showSign ? 88 : 0;
+
+  let bodyH = 0;
+  m.sections.forEach(sec => { bodyH += secH + sec.rows.length * rowH; });
+  const H = headH + empBoxH + bodyH + netH + bankH + signH + 10;
+
+  const scale = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  const fontFam = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+
+  // White card background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Header gradient
+  const grad = ctx.createLinearGradient(0, 0, W, headH);
+  grad.addColorStop(0, '#1e40af');
+  grad.addColorStop(1, '#2563eb');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, headH);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.font = `700 13px ${fontFam}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('CÔNG TY TNHH XINRONGHUI VIỆT NAM', W / 2, 26);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `800 22px ${fontFam}`;
+  ctx.fillText(m.periodTitle, W / 2, 56);
+  if (m.sourceNote) {
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = `600 12px ${fontFam}`;
+    ctx.fillText(`(${m.sourceNote})`, W / 2, 78);
+  }
+
+  // Employee Info Box
+  let y = headH;
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, y, W, empBoxH);
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, y + empBoxH); ctx.lineTo(W, y + empBoxH); ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#64748b'; ctx.font = `600 14px ${fontFam}`;
+  ctx.fillText('Mã NV:', padX, y + 26);
+  ctx.fillStyle = '#0f172a'; ctx.font = `800 15px ${fontFam}`;
+  ctx.fillText(m.eid, padX + 60, y + 26);
+
+  ctx.fillStyle = '#64748b'; ctx.font = `600 14px ${fontFam}`;
+  ctx.fillText('Bộ phận:', W / 2, y + 26);
+  ctx.fillStyle = '#0f172a'; ctx.font = `800 14.5px ${fontFam}`;
+  ctx.fillText((m.dept || '—').slice(0, 32), W / 2 + 68, y + 26);
+
+  ctx.fillStyle = '#64748b'; ctx.font = `600 14px ${fontFam}`;
+  ctx.fillText('Họ và tên:', padX, y + 54);
+  ctx.fillStyle = '#0f172a'; ctx.font = `800 17px ${fontFam}`;
+  ctx.fillText(m.name, padX + 80, y + 54);
+
+  y += empBoxH;
+
+  // Sections & Non-zero rows
+  m.sections.forEach(sec => {
+    ctx.fillStyle = '#eff6ff';
+    ctx.fillRect(0, y, W, secH);
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = `800 12.5px ${fontFam}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(sec.title.toUpperCase(), padX, y + 21);
+    ctx.strokeStyle = '#dbeafe';
+    ctx.beginPath(); ctx.moveTo(0, y + secH); ctx.lineTo(W, y + secH); ctx.stroke();
+    y += secH;
+
+    sec.rows.forEach((r, idx) => {
+      if (r.kind === 'sub') {
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(0, y, W, rowH);
+      } else if (idx % 2 === 1) {
+        ctx.fillStyle = '#fbfdff';
+        ctx.fillRect(0, y, W, rowH);
+      }
+      ctx.strokeStyle = r.kind === 'sub' ? '#cbd5e1' : '#eef2f7';
+      ctx.beginPath(); ctx.moveTo(0, y + rowH); ctx.lineTo(W, y + rowH); ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = r.kind === 'info' ? '#64748b' : '#0f172a';
+      ctx.font = r.kind === 'sub' ? `800 14.5px ${fontFam}` : (r.kind === 'info' ? `italic 13.5px ${fontFam}` : `600 14px ${fontFam}`);
+      ctx.fillText(r.label, padX, y + 22);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = r.kind === 'ded' ? '#e11d48' : (r.kind === 'info' ? '#64748b' : '#0f172a');
+      ctx.font = r.kind === 'sub' ? `800 15px ${fontFam}` : `700 14.5px ${fontFam}`;
+      ctx.fillText(r.text, W - padX, y + 22);
+      y += rowH;
+    });
+  });
+
+  // Net Pay Highlight Bar
+  ctx.fillStyle = '#ecfdf5';
+  ctx.fillRect(0, y, W, netH);
+  ctx.fillStyle = '#10b981';
+  ctx.fillRect(0, y, W, 3);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#065f46';
+  ctx.font = `800 16px ${fontFam}`;
+  ctx.fillText('LƯƠNG THỰC NHẬN (VND)', padX, y + 38);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#047857';
+  ctx.font = `900 25px ${fontFam}`;
+  ctx.fillText(`${fmtVnd(m.net)} đ`, W - padX, y + 40);
+  y += netH;
+
+  // Bank Footer
+  if (bankH > 0) {
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, y, W, bankH);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#475569';
+    ctx.font = `600 13px ${fontFam}`;
+    ctx.fillText(`TK nhận lương: ${m.bankAcc || '—'}`, padX, y + 23);
+    ctx.textAlign = 'right';
+    ctx.fillText(m.bankName || '', W - padX, y + 23);
+    y += bankH;
+  }
+
+  // Signature Footer
+  if (signH > 0) {
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#475569';
+    ctx.font = `700 13.5px ${fontFam}`;
+    ctx.fillText('Người lập biểu', W * 0.25, y + 26);
+    ctx.fillText('Người nhận lương (Ký tên)', W * 0.75, y + 26);
+    y += signH;
+  }
+
+  // Subtle outer border
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
+
+  const slugName = normTxt(m.name).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const pKey = app.audit ? app.audit.periodKey : curPeriod().periodKey;
+  const fname = `Phieu_Luong_${pKey}_${m.eid}_${slugName}.png`;
+
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = fname;
+  a.click();
+  showToast(`Đã tải ảnh phiếu lương ${m.name}!`, 'success');
+}
+
+function downloadCurrentPreviewPng() { if (app.psPreviewEid) downloadPayslipPng(app.psPreviewEid, false); }
+function downloadSingleModalPng() { if (app.singleSlipEid) downloadPayslipPng(app.singleSlipEid, true); }
 
 (async function boot() {
   applyTheme(localStorage.getItem('xrh_theme') === 'dark');
