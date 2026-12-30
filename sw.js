@@ -1,5 +1,5 @@
-/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v13 Meal Allowance (0.3 OT + DS Bu Tien An) + Law-Compliant Audit + Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
-const CACHE_NAME = 'kiemluong-pwa-v13';
+/* Service Worker — Kiểm Toán Bảng Lương XinRongHui (v14 Gio_San_Luong Sync + Meal (0.3 OT + DS Bu Tien An) + Law-Compliant Audit + Payslips + Friendly UI Offline-First PWA + RBAC + Supabase Cloud) */
+const CACHE_NAME = 'kiemluong-pwa-v14';
 const CORE_LOCAL = [
   './',
   './index.html',

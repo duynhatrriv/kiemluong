@@ -1087,7 +1087,7 @@
   <div class="topbar-left">
     <div class="app-logo" onclick="switchView('audit')">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Kiểm Lương XRH v13</span>
+      <span>Kiểm Lương XRH v14</span>
     </div>
     <nav class="desktop-tabs">
       <button class="dtab-btn active" data-view="audit" onclick="switchView('audit')">Kiểm tra lương <span id="tabErrCnt" class="dtab-badge">0</span></button>
@@ -1097,7 +1097,7 @@
     </nav>
   </div>
   <div class="topbar-center" onclick="switchView('audit')">
-    <div class="topbar-sub">Kiểm Tra Bảng Lương • v13</div>
+    <div class="topbar-sub">Kiểm Tra Bảng Lương • v14</div>
     <div class="topbar-owner">NGUYỄN VĂN DUY NHẤT</div>
   </div>
   <div class="topbar-right">
@@ -1222,9 +1222,10 @@
             <label class="perm-chk-pill"><input id="cfgMealCaseA" type="checkbox" checked onchange="onParamChange()"> Tiền ăn TH A (Bảng công ≥8h + Tăng ca ≥2h)</label>
             <label class="perm-chk-pill"><input id="cfgIncludeOt03" type="checkbox" checked onchange="onParamChange()"> Gộp cột ca đêm 0,3 trong Tăng ca</label>
             <label class="perm-chk-pill"><input id="cfgIncludeBuAn" type="checkbox" checked onchange="onParamChange()"> Cộng thêm sheet DS BÙ TIỀN ăn</label>
+            <label class="perm-chk-pill"><input id="cfgSyncGsl" type="checkbox" checked onchange="onParamChange()"> Đồng bộ tách công từ Gio_San_Luong (v4)</label>
             <label class="perm-chk-pill"><input id="cfgExemptNight30" type="checkbox" checked onchange="onParamChange()"> Miễn thuế ca đêm 30% (TT 111)</label>
           </div>
-          <span style="font-size:11.5px; color:var(--muted);">Chuẩn v13: Tiền ăn 25k (Công + TC gồm 0,3 + Bù ăn) • Nghỉ KL ≥ 14 ngày miễn BH • Thuế TV ≥ 2 tr</span>
+          <span style="font-size:11.5px; color:var(--muted);">Chuẩn v14: Đồng bộ Gio_San_Luong • Tiền ăn 25k (Công + TC 0,3 + Bù ăn) • Nghỉ KL ≥ 14 ngày miễn BH</span>
         </div>
       </div>
     </div>
@@ -1315,6 +1316,7 @@
             <button type="button" class="fpill" data-ef="all" onclick="setEmpFilter('all')">Tất cả nhân viên</button>
             <button type="button" class="fpill" data-ef="net" onclick="setEmpFilter('net')">Lệch Thực nhận</button>
             <button type="button" class="fpill" data-ef="bh" onclick="setEmpFilter('bh')">Lệch Bảo hiểm</button>
+            <button type="button" class="fpill" data-ef="gsl" onclick="setEmpFilter('gsl')">Lệch Công SL / Thường</button>
             <button type="button" class="fpill" data-ef="meal" onclick="setEmpFilter('meal')">Lệch Tiền ăn</button>
             <button type="button" class="fpill" data-ef="cc" onclick="setEmpFilter('cc')">Lệch Chuyên cần</button>
             <button type="button" class="fpill" data-ef="sub" onclick="setEmpFilter('sub')">Lệch Sinh nhật / Phụ lục</button>
@@ -1838,8 +1840,8 @@ function makeDefaultCfg() {
     selfDed: 15500000, depDed: 6200000, probPitThreshold: 2000000,
     exemptNight30: true,
     mealCaseA: true, mealUnitPrice: 25000, workMealMinHours: 8, otMealMinHours: 2,
-    includeOt03: true, includeBuAn: true,
-    ruleVersion: 13
+    includeOt03: true, includeBuAn: true, syncGsl: true,
+    ruleVersion: 14
   };
 }
 
@@ -1847,7 +1849,7 @@ function normalizeCfgV11(raw) {
   const def = makeDefaultCfg();
   if (!raw || typeof raw !== 'object') return def;
   const c = { ...def, ...raw };
-  // Tự động nâng cấp tham số mặc định cũ (v1-v12) lên chuẩn v13
+  // Tự động nâng cấp tham số mặc định cũ (v1-v13) lên chuẩn v14
   if (!raw.ruleVersion || Number(raw.ruleVersion) < 11) {
     if (Number(c.probPitThreshold) === 5000000) c.probPitThreshold = 2000000;
     if (Number(c.capBhtnCty) === 88200000) c.capBhtnCty = c.capBhtnNld || 99200000;
@@ -1863,7 +1865,10 @@ function normalizeCfgV11(raw) {
   if (!raw.ruleVersion || Number(raw.ruleVersion) < 13) {
     if (c.includeOt03 === undefined) c.includeOt03 = true;
     if (c.includeBuAn === undefined) c.includeBuAn = true;
-    c.ruleVersion = 13;
+  }
+  if (!raw.ruleVersion || Number(raw.ruleVersion) < 14) {
+    if (c.syncGsl === undefined) c.syncGsl = true;
+    c.ruleVersion = 14;
   }
   c.capBhtnCty = c.capBhtnNld;
   return c;
@@ -2069,6 +2074,95 @@ function calcWorkDayMealsMap(ws, fallbackEom, minHours = 8) {
   return map;
 }
 
+
+function calcPieceworkSplitMap(wsBc, wsGsl, fallbackEom) {
+  const map = {};
+  if (!wsBc || !wsGsl || !wsBc['!ref'] || !wsGsl['!ref']) return map;
+
+  const rngBc = XLSX.utils.decode_range(wsBc['!ref']);
+  const maxRBc = rngBc.e.r + 1;
+  const firstDt = parseExcelDate(cellVal(wsBc, 9, 'J'));
+  const eom = firstDt ? new Date(firstDt.getFullYear(), firstDt.getMonth() + 1, 0) : fallbackEom;
+
+  const validCols = [];
+  for (let c = 9; c <= Math.min(39, rngBc.e.c); c++) {
+    const colL = XLSX.utils.encode_col(c);
+    const dt = parseExcelDate(cellVal(wsBc, 9, colL));
+    if (dt && eom && dt > eom) continue;
+    validCols.push({ colL, dayNum: dt ? dt.getDate() : (c - 8) });
+  }
+
+  // 1. Scan Bảng công考勤 by Employee ID
+  const bcByEid = {};
+  for (let r = 10; r <= maxRBc; r++) {
+    const eid = cleanId(cellVal(wsBc, r, 'B'));
+    if (!eid || !/^\d{4,}$/.test(eid)) continue;
+    const dayWork = {};
+    let totWorkH = 0, totCdH = 0;
+    for (const { colL } of validCols) {
+      const v = cellVal(wsBc, r, colL);
+      const h = parseLeadingHours(v);
+      const isCd = typeof v === 'string' && v.toUpperCase().includes('CD');
+      dayWork[colL] = { h, isCd };
+      totWorkH += h;
+      if (isCd) totCdH += h;
+    }
+    bcByEid[eid] = {
+      bcRow: r, dayWork, totWorkH, totCdH,
+      bcAoTv: cellNum(wsBc, r, 'AO'),
+      bcAsTvCd: cellNum(wsBc, r, 'AS'),
+      bcAw: cellNum(wsBc, r, 'AW'),
+      bcAx: cellNum(wsBc, r, 'AX'),
+      bcBb: cellNum(wsBc, r, 'BB')
+    };
+  }
+
+  // 2. Scan Gio_San_Luong by Employee ID
+  const rngGsl = XLSX.utils.decode_range(wsGsl['!ref']);
+  const maxRGsl = rngGsl.e.r + 1;
+  for (let r = 10; r <= maxRGsl; r++) {
+    const eid = cleanId(cellVal(wsGsl, r, 'B'));
+    if (!eid || !/^\d{4,}$/.test(eid)) continue;
+    const bc = bcByEid[eid];
+    if (!bc) continue;
+
+    let slTotH = 0, slCdH = 0;
+    const over8Days = [];
+    const exceedWorkDays = [];
+
+    for (const { colL, dayNum } of validCols) {
+      const slH = cellNum(wsGsl, r, colL);
+      if (slH <= 0) continue;
+      slTotH += slH;
+      const dw = bc.dayWork[colL] || { h: 0, isCd: false };
+      if (dw.isCd) slCdH += slH;
+      if (slH > 8.001) over8Days.push(`N${dayNum}(${slH}h)`);
+      if (slH > dw.h + 0.01) exceedWorkDays.push(`N${dayNum}(SL ${slH}h > Công ${dw.h}h)`);
+    }
+
+    const tgDayH = Math.max(0, (bc.totWorkH - bc.totCdH) - (slTotH - slCdH));
+    const tgCdH  = Math.max(0, bc.totCdH - slCdH);
+    const calcSlDays = excelRound(slTotH / 8, 4);
+    const calcAwDays = Math.max(0, excelRound(tgDayH / 8 - bc.bcAoTv, 4));
+    const calcBbDays = Math.max(0, excelRound(tgCdH / 8 - bc.bcAsTvCd, 4));
+    const totExceed = slTotH > bc.totWorkH + 0.01;
+
+    map[eid] = {
+      gslRow: r, bcRow: bc.bcRow,
+      totWorkH: excelRound(bc.totWorkH, 2),
+      totCdH: excelRound(bc.totCdH, 2),
+      slTotH: excelRound(slTotH, 2),
+      slCdH: excelRound(slCdH, 2),
+      tgDayH: excelRound(tgDayH, 2),
+      tgCdH: excelRound(tgCdH, 2),
+      calcSlDays, calcAwDays, calcBbDays,
+      bcAw: bc.bcAw, bcAx: bc.bcAx, bcBb: bc.bcBb,
+      over8Days, exceedWorkDays, totExceed
+    };
+  }
+  return map;
+}
+
 function calcOtMealsMap(ws, fallbackEom, minOtHours = 2, includeCol03 = true) {
   const map = {};
   if (!ws || !ws['!ref']) return map;
@@ -2177,8 +2271,9 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
   const sCktt = findSheet(wb, [(r, n) => n === 'cktt' || n.includes('chuyen khoan')]);
   const sAn = findSheet(wb, [(r, n) => n.includes('tien an') || n.includes('bu tien')]);
   const sBc = findSheet(wb, [(r, n) => r.includes('考勤') || n.includes('bang cong')]);
+  const sGsl = findSheet(wb, [(r, n) => n.includes('gio_san_luong') || n.includes('gio san luong')]);
   const sTc = findSheet(wb, [(r, n) => r.includes('加班') || n.includes('chi tiet tang ca') || n.includes('tang ca')]);
-  const sSl = findSheet(wb, [(r, n) => n.includes('san luong') || r.includes('产量')]);
+  const sSl = findSheet(wb, [(r, n) => (r.includes('产量') || n.includes('san luong')) && !n.includes('gio')]);
   const sHs = findSheet(wb, [(r, n) => r.includes('绩效') || n.includes('hieu suat')]);
   const sSn = findSheet(wb, [(r, n) => n.includes('sinh nhat') || r.includes('生日')]);
   const sCd = findSheet(wb, [(r, n) => n.includes('cong doan') || r.includes('工会')]);
@@ -2197,6 +2292,8 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
   const useMealCaseA = (cfg.mealCaseA !== false) && !!(sBc || sTc);
   const bcMealMap = sBc ? calcWorkDayMealsMap(wb.Sheets[sBc], eomonth, workMealMinH) : {};
   const tcMealMap = sTc ? calcOtMealsMap(wb.Sheets[sTc], eomonth, otMealMinH, includeOt03) : {};
+  const useGsl = (cfg.syncGsl !== false) && !!(sGsl && sBc);
+  const gslMap = useGsl ? calcPieceworkSplitMap(wb.Sheets[sBc], wb.Sheets[sGsl], eomonth) : {};
   const slMap = sSl ? sumSubSheetById(wb.Sheets[sSl], 5, 'A', 'I') : {};
   const hsMap = sHs ? sumSubSheetById(wb.Sheets[sHs], 4, 'B', 'L') : {};
   const snMap = sSn ? sumSubSheetById(wb.Sheets[sSn], 5, 'B', 'G') : {};
@@ -2248,9 +2345,15 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
 
     const o = cellNum(wsMain, r, 'O'), p = cellNum(wsMain, r, 'P'), q = cellNum(wsMain, r, 'Q'), r_bu = cellNum(wsMain, r, 'R');
     const s_dem_tv = cellNum(wsMain, r, 'S'), t_tn = cellNum(wsMain, r, 'T'), u_kh = cellNum(wsMain, r, 'U'), v_pt = cellNum(wsMain, r, 'V');
-    const w_sl = cellNum(wsMain, r, 'W');
-    const x_tt = cellNum(wsMain, r, 'X'), y_le = cellNum(wsMain, r, 'Y'), z_pn = cellNum(wsMain, r, 'Z'), aa_bu = cellNum(wsMain, r, 'AA');
-    const ab_dem_ct = cellNum(wsMain, r, 'AB'), ac_tn = cellNum(wsMain, r, 'AC'), ad_kh = cellNum(wsMain, r, 'AD'), ae_pt = cellNum(wsMain, r, 'AE');
+    const acc_w_sl = cellNum(wsMain, r, 'W');
+    const acc_x_tt = cellNum(wsMain, r, 'X'), y_le = cellNum(wsMain, r, 'Y'), z_pn = cellNum(wsMain, r, 'Z'), aa_bu = cellNum(wsMain, r, 'AA');
+    const acc_ab_dem_ct = cellNum(wsMain, r, 'AB'), ac_tn = cellNum(wsMain, r, 'AC'), ad_kh = cellNum(wsMain, r, 'AD'), ae_pt = cellNum(wsMain, r, 'AE');
+
+    // v14: Đồng bộ tách ngày công Sản lượng / Thường / Ca đêm trực tiếp từ sheet Gio_San_Luong (v4)
+    const gslInfo = (useGsl && gslMap[eid]) ? gslMap[eid] : null;
+    const w_sl = gslInfo ? gslInfo.calcSlDays : acc_w_sl;
+    const x_tt = gslInfo ? gslInfo.calcAwDays : acc_x_tt;
+    const ab_dem_ct = gslInfo ? gslInfo.calcBbDays : acc_ab_dem_ct;
 
     const cong_tv_sum = o + p + q + r_bu + s_dem_tv + t_tn + u_kh + v_pt;
     const cong_ct_sum = x_tt + y_le + z_pn + aa_bu + ab_dem_ct + ac_tn + ad_kh + ae_pt;
@@ -2395,6 +2498,28 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
       empFindings.push({ sev, cat, eid, name: viName, dept, row: r, cellRef, title, detail, fix, diffVal });
     };
 
+    if (gslInfo) {
+      if (gslInfo.over8Days.length || gslInfo.exceedWorkDays.length || gslInfo.totExceed) {
+        const errParts = [];
+        if (gslInfo.over8Days.length) errParts.push(`Ô > 8h: ${gslInfo.over8Days.join(', ')}`);
+        if (gslInfo.exceedWorkDays.length) errParts.push(`Giờ SL vượt giờ làm: ${gslInfo.exceedWorkDays.slice(0, 6).join(', ')}${gslInfo.exceedWorkDays.length > 6 ? '...' : ''}`);
+        if (gslInfo.totExceed && !gslInfo.exceedWorkDays.length) errParts.push(`Tổng giờ SL (${gslInfo.slTotH}h) > Tổng giờ làm (${gslInfo.totWorkH}h)`);
+        pushEmpIssue('high', 'gsl', `${sGsl}!R${gslInfo.gslRow}`, 'Lỗi nhập liệu trên Gio_San_Luong (vượt giờ công)',
+          `${errParts.join(' • ')}. Lưu ý: ngày làm sản lượng 8h phải điền 8 ở CẢ Bảng công考勤 lẫn Gio_San_Luong.`,
+          `Kiểm tra lại dòng ${gslInfo.gslRow} trên sheet "${sGsl}" và "${sBc}" để giờ sản lượng ≤ giờ đi làm thực tế.`, 0);
+      }
+      const dX = x_tt - acc_x_tt, dW = w_sl - acc_w_sl, dAB = ab_dem_ct - acc_ab_dem_ct;
+      if (Math.abs(dX) > 0.015 || Math.abs(dW) > 0.015 || Math.abs(dAB) > 0.015) {
+        const bcMatchesGsl = Math.abs(gslInfo.bcAw - x_tt) <= 0.015 && Math.abs(gslInfo.bcAx - w_sl) <= 0.015 && Math.abs(gslInfo.bcBb - ab_dem_ct) <= 0.015;
+        pushEmpIssue(bcMatchesGsl ? 'med' : 'high', 'gsl', `W${r}/X${r}/AB${r}`, 'Lệch tách Công SL / Công thường (theo Gio_San_Luong)',
+          `Bảng lương KT: Thường(X)=${acc_x_tt.toFixed(2)}, SL(W)=${acc_w_sl.toFixed(2)}, CĐ(AB)=${acc_ab_dem_ct.toFixed(2)} • Chuẩn Gio_San_Luong: Thường=${x_tt.toFixed(2)}, SL=${w_sl.toFixed(2)}, CĐ=${ab_dem_ct.toFixed(2)} (Tổng giờ làm ${gslInfo.totWorkH}h = ${gslInfo.slTotH}h SL + ${gslInfo.tgDayH}h thường ngày + ${gslInfo.tgCdH}h thường đêm).`,
+          bcMatchesGsl
+            ? `Sheet "${sBc}" đã khớp Gio_San_Luong — chỉ cần mở file Excel bấm Ctrl+S để VLOOKUP cập nhật sang Bảng lương (hoặc chỉnh lại các ngày chưa tách trên "${sGsl}" nếu muốn giữ số công cũ).`
+            : `Kiểm tra công thức nối AW/AX/BB trên "${sBc}" dòng ${gslInfo.bcRow} sang "${sGsl}".`,
+          0);
+      }
+    }
+
     if (Math.abs(calc_af - acc_af) > 50) pushEmpIssue('high', 'luong', `AF${r}`, 'Lệch Lương ngày công / ca đêm', `KT = ${fmtVnd(acc_af)} đ | CT = ${fmtVnd(calc_af)} đ (lệch ${fmtVnd(calc_af - acc_af, true)} đ).`, `Kiểm tra công thức ô AF${r} và số công chuẩn ${stdDays}.`, calc_af - acc_af);
     if (Math.abs(calc_bk - acc_bk) > 50) pushEmpIssue('high', 'luong', `BK${r}`, 'Lệch Tiền tăng ca', `KT = ${fmtVnd(acc_bk)} đ | CT = ${fmtVnd(calc_bk)} đ (lệch ${fmtVnd(calc_bk - acc_bk, true)} đ).`, `Kiểm tra hệ số giờ tăng ca ô BK${r}.`, calc_bk - acc_bk);
     const accPcOther = acc_by + acc_bz + acc_ca + acc_cc + acc_cd;
@@ -2483,7 +2608,15 @@ function runFullAudit(wb, periodKey, fileName, autoReadStdDays = true) {
 
     employees.push({
       row: r, eid, name: viName, rawName: nameRaw, dept, status, isResignedInFile, cdate,
-      tot_days, cong_tv_sum, cong_ct_sum, w_sl, s_dem_tv, ab_dem_ct, missCc, effectiveUnpaid, calc_night_30: Math.round(calc_night_30), bcMeals, bcNormalMeals, bcNightMeals, tcMeals, totMeals, calc_bc_meal_amt, calc_tc_meal_amt, calc_bu_an_amt, mealCaseAUsed: useMealCaseA, mealV13: true,
+      tot_days, cong_tv_sum, cong_ct_sum, w_sl, s_dem_tv, ab_dem_ct, missCc, effectiveUnpaid, calc_night_30: Math.round(calc_night_30), bcMeals, bcNormalMeals, bcNightMeals, tcMeals, totMeals, calc_bc_meal_amt, calc_tc_meal_amt, calc_bu_an_amt, mealCaseAUsed: useMealCaseA, mealV13: true, v14Sync: true,
+      acc_w_sl, acc_x_tt, acc_ab_dem_ct,
+      gslUsed: !!gslInfo,
+      gslTotWorkH: gslInfo ? gslInfo.totWorkH : 0,
+      gslSlH: gslInfo ? gslInfo.slTotH : 0,
+      gslSlCdH: gslInfo ? gslInfo.slCdH : 0,
+      gslTgDayH: gslInfo ? gslInfo.tgDayH : 0,
+      gslTgCdH: gslInfo ? gslInfo.tgCdH : 0,
+      gslWarnText: gslInfo ? [...gslInfo.over8Days, ...gslInfo.exceedWorkDays].join('; ') : '',
       lcb_tv, lcb_ct,
       acc_af, calc_af, acc_bk, calc_bk, acc_ce, calc_ce,
       acc_by, calc_by, acc_bz, calc_bz, acc_ca, calc_ca, acc_cb, calc_cb, cbHardcoded, acc_cc, calc_cc, acc_cd, calc_cd,
@@ -2845,8 +2978,9 @@ function renderAuditUI() {
   const btnRecalc = document.getElementById('btnRecalcLive');
   if (!isLive) {
     const tsStr = p.savedAt ? ` (lưu lúc ${fmtSyncTs(p.savedAt)})` : '';
-    const isOldRuleArchive = !res.employees.some(x => x.mealV13 === true);
-    document.getElementById('archiveModeText').textContent = `📂 Đang xem bản lưu trữ kỳ ${fmtPeriodLbl(res.periodKey)}${tsStr} • ${res.stdDays} công chuẩn${isOldRuleArchive ? ' • (Nạp lại file SALARY 1 lần để cập nhật chuẩn v13)' : ' • Chuẩn v13 (Công + TC 0,3 + Bù ăn)'}`;
+    const isOldRuleArchive = !res.employees.some(x => x.v14Sync === true);
+    const hasGslArch = res.employees.some(x => x.gslUsed === true);
+    document.getElementById('archiveModeText').textContent = `📂 Đang xem bản lưu trữ kỳ ${fmtPeriodLbl(res.periodKey)}${tsStr} • ${res.stdDays} công chuẩn${isOldRuleArchive ? ' • (Nạp lại file SALARY v4 1 lần để đồng bộ chuẩn v14)' : (hasGslArch ? ' • Chuẩn v14 (Đồng bộ Gio_San_Luong + Tiền ăn 3 nguồn)' : ' • Chuẩn v14 (Tiền ăn 3 nguồn)')}`;
     archBanner.classList.add('show');
     btnRecalc.style.display = 'none';
   } else {
@@ -2972,6 +3106,7 @@ function renderEmpTable() {
   if (app.empFilter === 'issues') list = list.filter(e => e.hasIssue);
   else if (app.empFilter === 'net') list = list.filter(e => Math.abs(e.net_diff) >= 1000);
   else if (app.empFilter === 'bh') list = list.filter(e => e.tags.includes('bh'));
+  else if (app.empFilter === 'gsl') list = list.filter(e => e.tags.includes('gsl'));
   else if (app.empFilter === 'meal') list = list.filter(e => e.tags.includes('meal'));
   else if (app.empFilter === 'cc') list = list.filter(e => e.tags.includes('cc'));
   else if (app.empFilter === 'sub') list = list.filter(e => e.tags.includes('sub') || e.tags.includes('meal'));
@@ -3085,6 +3220,7 @@ function openEmpDetail(eid) {
       <div class="em-box"><span>Công (TV / CT / SL / Tổng)</span><b>${e.cong_tv_sum} / ${e.cong_ct_sum} / ${e.w_sl} = ${e.tot_days.toFixed(2)}</b></div>
       <div class="em-box"><span>Nghỉ KL / chế độ (xét BH ≥ 14)</span><b>${(e.effectiveUnpaid ?? e.missCc ?? 0).toFixed(2).replace(/\.00$/, '')} ngày${e.calc_night_30 ? ` • Ca đêm 30%: ${fmtVnd(e.calc_night_30)} đ` : ''}</b></div>
       ${e.mealCaseAUsed ? `<div class="em-box"><span>Tiền ăn (Công + TC${(e.calc_bu_an_amt || 0) > 0 ? ' + Bù ăn' : ''})</span><b>${e.bcMeals || 0} + ${e.tcMeals || 0} = ${e.totMeals || 0} suất${(e.calc_bu_an_amt || 0) > 0 ? ' + bù ' + fmtVnd(e.calc_bu_an_amt) + ' đ' : ''} → ${fmtVnd(e.calc_cg)} đ</b></div>` : ''}
+      ${e.gslUsed ? `<div class="em-box"><span>Tách công (Gio_San_Luong v4)</span><b>${e.gslTotWorkH}h làm = ${e.gslSlH}h SL (${e.w_sl} công) + ${e.gslTgDayH}h thường + ${e.gslTgCdH}h CĐ${e.gslWarnText ? ' • ⚠ ' + escHtml(e.gslWarnText) : ''}</b></div>` : ''}
     </div>
     ${myFindings.length ? `<div style="margin-bottom:12px;">${myFindings.map(f => `<div class="issue-card sev-${f.sev}" style="margin-bottom:6px;"><div class="ic-title"><span class="tag tag-red">${escHtml(f.cellRef)}</span> ${escHtml(f.title)}</div><div class="ic-detail">${escHtml(f.detail)}</div><div class="ic-fix">👉 ${escHtml(f.fix)}</div></div>`).join('')}</div>` : ''}
     <div class="table-wrap"><table>
@@ -3471,16 +3607,18 @@ function syncParamsInputs() {
   document.getElementById('cfgMealCaseA').checked = c.mealCaseA !== false;
   document.getElementById('cfgIncludeOt03').checked = c.includeOt03 !== false;
   document.getElementById('cfgIncludeBuAn').checked = c.includeBuAn !== false;
+  document.getElementById('cfgSyncGsl').checked = c.syncGsl !== false;
   document.getElementById('cfgExemptNight30').checked = c.exemptNight30 !== false;
   const sumEl = document.getElementById('paramsSummaryText');
   if (sumEl) {
     const probTxt = (c.probPitThreshold / 1e6).toFixed(1).replace(/\.0$/, '').replace('.', ',');
     const ot03Note = c.includeOt03 !== false ? ' gồm 0,3' : '';
     const buAnNote = c.includeBuAn !== false ? ' + Bù ăn' : '';
+    const gslNote = c.syncGsl !== false ? ' • Đồng bộ Gio_San_Luong' : '';
     const mealTxt = c.mealCaseA !== false
       ? ` • Tiền ăn: <b>${Math.round(c.mealUnitPrice/1000)}k</b> (≥${c.workMealMinHours}h công + ≥${c.otMealMinHours}h TC${ot03Note}${buAnNote})`
       : ' • Tiền ăn theo DS bù ăn';
-    sumEl.innerHTML = `<b>${c.stdDays} công</b> • Nghỉ KL ≥ <b>${c.bhUnpaidThreshold}</b> ngày miễn BH • Thuế TV ≥ <b>${probTxt} tr</b>${mealTxt}`;
+    sumEl.innerHTML = `<b>${c.stdDays} công</b> • Nghỉ KL ≥ <b>${c.bhUnpaidThreshold}</b> ngày miễn BH • Thuế TV ≥ <b>${probTxt} tr</b>${mealTxt}${gslNote}`;
   }
 }
 
@@ -3503,8 +3641,9 @@ async function onParamChange() {
   p.cfgData.mealCaseA = !!document.getElementById('cfgMealCaseA').checked;
   p.cfgData.includeOt03 = !!document.getElementById('cfgIncludeOt03').checked;
   p.cfgData.includeBuAn = !!document.getElementById('cfgIncludeBuAn').checked;
+  p.cfgData.syncGsl = !!document.getElementById('cfgSyncGsl').checked;
   p.cfgData.exemptNight30 = !!document.getElementById('cfgExemptNight30').checked;
-  p.cfgData.ruleVersion = 13;
+  p.cfgData.ruleVersion = 14;
   syncParamsInputs();
   if (app.liveWbs[p.periodKey]) {
     await reRunAudit(true);
@@ -3632,6 +3771,24 @@ function exportAuditExcel() {
   }));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s4Rows), '4_Bang_Tien_An');
 
+  if (res.employees.some(e => e.gslUsed)) {
+    const s5Rows = res.employees.map((e, i) => ({
+      'STT': i + 1, 'Mã NV': e.eid, 'Họ và tên': e.name, 'Bộ phận': stripChinese(e.dept),
+      'Tổng giờ đi làm (BC)': e.gslTotWorkH || 0,
+      'Giờ sản lượng (GSL)': e.gslSlH || 0,
+      'SL ca đêm (GSL)': e.gslSlCdH || 0,
+      'Giờ thường ngày (GSL)': e.gslTgDayH || 0,
+      'Giờ thường đêm (GSL)': e.gslTgCdH || 0,
+      'Công SL (GSL)': e.w_sl || 0,
+      'Công SL trên BL (KT)': e.acc_w_sl !== undefined ? e.acc_w_sl : (e.w_sl || 0),
+      'Lệch Công SL': Number(((e.w_sl || 0) - (e.acc_w_sl !== undefined ? e.acc_w_sl : (e.w_sl || 0))).toFixed(4)),
+      'Công thường CT (GSL)': Number((e.gslTgDayH / 8).toFixed(4)),
+      'Công thường CT (BL)': e.acc_x_tt !== undefined ? e.acc_x_tt : 0,
+      'Cảnh báo nhập GSL': e.gslWarnText || 'Hợp lệ'
+    }));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s5Rows), '5_Tach_Cong_San_Luong');
+  }
+
   const fname = `Bao_Cao_Kiem_Toan_Luong_${res.periodKey}.xlsx`;
   XLSX.writeFile(wb, fname);
   showToast(`Đã xuất ${fname}!`, 'success');
@@ -3719,7 +3876,7 @@ function applyPermissionsToUI() {
   document.body.classList.toggle('perm-no-export', !isExp);
 
   // Enable/disable parameter inputs for read-only users
-  ['cfgStdDays','cfgCutoffDay','cfgBhUnpaid','cfgCapBhxh','cfgCapBhtn','cfgSelfDed','cfgDepDed','cfgProbPit','cfgMealPrice','cfgWorkMealH','cfgOtMealH','cfgMealCaseA','cfgIncludeOt03','cfgIncludeBuAn','cfgExemptNight30'].forEach(id => {
+  ['cfgStdDays','cfgCutoffDay','cfgBhUnpaid','cfgCapBhxh','cfgCapBhtn','cfgSelfDed','cfgDepDed','cfgProbPit','cfgMealPrice','cfgWorkMealH','cfgOtMealH','cfgMealCaseA','cfgIncludeOt03','cfgIncludeBuAn','cfgSyncGsl','cfgExemptNight30'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !isEd;
   });
@@ -4522,7 +4679,7 @@ async function refreshPwaCache() {
         worker.postMessage({ type: 'REFRESH_CACHE' }, [ch.port2]);
       });
     }
-    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v13) thành công!', 'success');
+    await checkPwaStatus(); showToast('Đã lưu đệm dùng Offline (v14) thành công!', 'success');
   } catch (e) { showToast('Lỗi lưu đệm: ' + e.message, 'error'); }
   finally { btn.disabled = false; }
 }
@@ -4677,7 +4834,7 @@ function buildPayslipModel(e, opts) {
 
   const congTv = n0(e.cong_tv_sum);
   const congCt = n0(e.cong_ct_sum);
-  const congSl = n0(e.w_sl);
+  const congSl = isCalc ? n0(e.w_sl) : n0(e.acc_w_sl !== undefined ? e.acc_w_sl : e.w_sl);
   const demTot = n0(e.s_dem_tv) + n0(e.ab_dem_ct);
 
   const sections = [];
